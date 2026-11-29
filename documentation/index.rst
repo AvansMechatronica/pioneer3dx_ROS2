@@ -26,6 +26,7 @@ Welkom bij de Pioneer 3DX documentatie!
    documentation/installation.md
    documentation/simulation.md
    documentation/real_robot_setup.md
+   documentation/raspberry_pi_hotspot/README.md
    documentation/teleoperation.md
    documentation/mapping.md
    documentation/navigation.md
