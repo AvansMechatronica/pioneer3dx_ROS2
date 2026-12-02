@@ -1,0 +1,10 @@
+# Slamtec RPLidar A1 (CP2102 USB-UART, 10c4:ea60) -> /dev/rplidar
+#
+# Install on the robot:
+#   sudo cp 99-rplidar.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# Note: other CP2102 devices (e.g. some ESP32 boards) share this vendor/product
+# id. If such a device is connected via ttyUSB as well, pin the rule to the USB
+# port instead, e.g. add KERNELS=="1-1" (find it with: udevadm info -a /dev/ttyUSB0).
+KERNEL=="ttyUSB*", SUBSYSTEMS=="usb", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE="0666", GROUP="dialout", SYMLINK+="rplidar"

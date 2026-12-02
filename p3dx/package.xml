@@ -16,6 +16,7 @@
   <depend>tf2_ros</depend>
   <depend>rviz2</depend>
   <depend>joy-linux</depend>
+  <depend>rplidar_ros</depend>
 
 
   <depend>slam_toolbox</depend>

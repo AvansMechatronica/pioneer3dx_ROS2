@@ -90,6 +90,13 @@ def launch_setup(context, *args, **kwargs):
             condition=IfCondition(status_monitor),
         )
 
+    lidar_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(os.path.join(
+            get_package_share_directory('p3dx_bringup'), 'launch', 'lidar.launch.py')),
+        launch_arguments={'serial_port': LaunchConfiguration('lidar_serial_port')}.items(),
+        condition=IfCondition(LaunchConfiguration('lidar')),
+    )
+
     description_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(description_launch_path),
         launch_arguments={
@@ -104,6 +111,7 @@ def launch_setup(context, *args, **kwargs):
         description_launch,
         status_monitor_node,
         ekf_node,
+        lidar_launch,
     ]
 
 
@@ -161,7 +169,20 @@ def generate_launch_description():
             description='Enable status monitor node',
             choices=['true', 'false']
         ),
-                
+
+        DeclareLaunchArgument(
+            name='lidar',
+            default_value='false',
+            description='Start the RPLidar A1 driver',
+            choices=['true', 'false']
+        ),
+
+        DeclareLaunchArgument(
+            name='lidar_serial_port',
+            default_value='/dev/rplidar',
+            description='RPLidar serial port'
+        ),
+
         OpaqueFunction(function=launch_setup)
     ])
 
