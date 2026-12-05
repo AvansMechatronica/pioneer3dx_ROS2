@@ -160,6 +160,19 @@ TOWER_SCREWS_Y = (-80.0, -52.0, -26.0)   # M3 van onderaf in elke wand
 TOWER_WINDOW = (-70.0, -34.0, 6.0, 36.0)  # (y0, y1, z0, z1) gewichtsbesparing in wanden
 
 # ---------------------------------------------------------------------------
+# RPLIDAR USB-adapterbordje: op 4 standoffs op de plaat, tussen lidartoren en Pi
+# (links van de toren, voor de Pi; componenten naar boven)
+# ---------------------------------------------------------------------------
+ADP_L, ADP_W, ADP_T = 35.0, 20.0, 1.6        # gemeten door Gerard
+ADP_C = (-71.0, -54.0)           # midden bordje; Y gecentreerd tussen Pi-cover (-15) en voorrand (~-93)
+ADP_USB_DIR = -1                 # -1: micro-USB naar voren (veel ruimte), +1: naar de Pi
+ADP_HOLE_PITCH = (13.5, 18.5)    # gatenpatroon (breedte, lengte)
+ADP_HOLE_FROM_USB = 5.0          # eerste gatenrij vanaf de USB-zijde
+ADP_STANDOFF_H = 4.0             # ruimte onder het bordje (soldeerpunten)
+ADP_STANDOFF_D = 4.5
+ADP_PILOT_D = 1.6                # gaten in bordje 1.95 mm -> zelftapper ~2 mm
+
+# ---------------------------------------------------------------------------
 # OAK-D (kantelbaar tussen de torenwanden)
 # ---------------------------------------------------------------------------
 OAK_W, OAK_H, OAK_D = 110.0, 54.5, 33.0      # Luxonis-tekening (T-vorm, incl. koelribben)
@@ -169,7 +182,10 @@ OAK_TRIPOD_Z = 24.5              # 1/4"-20 achterop, boven onderkant camera
 OAK_BOTTOM_Z = 3.0               # onderkant camera boven bovenkant plaat (rechtuit)
 
 # Vorkscharnier: as langs X
-HINGE_AX_Y = -96.0               # as-positie (voorkant carrier)
+HINGE_AX_Y = -101.0              # as-positie (voorkant carrier; v9: 5 mm naar voren)
+KN_LIP_W = 46.0                  # versterkte lip onder de knokkels (steekt iets voor de klep uit)
+KN_LIP_MARGIN = 2.0              # lip loopt zoveel voorbij de knokkels
+KN_GUSSET_L = 22.0               # schoren achter de knokkels (lengte langs Y)
 HINGE_AX_Z = 10.0                # as boven bovenkant plaat
 KN_R = 7.0                       # straal knokkels
 KN_CARRIER_X = (-15.0, 0.0, 15.0)   # 3 knokkels op de carrier
@@ -279,6 +295,15 @@ def tower_walls_x():
     """(x0, x1) van linker- en rechterwand."""
     hw = TOWER_IN_W / 2.0
     return [(TOWER_CX - hw - TOWER_WALL_T, TOWER_CX - hw), (TOWER_CX + hw, TOWER_CX + hw + TOWER_WALL_T)]
+
+
+def adapter_holes():
+    ax, ay = ADP_C
+    d = ADP_USB_DIR
+    y_usb = ay + d * ADP_L / 2.0
+    px, py = ADP_HOLE_PITCH
+    ys = (y_usb - d * ADP_HOLE_FROM_USB, y_usb - d * (ADP_HOLE_FROM_USB + py))
+    return [(ax + sx * px / 2.0, y) for sx in (-1, 1) for y in ys]
 
 
 def bracket_y():
@@ -416,6 +441,7 @@ def make_tower():
     pdx, pdy, pw, pl = LIDAR_PCB_CUT
     tools.append(rrect(cx + pdx, cy + pdy, zb + TOWER_H - 1, pw, pl, DECK_T + 2, 4.0))
 
+
     wy0, wy1, wz0, wz1 = TOWER_WINDOW
     r = 8.0
     for x0, x1 in tower_walls_x():
@@ -460,6 +486,13 @@ def carrier_knuckles():
         x0 = xc - KN_CARRIER_T / 2.0
         add.append(box(x0, ay - KN_R, PLATE_T - 0.01, KN_CARRIER_T, 2 * KN_R, az - PLATE_T + 0.01))
         add.append(xcyl(x0, ay, az, 2 * KN_R, KN_CARRIER_T))
+        # driehoekige schoor achter de knokkel naar de plaat
+        g = Part.Face(Part.makePolygon([V(x0, ay, PLATE_T - 0.01), V(x0, ay, az + KN_R * 0.6),
+                                        V(x0, ay + KN_GUSSET_L, PLATE_T - 0.01), V(x0, ay, PLATE_T - 0.01)]))
+        add.append(g.extrude(V(KN_CARRIER_T, 0, 0)))
+    # lip in de plaat onder de knokkels (de as ligt nu voorbij de plaatrand)
+    ly0 = ay - KN_R - KN_LIP_MARGIN
+    add.append(rrect(-KN_LIP_W / 2.0, ly0, 0, KN_LIP_W, ay + KN_GUSSET_L - ly0, PLATE_T, 4.0))
     sub.append(xcyl(-100, ay, az, M4_CLEAR_D, 200))
     # moeropsluiting in de rechter knokkel (buitenkant)
     xo = KN_CARRIER_X[-1] + KN_CARRIER_T / 2.0
@@ -503,6 +536,9 @@ def make_plate():
             sub.append(cyl(cx, cy, 1.0, SCREW_PILOT_D, PLATE_T))
     for cx, cy in display_kap_columns():
         sub.append(cyl(cx, cy, 1.0, SCREW_PILOT_D, PLATE_T))
+    for hx, hy in adapter_holes():               # USB-adapterbordje lidar
+        add.append(cyl(hx, hy, PLATE_T - 0.01, ADP_STANDOFF_D, ADP_STANDOFF_H + 0.01))
+        sub.append(cyl(hx, hy, 1.0, ADP_PILOT_D, PLATE_T + ADP_STANDOFF_H))
     a, s_ = carrier_knuckles()
     add += a
     sub += s_
@@ -527,6 +563,8 @@ def make_plate():
     sub.append(hole)
     body = cut(fuse([plate] + add), sub)
     clip = cyl(0, HINGE_Y + PANEL_ARC_DY, -1, 2 * (PANEL_ARC_R - EDGE_MARGIN), 50)
+    ly0 = HINGE_AX_Y - KN_R - KN_LIP_MARGIN - 1
+    clip = clip.fuse(box(-KN_LIP_W / 2.0 - 1, ly0, -1, KN_LIP_W + 2, 40, 50))   # scharnierzone niet afknippen
     return body.common(clip).removeSplitter()
 
 
@@ -556,6 +594,13 @@ def reference_parts():
         cyl(cx, cy, zl, 2 * LIDAR_R_HEAD, LIDAR_TOP_Z),
         cyl(cx, cy + LIDAR_PULLEY_DY, zl - LIDAR_MOTOR_DEPTH, 2 * LIDAR_MOTOR_R, LIDAR_MOTOR_DEPTH + 0.01),
         box(cx + pdx + 2, cy + pdy + 2, zl - LIDAR_PCB_DEPTH, pw - 4, pl - 10, LIDAR_PCB_DEPTH + 0.01)])
+    ax, ay_ = ADP_C
+    zt = PLATE_T + ADP_STANDOFF_H
+    d = ADP_USB_DIR
+    yu = ay_ + d * ADP_L / 2.0
+    ref["Ref_USBAdapter"] = fuse([box(ax - ADP_W / 2.0, ay_ - ADP_L / 2.0, zt, ADP_W, ADP_L, ADP_T),
+                                  box(ax - 4, min(yu, yu - d * 5), zt + ADP_T, 8, 5, 3),             # micro-USB
+                                  box(ax - 8, min(yu - d * ADP_L, yu - d * (ADP_L - 6)), zt + ADP_T, 16, 6, 7)])  # connector
     panel = box(-PANEL_W / 2.0, HINGE_Y - PANEL_DEPTH - 5, -3.0, PANEL_W, PANEL_DEPTH + 5, 3.0)
     panel = panel.common(cyl(0, HINGE_Y + PANEL_ARC_DY, -4.0, 2 * PANEL_ARC_R, 5.0))
     hx, hy, hw, hl = PANEL_HOLE
@@ -618,8 +663,12 @@ def main():
             obj = doc.addObject("Part::Feature", name)
             obj.Shape = shape
             if App.GuiUp:
-                obj.ViewObject.ShapeColor = (0.75, 0.75, 0.75)
-                obj.ViewObject.Transparency = 60
+                if name == "Ref_USBAdapter":        # goed zichtbaar: donkerblauw, niet transparant
+                    obj.ViewObject.ShapeColor = (0.1, 0.25, 0.7)
+                    obj.ViewObject.Transparency = 0
+                else:
+                    obj.ViewObject.ShapeColor = (0.75, 0.75, 0.75)
+                    obj.ViewObject.Transparency = 60
     doc.recompute()
     doc.saveAs(os.path.join(OUT_DIR, DOC_NAME + ".FCStd"))
     for name, shape in printable.items():
