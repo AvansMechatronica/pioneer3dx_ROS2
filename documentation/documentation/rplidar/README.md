@@ -53,6 +53,17 @@ Alleen de lidar:
 ros2 launch p3dx_bringup lidar.launch.py
 ```
 
+De USB micro-ROS agent en de lidar samen starten:
+
+```bash
+ros2 launch p3dx_bringup p3dx_robot.launch.py
+```
+
+Dit start dezelfde agent(s) als `usb.launch.py` (standaard één op `/dev/ttyACM0`)
+en de lidar op `/dev/rplidar`. De argumenten van beide launchbestanden blijven
+beschikbaar, bijvoorbeeld `num_agents:=2 serial_port:=/dev/ttyUSB0`. Deze
+combinatie start geen robotbeschrijving of EKF.
+
 Of samen met de rest van de robot:
 
 ```bash
