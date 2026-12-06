@@ -13,6 +13,7 @@
   <test_depend>python3-pytest</test_depend>
 
   <exec_depend>p3dx_interfaces</exec_depend>
+  <exec_depend>p3dx_description</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>
