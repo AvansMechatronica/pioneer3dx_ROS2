@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPLidar A1 (USB) met ROS 2 &mdash; ROS2 Pioneer 3DX 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="Teleoperatie" href="../teleoperation.html" />
+    <link rel="prev" title="Wifi-hotspot p3dx1 op de Raspberry Pi + ROS 2 over wifi" href="../raspberry_pi_hotspot/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS2 Pioneer 3DX
+              <img src="../../_static/avans-hogeschool.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../summary.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation.html">Simulatie wereld modellen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">RPLidar A1 (USB) met ROS 2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#driver-installeren">1. Driver installeren</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#udev-regel-installeren-vaste-devicenaam-dev-rplidar">2. udev-regel installeren (vaste devicenaam <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lidar-starten">3. Lidar starten</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#controleren">4. Controleren</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#problemen">Problemen</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../teleoperation.html">Teleoperatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../navigation.html">Navigatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../robot_migration.html">Robot migratie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Veel gestelde vragen</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS2 Pioneer 3DX</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">RPLidar A1 (USB) met ROS 2</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/documentation/rplidar/README.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rplidar-a1-usb-met-ros-2">
+<h1>RPLidar A1 (USB) met ROS 2<a class="headerlink" href="#rplidar-a1-usb-met-ros-2" title="Link to this heading"></a></h1>
+<p>Getest op: Ubuntu 24.04, ROS 2 Jazzy, Slamtec RPLidar A1 (firmware 1.29, hardware rev 7).</p>
+<p>In deze configuratie hangt de RPLidar A1 met USB aan de Raspberry Pi of aan de dev-laptop, en niet aan de ESP32.
+De driver <code class="docutils literal notranslate"><span class="pre">rplidar_ros</span></code> publiceert <code class="docutils literal notranslate"><span class="pre">sensor_msgs/LaserScan</span></code> op <code class="docutils literal notranslate"><span class="pre">/scan</span></code> in frame <code class="docutils literal notranslate"><span class="pre">laser</span></code>.
+Dat frame is dezelfde link als in de URDF (<code class="docutils literal notranslate"><span class="pre">p3dx_description/urdf/p3dx.urdf.xacro</span></code>). De TF <code class="docutils literal notranslate"><span class="pre">base_link</span> <span class="pre">-&gt;</span> <span class="pre">laser</span></code> komt daardoor van robot_state_publisher.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="p">[</span><span class="n">RPLidar</span> <span class="n">A1</span><span class="p">]</span> <span class="o">--</span><span class="n">USB</span> <span class="p">(</span><span class="n">CP2102</span><span class="p">,</span> <span class="mi">115200</span> <span class="n">baud</span><span class="p">)</span><span class="o">--&gt;</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">rplidar</span> <span class="o">--&gt;</span> <span class="n">rplidar_node</span> <span class="o">--&gt;</span> <span class="o">/</span><span class="n">scan</span> <span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">laser</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="driver-installeren">
+<h2>1. Driver installeren<a class="headerlink" href="#driver-installeren" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-rplidar-ros
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">rplidar_ros</span></code> staat als dependency in <code class="docutils literal notranslate"><span class="pre">p3dx/package.xml</span></code>, dus <code class="docutils literal notranslate"><span class="pre">rosdep</span> <span class="pre">install</span> <span class="pre">--from-paths</span> <span class="pre">src</span> <span class="pre">--ignore-src</span> <span class="pre">-y</span></code> installeert de driver ook.</p>
+</section>
+<section id="udev-regel-installeren-vaste-devicenaam-dev-rplidar">
+<h2>2. udev-regel installeren (vaste devicenaam <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code>)<a class="headerlink" href="#udev-regel-installeren-vaste-devicenaam-dev-rplidar" title="Link to this heading"></a></h2>
+<p>Zonder udev-regel krijgt de lidar een wisselende naam (<code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB0</span></code>, <code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB1</span></code>, …).
+De regel <code class="docutils literal notranslate"><span class="pre">p3dx_bringup/config/udev/99-rplidar.rules</span></code> maakt de vaste symlink <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code> aan en geeft lees- en schrijfrechten.</p>
+<p>Voer dit uit op de computer waar de lidar aan hangt (Pi of laptop), vanuit de workspace:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>cp<span class="w"> </span>~/pioneer_ws/src/pioneer3dx_ROS2/p3dx_bringup/config/udev/99-rplidar.rules<span class="w"> </span>/etc/udev/rules.d/
+sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload-rules
+sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger
+</pre></div>
+</div>
+<p>Controleer daarna of de symlink er is. Trek zo nodig eerst de USB-stekker eruit en steek hem er weer in:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>/dev/rplidar
+<span class="c1"># lrwxrwxrwx 1 root root 7 ... /dev/rplidar -&gt; ttyUSB0</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>De regel herkent de lidar aan de USB-serieelchip CP2102 (<code class="docutils literal notranslate"><span class="pre">10c4:ea60</span></code>).
+Sommige ESP32-boards gebruiken dezelfde chip. Hangt er naast de lidar zo’n board aan <code class="docutils literal notranslate"><span class="pre">ttyUSB</span></code>, dan krijgen beide de naam <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code>.
+Koppel de regel in dat geval aan de USB-poort: zoek de poort op met <code class="docutils literal notranslate"><span class="pre">udevadm</span> <span class="pre">info</span> <span class="pre">-a</span> <span class="pre">/dev/ttyUSB0</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">KERNELS</span></code> en voeg bijvoorbeeld <code class="docutils literal notranslate"><span class="pre">KERNELS==&quot;1-1&quot;</span></code> toe aan de regel.
+De ESP32 van de P3-DX komt op <code class="docutils literal notranslate"><span class="pre">ttyACM</span></code> binnen en geeft dus geen conflict.</p>
+</div>
+</section>
+<section id="lidar-starten">
+<h2>3. Lidar starten<a class="headerlink" href="#lidar-starten" title="Link to this heading"></a></h2>
+<p>Alleen de lidar:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>lidar.launch.py
+</pre></div>
+</div>
+<p>De USB micro-ROS agent en de lidar samen starten:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>p3dx_robot.launch.py
+</pre></div>
+</div>
+<p>Dit start dezelfde agent(s) als <code class="docutils literal notranslate"><span class="pre">usb.launch.py</span></code> (standaard één op <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code>)
+en de lidar op <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code>. De argumenten van beide launchbestanden blijven
+beschikbaar, bijvoorbeeld <code class="docutils literal notranslate"><span class="pre">num_agents:=2</span> <span class="pre">serial_port:=/dev/ttyUSB0</span></code>. Deze
+combinatie start geen robotbeschrijving of EKF.</p>
+<p>Of samen met de rest van de robot:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>bringup.launch.py<span class="w"> </span>lidar:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>Argumenten van <code class="docutils literal notranslate"><span class="pre">lidar.launch.py</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Standaard</p></th>
+<th class="head"><p>Omschrijving</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">serial_port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code></p></td>
+<td><p>Seriële poort, bijv. <code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB0</span></code> zonder udev-regel</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">serial_baudrate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">115200</span></code></p></td>
+<td><p>Baudrate (A1/A2)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">laser</span></code></p></td>
+<td><p>Moet overeenkomen met de lidar-link in de URDF</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inverted</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> als de lidar ondersteboven gemonteerd is</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">angle_compensate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Vast aantal meetpunten per scan</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scan_mode</span></code></p></td>
+<td><p>(leeg)</p></td>
+<td><p>Leeg = standaard van de lidar (A1: Standard, Express, Boost)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scan_topic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/scan</span></code></p></td>
+<td><p>Topic voor de LaserScan</p></td>
+</tr>
+</tbody>
+</table>
+<p>In <code class="docutils literal notranslate"><span class="pre">bringup.launch.py</span></code> zet <code class="docutils literal notranslate"><span class="pre">lidar:=true</span></code> de lidar aan (standaard <code class="docutils literal notranslate"><span class="pre">false</span></code>). Met <code class="docutils literal notranslate"><span class="pre">lidar_serial_port:=...</span></code> kies je een andere poort.</p>
+</section>
+<section id="controleren">
+<h2>4. Controleren<a class="headerlink" href="#controleren" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/scan<span class="w">                          </span><span class="c1"># ca. 6-7 Hz bij de A1</span>
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--once<span class="w"> </span>/scan<span class="w"> </span>--field<span class="w"> </span>header<span class="w">  </span><span class="c1"># frame_id: laser</span>
+</pre></div>
+</div>
+<p>Kijk in RViz (Fixed Frame <code class="docutils literal notranslate"><span class="pre">base_link</span></code>, display LaserScan op <code class="docutils literal notranslate"><span class="pre">/scan</span></code>) of de voorkant van de scan overeenkomt met de voorkant van de robot.
+De URDF draait de lidar 90° (<code class="docutils literal notranslate"><span class="pre">rpy=&quot;0</span> <span class="pre">0</span> <span class="pre">${pi/2}&quot;</span></code>). Past dat niet bij de echte montage, pas dan de <code class="docutils literal notranslate"><span class="pre">origin</span></code> van de <code class="docutils literal notranslate"><span class="pre">rplidar</span></code>-macro aan in <code class="docutils literal notranslate"><span class="pre">p3dx.urdf.xacro</span></code>.</p>
+</section>
+<section id="problemen">
+<h2>Problemen<a class="headerlink" href="#problemen" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cannot</span> <span class="pre">bind</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">specified</span> <span class="pre">serial</span> <span class="pre">port</span></code></strong>: de poort bestaat niet, of je hebt geen rechten. Controleer <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">/dev/rplidar</span> <span class="pre">/dev/ttyUSB*</span></code> en of de udev-regel geïnstalleerd is. Zonder regel moet de gebruiker in de groep <code class="docutils literal notranslate"><span class="pre">dialout</span></code> zitten (<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">usermod</span> <span class="pre">-aG</span> <span class="pre">dialout</span> <span class="pre">$USER</span></code>, daarna opnieuw inloggen).</p></li>
+<li><p><strong>Geen <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code></strong>: controleer met <code class="docutils literal notranslate"><span class="pre">lsusb</span></code> of <code class="docutils literal notranslate"><span class="pre">10c4:ea60</span> <span class="pre">Silicon</span> <span class="pre">Labs</span> <span class="pre">CP210x</span></code> zichtbaar is, en draai <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">udevadm</span> <span class="pre">trigger</span></code> opnieuw.</p></li>
+<li><p><strong>De motor draait, maar er komt geen data</strong>: controleer of de baudrate 115200 is.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="../raspberry_pi_hotspot/README.html" class="btn btn-neutral float-left" title="Wifi-hotspot p3dx1 op de Raspberry Pi + ROS 2 over wifi" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="../teleoperation.html" class="btn btn-neutral float-right" title="Teleoperatie" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
