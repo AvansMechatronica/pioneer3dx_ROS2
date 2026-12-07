@@ -93,7 +93,10 @@ def launch_setup(context, *args, **kwargs):
     lidar_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
             get_package_share_directory('p3dx_bringup'), 'launch', 'lidar.launch.py')),
-        launch_arguments={'serial_port': LaunchConfiguration('lidar_serial_port')}.items(),
+        launch_arguments={
+            'serial_port': LaunchConfiguration('lidar_serial_port'),
+            'yaw': LaunchConfiguration('lidar_yaw'),
+        }.items(),
         condition=IfCondition(LaunchConfiguration('lidar')),
     )
 
@@ -181,6 +184,12 @@ def generate_launch_description():
             name='lidar_serial_port',
             default_value='/dev/rplidar',
             description='RPLidar serial port'
+        ),
+
+        DeclareLaunchArgument(
+            name='lidar_yaw',
+            default_value='90',
+            description='Rotation of the lidar scan around z in degrees'
         ),
 
         OpaqueFunction(function=launch_setup)

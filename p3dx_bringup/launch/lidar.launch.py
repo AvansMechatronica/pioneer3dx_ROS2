@@ -3,17 +3,19 @@
 # Requires: sudo apt install ros-jazzy-rplidar-ros
 # Device:   /dev/rplidar (udev symlink, see config/udev/99-rplidar.rules)
 #
-# Publishes sensor_msgs/LaserScan on /scan in frame 'laser'. The 'laser' frame
-# is defined in p3dx_description/urdf/p3dx.urdf.xacro (rplidar macro), so the
-# TF base_link -> laser comes from robot_state_publisher (description launch).
+# Publishes sensor_msgs/LaserScan on /scan in frame 'laser_scan'. A static
+# transform laser -> laser_scan rotates the scan by 'yaw' degrees (default 90).
+# The 'laser' frame is defined in p3dx_description/urdf/p3dx.urdf.xacro
+# (rplidar macro), so the TF base_link -> laser comes from robot_state_publisher.
 #
 # Usage:
 #   ros2 launch p3dx_bringup lidar.launch.py
 #   ros2 launch p3dx_bringup lidar.launch.py serial_port:=/dev/ttyUSB0
+#   ros2 launch p3dx_bringup lidar.launch.py yaw:=-90
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
@@ -22,6 +24,8 @@ def generate_launch_description():
     serial_port = LaunchConfiguration('serial_port')
     serial_baudrate = LaunchConfiguration('serial_baudrate')
     frame_id = LaunchConfiguration('frame_id')
+    scan_frame_id = LaunchConfiguration('scan_frame_id')
+    yaw = LaunchConfiguration('yaw')
     inverted = LaunchConfiguration('inverted')
     angle_compensate = LaunchConfiguration('angle_compensate')
     scan_mode = LaunchConfiguration('scan_mode')
@@ -36,7 +40,13 @@ def generate_launch_description():
             description='Baudrate (A1/A2: 115200)'),
         DeclareLaunchArgument(
             'frame_id', default_value='laser',
-            description='Frame id, must match the lidar link in the URDF'),
+            description='Parent frame, must match the lidar link in the URDF'),
+        DeclareLaunchArgument(
+            'scan_frame_id', default_value='laser_scan',
+            description='Frame id of the published scan (child of frame_id)'),
+        DeclareLaunchArgument(
+            'yaw', default_value='90',
+            description='Rotation of the scan around z in degrees (counterclockwise)'),
         DeclareLaunchArgument(
             'inverted', default_value='false',
             description='Set true if the lidar is mounted upside down'),
@@ -61,11 +71,24 @@ def generate_launch_description():
                 'channel_type': 'serial',
                 'serial_port': serial_port,
                 'serial_baudrate': ParameterValue(serial_baudrate, value_type=int),
-                'frame_id': frame_id,
+                'frame_id': scan_frame_id,
                 'inverted': ParameterValue(inverted, value_type=bool),
                 'angle_compensate': ParameterValue(angle_compensate, value_type=bool),
                 'scan_mode': scan_mode,
             }],
             remappings=[('scan', scan_topic)],
+        ),
+
+        # Rotate the scan relative to the URDF lidar link
+        Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            name='laser_scan_tf',
+            output='screen',
+            arguments=[
+                '--frame-id', frame_id,
+                '--child-frame-id', scan_frame_id,
+                '--yaw', PythonExpression(['str(math.radians(float(', yaw, ')))']),
+            ],
         ),
     ])
