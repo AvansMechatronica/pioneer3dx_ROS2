@@ -2,7 +2,7 @@
 
 Getest op: Ubuntu 24.04, ROS 2 Jazzy, Slamtec RPLidar A1 (firmware 1.29, hardware rev 7).
 
-In deze configuratie hangt de RPLidar A1 met USB aan de Raspberry Pi of aan de dev-laptop, en niet aan de ESP32.
+In deze configuratie hangt de RPLidar A1 met USB aan de Raspberry Pi, en niet aan de ESP32.
 De driver `rplidar_ros` publiceert `sensor_msgs/LaserScan` op `/scan` in frame `laser`.
 Dat frame is dezelfde link als in de URDF (`p3dx_description/urdf/p3dx.urdf.xacro`). De TF `base_link -> laser` komt daardoor van robot_state_publisher.
 
@@ -23,7 +23,7 @@ sudo apt install ros-jazzy-rplidar-ros
 Zonder udev-regel krijgt de lidar een wisselende naam (`/dev/ttyUSB0`, `/dev/ttyUSB1`, ...).
 De regel `p3dx_bringup/config/udev/99-rplidar.rules` maakt de vaste symlink `/dev/rplidar` aan en geeft lees- en schrijfrechten.
 
-Voer dit uit op de computer waar de lidar aan hangt (Pi of laptop), vanuit de workspace:
+Voer dit uit op de Raspberry Pi, vanuit de workspace:
 
 ```bash
 sudo cp ~/pioneer_ws/src/pioneer3dx_ROS2/p3dx_bringup/config/udev/99-rplidar.rules /etc/udev/rules.d/

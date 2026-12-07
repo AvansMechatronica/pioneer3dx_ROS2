@@ -23,6 +23,7 @@ Welkom bij de Pioneer 3DX documentatie!
    :caption: Contents:
 
    documentation/summary.md
+   documentation/system_overview/README.md
    documentation/installation.md
    documentation/simulation.md
    documentation/real_robot_setup.md

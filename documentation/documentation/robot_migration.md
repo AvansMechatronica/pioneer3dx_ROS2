@@ -43,41 +43,14 @@ PCB Layout van het processorbord. De componenten zijn als volgt:
 | 14 | U1 | 1 | MPU6050 |
 
 :::{warning}
-Gebruik alleen een originele ESP32-S3-DevKitC van Espressif. Er zijn veel namaak ESP32-S3 boards op de markt die mogelijk niet correct functioneren. Bekend issue met namaak ESP32-S3 dat het LiteFS bestandssysteem niet correct functioneert, wat kan leiden tot problemen met het opslaan van de wifi configuratie.
+Gebruik alleen een originele ESP32-S3-DevKitC van Espressif. Er zijn veel namaak ESP32-S3 boards op de markt die mogelijk niet correct functioneren.
 :::
 
 ## Programmeren van de processor
 In de directory ` ESP32/ros_controller` van de Pioneer 3DX repository is de code te vinden die op de ESP32-S3 device moet worden geprogrammeerd. Deze code is verantwoordelijk voor het aansturen van de robot en het communiceren met de ROS2 nodes. Je kunt deze code uploaden naar de ESP32-S3 met Visual Studio Code en de PlatformIO extension. 
 
 
-:::::{card} 
-
-::::{tab-set}
-
-:::{tab-item} Wifi configuratie
-
-Selecteer in Visual Studio Code de `esp32-s3-wroom-wifi` environment.
-
-**Upload Filesystem image**
-
-Om de wifi configuratie op te slaan, moet er een filesystem image worden geüpload naar de ESP32-S3 device. Dit kan worden gedaan met de volgende commando's in de terminal van Visual Studio Code:
-```bash
-cd ESP32/ros_controller
-pio run --target uploadfs -e esp32-s3-wroom-wifi
-```
-
-**Upload firmware**
-Om de firmware te uploaden naar de ESP32-S3 device, kan het volgende commando worden gebruikt in de terminal van Visual Studio Code:
-```bash
-cd ESP32/ros_controller
-pio run --target upload -e esp32-s3-wroom-wifi
-```
-
-:::
-
-:::{tab-item} USB Configuratie
-
-Selecteer in Visual Studio Code de `esp32-s3-wroom-usb` environment.
+Selecteer in Visual Studio Code de `esp32-s3-wroom-usb` environment. Het processorboard communiceert via USB (micro-ROS over serieel) met de Raspberry Pi.
 
 **Upload firmware**
 
@@ -87,60 +60,23 @@ cd ESP32/ros_controller
 pio run --target upload -e esp32-s3-wroom-usb
 ```
 
-:::
-
-::::
-
-:::::
-
-
-:::{note}
-In de `build_flags` sectie van de geselecteerde environment kan er geslecteerd worden welk type Lidar er wordt gebruikt. Standaard is dit ingesteld op de YD-T-mini, maar dit kan worden aangepast naar de LDS-08 door de juiste environment te wijzigen:
+:::{important}
+De lidar (RPLidar A1) hangt via USB aan de Raspberry Pi, niet aan het processorboard. Zet daarom in de `build_flags` van de `esp32-s3-wroom-usb` environment `INCLUDE_LIDAR` uit. Staat deze aan zonder lidar op het processorboard, dan blijft de firmware bij het opstarten wachten op "Lidar Wait for sync".
 ```ini
 build_flags = 
-; Enable WiFi
-  -DWIFI 
-; Enable WiFi config debug
-  -DNETWORK_CONFIG_DEBUG
-; Enable native USB CDC serial on ESP32-S3, do not change this when using WiFi transport for micro-ROS 
+; Enable native USB CDC serial on ESP32-S3
   -DARDUINO_USB_MODE=1
   -DARDUINO_USB_CDC_ON_BOOT=1
-; Enable TFT print for WiFi status
-  -DWIFI_INCLUDE_TFT_PRINT
-; Enable general debugging
-;  -DDEBUG 
-; Enable motor controller debug
-;  -DDEBUG_MOTOR_CONTROLLER 
-; Detach encoder interrupts during critical sections to prevent issues with the ESP32-S3's USB CDC implementation, use with caution as it may cause missed encoder ticks
-; -DDE_ATTACH_ENCODER_INTERRUPTS
 ; Enable multiple executors for publishers
   -DMULTIPLE_PUBLISH_EXECUTORS
 ; Enable bumper handling 
   -DHANDLE_BUMPERS 
-; Enable LIDAR
-  -DINCLUDE_LIDAR
-; Lidar type, choose one of the following based on your hardware
-;  -DLIDAR_LDS08
-; LIDAR angle offset for LDS-08, adjust as needed for your specific mounting orientation
-;  -DLIDAR_ANGLE_OFFSET=-90 
-; Invert LIDAR scan for LDS-08, adjust as needed based on your specific mounting orientation and desired scan direction
-;  -DLIDAR_INVERT_SCAN 
-  -DLIDAR_YD_T_MINI
-; LiDAR angle offset for YDLIDAR T-mini Plus, adjust as needed for your specific mounting orientation
-  -DLIDAR_ANGLE_OFFSET=180
-; Invert LIDAR scan for YDLIDAR T-mini Plus, adjust as needed based on your specific mounting orientation and desired scan direction  
-  -DLIDAR_INVERT_SCAN 
-; Enable LIDAR debug
-  -DDEBUG_LIDAR
-; Set core debug level to maximum
- -DCORE_DEBUG_LEVEL=3
-; Enable IMU not tested yet, use with caution
+; Lidar op het processorboard: uit, de RPLidar hangt aan de Raspberry Pi
+;  -DINCLUDE_LIDAR
+; Enable IMU (MPU6050), publiceert /imu/data. Nog niet getest, use with caution
 ;  -DINCLUDE_IMU 
-; Enable IMU debug
-;  -DDEBUG_IMU
-; Enable IMU acquisition debug
-;  -DDEBUG_IMU_AQUISITION
 
+board_microros_transport = serial
 ```
 :::
 
@@ -154,7 +90,7 @@ Verwijder het oude processorbord uit de Pioneer 3DX robot en installeer het nieu
 * Sluit de front-bumpers aan op de J3 connector van het processorbord.
 * Sluit de rear-bumpers aan op de J1 connector van het processorbord.
 * Sluit het digital display aan op de U4 connector van het processorbord (gebruik hiervoor bandkabel).
-* Sluit de Lidar aan op de J6 connector van het processorbord.(zie verderop voor de verschillende Lidar carriers)
+* De J6 (lidar) connector van het processorbord blijft leeg: de RPLidar A1 wordt met USB op de Raspberry Pi aangesloten (zie [RPLidar](./rplidar/README.md)).
 * Sluit de voeding van het motordriver-board aan op de J5 connector van het processorbord.
     * Verwijder de gele draad van de voeding uit het motordriver-board.
     * Let op dat de bedrading van de voeding correct is.
@@ -194,8 +130,12 @@ Na modificatie
 * Herhaal bovenstaande stappen voor zowel de front-bumpers als de rear-bumpers.
 
 
-## Lidar configurarties
-Er zijn twee verschillende Lidar opties beschikbaar voor de Pioneer 3DX robot: de LDS-08 en de YD-T-mini. Beide Lidar's kunnen worden geïntegreerd met het nieuwe processorbord en bieden verschillende functies en prestaties.
+## Lidar configuraties
+In de standaardconfiguratie wordt een Slamtec RPLidar A1 gebruikt die via USB op de Raspberry Pi is aangesloten. Zie [RPLidar](./rplidar/README.md).
+
+:::{note}
+De onderstaande lidars (LDS-08 en YD-T-mini) op de J6 connector van het processorbord worden niet meer gebruikt in de standaardconfiguratie. De informatie blijft hier staan als referentie.
+:::
 
 Voordat je de lidar aan kun sluiten dien je de draden van de lidar te verlengen zodat deze bij de J6 connector van het processorbord kunnen worden aangesloten. Gebruik voor de verleng draden dezelfde kleur codering als de originele draden van de lidar om verwarring te voorkomen. Sluit vervolgens de verlengde draden aan op de J6 connector van het processorbord volgens schema.
 
