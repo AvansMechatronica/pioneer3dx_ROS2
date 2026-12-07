@@ -1,0 +1,7 @@
+.version-switcher { margin-top: 0.6em; }
+.version-switcher select {
+  font-size: 90%;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
