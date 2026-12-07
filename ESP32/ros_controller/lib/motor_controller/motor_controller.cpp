@@ -1,4 +1,5 @@
 #include "motor_controller.h"
+#include <esp_arduino_version.h>
 
 
 
@@ -27,9 +28,16 @@ MotorController::MotorController(int8_t ledcChannel,
 
 
   // initializing PWM signal parameters
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  if (!ledcAttachChannel(this->Pwm, PWM_FREQUENCY, PWM_RESOLUTION, this->ledcChannel)) {
+    Serial.printf("Failed to attach motor PWM pin %d to channel %d\n", this->Pwm, this->ledcChannel);
+  }
+  ledcWrite(this->Pwm, 0);
+#else
   ledcSetup(this->ledcChannel, PWM_FREQUENCY, PWM_RESOLUTION);
   ledcAttachPin(this->Pwm, this->ledcChannel);
   ledcWrite(this->ledcChannel, 0);
+#endif
   digitalWrite(Dir, LOW);
 }
 
@@ -140,13 +148,21 @@ void MotorController::moveBase(float ActuatingSignal) {
     }
 #endif
     // Schrijf PWM-waarde uit naar de motor driver
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+    ledcWrite(this->Pwm, dutyCycle);
+#else
     ledcWrite(this->ledcChannel, dutyCycle);
+#endif
   }
 }
 
 
 void MotorController::disable() {
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  ledcWrite(this->Pwm, 0);
+#else
   ledcWrite(this->ledcChannel, 0);
+#endif
   digitalWrite(Dir, LOW);
   enabled = false;
 }

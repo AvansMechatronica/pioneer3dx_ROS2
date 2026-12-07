@@ -1,11 +1,18 @@
 #include "buzzer.h"
+#include <esp_arduino_version.h>
 
 Buzzer::Buzzer(uint8_t pin, uint8_t channel)
     : _pin(pin), _channel(channel), _stopTime(0), _playing(false) {
     // Configure PWM channel with 8-bit resolution
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+    if (!ledcAttachChannel(_pin, 1000, PWM_RESOLUTION, _channel)) {
+        Serial.printf("Failed to attach buzzer PWM pin %u to channel %u\n", _pin, _channel);
+    }
+#else
     ledcSetup(_channel, 1000, PWM_RESOLUTION);
     // Attach the channel to the GPIO pin
     ledcAttachPin(_pin, _channel);
+#endif
     // Make sure buzzer is off initially
     toneOff();
 }
@@ -21,8 +28,13 @@ void Buzzer::tone(uint32_t frequency, uint32_t duration) {
 void Buzzer::toneOn(uint32_t frequency) {
     if (frequency > 0) {
         // Set the frequency and start the tone with 50% duty cycle
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+        ledcWriteTone(_pin, frequency);
+        ledcWrite(_pin, 128);
+#else
         ledcWriteTone(_channel, frequency);
         ledcWrite(_channel, 128);  // 50% duty cycle (128/255)
+#endif
         _playing = true;
     } else {
         toneOff();
@@ -31,7 +43,11 @@ void Buzzer::toneOn(uint32_t frequency) {
 
 void Buzzer::toneOff() {
     // Stop the tone by setting duty cycle to 0
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+    ledcWrite(_pin, 0);
+#else
     ledcWrite(_channel, 0);
+#endif
     _playing = false;
     _stopTime = 0;
 }

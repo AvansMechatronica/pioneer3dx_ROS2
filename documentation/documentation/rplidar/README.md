@@ -3,11 +3,14 @@
 Getest op: Ubuntu 24.04, ROS 2 Jazzy, Slamtec RPLidar A1 (firmware 1.29, hardware rev 7).
 
 In deze configuratie hangt de RPLidar A1 met USB aan de Raspberry Pi, en niet aan de ESP32.
-De driver `rplidar_ros` publiceert `sensor_msgs/LaserScan` op `/scan` in frame `laser`.
-Dat frame is dezelfde link als in de URDF (`p3dx_description/urdf/p3dx.urdf.xacro`). De TF `base_link -> laser` komt daardoor van robot_state_publisher.
+De driver `rplidar_ros` publiceert `sensor_msgs/LaserScan` op `/scan` in frame `laser_scan`.
+`lidar.launch.py` publiceert daarnaast een statische transform `laser -> laser_scan`, die de scan standaard 90° draait (argument `yaw`).
+Het frame `laser` is de lidar-link uit de URDF (`p3dx_description/urdf/p3dx.urdf.xacro`). De TF `base_link -> laser` komt van robot_state_publisher.
 
 ```
- [RPLidar A1] --USB (CP2102, 115200 baud)--> /dev/rplidar --> rplidar_node --> /scan (frame: laser)
+ [RPLidar A1] --USB (CP2102, 115200 baud)--> /dev/rplidar --> rplidar_node --> /scan (frame: laser_scan)
+
+ TF: base_link --(URDF)--> laser --(lidar.launch.py, yaw)--> laser_scan
 ```
 
 ## 1. Driver installeren
@@ -76,23 +79,27 @@ Argumenten van `lidar.launch.py`:
 |--------------------|----------------|-----------------------------------------------------------|
 | `serial_port`      | `/dev/rplidar` | Seriële poort, bijv. `/dev/ttyUSB0` zonder udev-regel     |
 | `serial_baudrate`  | `115200`       | Baudrate (A1/A2)                                          |
-| `frame_id`         | `laser`        | Moet overeenkomen met de lidar-link in de URDF            |
+| `frame_id`         | `laser`        | Parent-frame, moet overeenkomen met de lidar-link in de URDF |
+| `scan_frame_id`    | `laser_scan`   | Frame van de gepubliceerde scan (child van `frame_id`)    |
+| `yaw`              | `90`           | Draaiing van de scan om de z-as in graden (linksom positief) |
 | `inverted`         | `false`        | `true` als de lidar ondersteboven gemonteerd is           |
 | `angle_compensate` | `true`         | Vast aantal meetpunten per scan                           |
 | `scan_mode`        | (leeg)         | Leeg = standaard van de lidar (A1: Standard, Express, Boost) |
 | `scan_topic`       | `/scan`        | Topic voor de LaserScan                                   |
 
-In `bringup.launch.py` zet `lidar:=true` de lidar aan (standaard `false`). Met `lidar_serial_port:=...` kies je een andere poort.
+In `bringup.launch.py` zet `lidar:=true` de lidar aan (standaard `false`). Met `lidar_serial_port:=...` kies je een andere poort, en met `lidar_yaw:=...` een andere draaiing.
 
 ## 4. Controleren
 
 ```bash
 ros2 topic hz /scan                          # ca. 6-7 Hz bij de A1
-ros2 topic echo --once /scan --field header  # frame_id: laser
+ros2 topic echo --once /scan --field header  # frame_id: laser_scan
+ros2 run tf2_ros tf2_echo laser laser_scan     # RPY (degree) [0, 0, 90]
 ```
 
 Kijk in RViz (Fixed Frame `base_link`, display LaserScan op `/scan`) of de voorkant van de scan overeenkomt met de voorkant van de robot.
-De URDF draait de lidar 90° (`rpy="0 0 ${pi/2}"`). Past dat niet bij de echte montage, pas dan de `origin` van de `rplidar`-macro aan in `p3dx.urdf.xacro`.
+Klopt de richting niet, pas dan de draaiing aan bij het starten, bijvoorbeeld `ros2 launch p3dx_bringup lidar.launch.py yaw:=-90` (of `yaw:=0`, `yaw:=180`).
+Let op: de URDF draait de lidar-link zelf ook al 90° (`rpy="0 0 ${pi/2}"`), en die draaiing telt op bij `yaw`.
 
 ## Problemen
 

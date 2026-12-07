@@ -113,11 +113,11 @@ def launch_setup(context, *args, **kwargs):
     )
 
     return [
-        micro_ros_agent_node,
+        #micro_ros_agent_node,
         description_launch,
         status_monitor_node,
         ekf_node,
-        lidar_launch,
+        #lidar_launch,
     ]
 
 
