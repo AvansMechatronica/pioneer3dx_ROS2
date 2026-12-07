@@ -5,9 +5,19 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: write
 
+# Voorkom dat twee versies tegelijk naar gh-pages schrijven.
+concurrency:
+  group: ${{ github.event_name != 'pull_request' && 'gh-pages-deploy' || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   docs:
     runs-on: ubuntu-latest
+    env:
+      DOCS_VERSION: ${{ github.ref_name }}
+      # Alleen branches met een jaartal als naam (2026, 2027, ...) worden gepubliceerd.
+      IS_VERSION_BRANCH: ${{ github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/20') }}
+      IS_DEFAULT_BRANCH: ${{ github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,11 +26,38 @@ jobs:
       - name: Sphinx build
         run: |
           sphinx-build documentation _build
-      - name: Deploy to GitHub Pages
+
+      - name: Deploy versie naar gh-pages/<branch>
         uses: peaceiris/actions-gh-pages@v3
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/jazzy' }}
+        if: ${{ env.IS_VERSION_BRANCH == 'true' }}
         with:
           publish_branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: _build/
-          force_orphan: true
+          destination_dir: ${{ github.ref_name }}
+          keep_files: false
+
+      # De default-branch bepaalt de startpagina (redirect) en de versielijst.
+      - name: Startpagina en versielijst maken
+        if: ${{ env.IS_VERSION_BRANCH == 'true' && env.IS_DEFAULT_BRANCH == 'true' }}
+        run: |
+          mkdir -p _site_root
+          cp documentation/_root/versions.json _site_root/
+          touch _site_root/.nojekyll
+          cat > _site_root/index.html <<HTML
+          <!DOCTYPE html>
+          <html><head><meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=./${{ github.ref_name }}/">
+          <link rel="canonical" href="./${{ github.ref_name }}/">
+          <title>ROS2 Pioneer 3DX</title></head>
+          <body><a href="./${{ github.ref_name }}/">Naar de documentatie (${{ github.ref_name }})</a></body></html>
+          HTML
+
+      - name: Deploy startpagina naar gh-pages
+        uses: peaceiris/actions-gh-pages@v3
+        if: ${{ env.IS_VERSION_BRANCH == 'true' && env.IS_DEFAULT_BRANCH == 'true' }}
+        with:
+          publish_branch: gh-pages
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: _site_root/
+          keep_files: true
