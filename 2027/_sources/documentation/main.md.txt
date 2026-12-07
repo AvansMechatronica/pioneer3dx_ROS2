@@ -37,24 +37,9 @@ ros2 launch p3dx_navigation localization.launch.py map:=/home/gerard/pioneer_ws/
 ```
 
 
-Hardware
-USB:
-
-WiFi:
-Setup EPS32 lite filesystem see:
-[setup filesystem](https://randomnerdtutorials.com/esp32-vs-code-platformio-littlefs/)
+Hardware (USB, on the Raspberry Pi)
 
 Bringup microros:
-Wifi
-```
-ros2 launch p3dx_bringup wifi.launch.py
-```
-of
-```
-ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888 -v6
-```
-
-USB
 ```
 ros2 launch p3dx_bringup usb.launch.py
 ```

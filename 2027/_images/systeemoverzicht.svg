@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860">
+<defs><marker id="m2f6fb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb3"/></marker><marker id="m6b5bb5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b5bb5"/></marker><marker id="mc77d12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c77d12"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text xml:space="preserve" x="720.0" y="42" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1f2933">Pioneer P3-DX: systeemoverzicht (ROS 2 Jazzy)</text>
+<rect x="30" y="90" width="355" height="480" rx="14" fill="#e8f1fb" stroke="#2f6fb3" stroke-width="2"/>
+<text xml:space="preserve" x="48" y="122" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#1d4f86">Development computer (laptop)</text>
+<text xml:space="preserve" x="48" y="144" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#334e68">Ubuntu 24.04 · ROS 2 Jazzy</text>
+<rect x="48" y="166" width="319" height="50" rx="7" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text xml:space="preserve" x="60" y="188" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">rviz2</text>
+<text xml:space="preserve" x="60" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">visualisatie: kaart, scan, robotmodel</text>
+<rect x="48" y="228" width="319" height="50" rx="7" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text xml:space="preserve" x="60" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">teleop</text>
+<text xml:space="preserve" x="60" y="268" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">joystick (joy_linux) / teleop_twist_keyboard</text>
+<rect x="48" y="290" width="319" height="50" rx="7" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text xml:space="preserve" x="60" y="312" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">p3dx_status_monitor</text>
+<text xml:space="preserve" x="60" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">GUI: status bekijken, robot resetten</text>
+<rect x="48" y="352" width="319" height="50" rx="7" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text xml:space="preserve" x="60" y="374" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">SLAM (slam_toolbox) / Nav2</text>
+<text xml:space="preserve" x="60" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">kaart maken → /map, navigeren → /cmd_vel</text>
+<rect x="48" y="414" width="319" height="50" rx="7" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text xml:space="preserve" x="60" y="436" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">colcon build / ssh / PlatformIO</text>
+<text xml:space="preserve" x="60" y="454" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">ontwikkelen, firmware flashen</text>
+<text xml:space="preserve" x="48" y="550" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#1d4f86">ROS_DOMAIN_ID=0</text>
+<rect x="530" y="90" width="400" height="480" rx="14" fill="#eaf7ee" stroke="#2e8b57" stroke-width="2"/>
+<text xml:space="preserve" x="548" y="122" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#1f6b43">Raspberry Pi 5  (hostname p3dx1)</text>
+<text xml:space="preserve" x="548" y="144" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#334e68">Ubuntu 24.04 Server · ROS 2 Jazzy · op de robot</text>
+<text xml:space="preserve" x="548" y="170" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#52606d">bringup.launch.py status_monitor:=false</text>
+<rect x="548" y="184" width="364" height="50" rx="7" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text xml:space="preserve" x="560" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">micro_ros_agent</text>
+<text xml:space="preserve" x="560" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">brug micro-ROS (serieel) ↔ ROS 2 DDS</text>
+<rect x="548" y="246" width="364" height="50" rx="7" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text xml:space="preserve" x="560" y="268" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">robot_state_publisher</text>
+<text xml:space="preserve" x="560" y="286" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">URDF → /tf, /robot_description</text>
+<rect x="548" y="308" width="364" height="50" rx="7" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text xml:space="preserve" x="560" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">ekf_filter_node (robot_localization)</text>
+<text xml:space="preserve" x="560" y="348" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">/odom/unfiltered → /odom + tf odom→base_footprint</text>
+<rect x="548" y="370" width="364" height="50" rx="7" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5"/>
+<text xml:space="preserve" x="560" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">rplidar_node (rplidar_ros)</text>
+<text xml:space="preserve" x="560" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">/dev/rplidar → /scan  (lidar:=true)</text>
+<text xml:space="preserve" x="548" y="526" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#1f6b43">wlan0: hotspot p3dx1 → 10.42.0.1</text>
+<text xml:space="preserve" x="548" y="546" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#1f6b43">eth0:  192.168.2.43   ROS_DOMAIN_ID=0</text>
+<rect x="1090" y="90" width="330" height="330" rx="14" fill="#fdf3e3" stroke="#c77d12" stroke-width="2"/>
+<text xml:space="preserve" x="1108" y="122" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#8a5300">micro-ROS board</text>
+<text xml:space="preserve" x="1108" y="144" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#334e68">ESP32-S3 (N16R8) · eigen PCB</text>
+<text xml:space="preserve" x="1108" y="174" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">Abonneert op:</text>
+<text xml:space="preserve" x="1118" y="196" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#1f2933">/cmd_vel        Twist</text>
+<text xml:space="preserve" x="1118" y="217" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#1f2933">/p3dx/reset     Bool</text>
+<text xml:space="preserve" x="1108" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">Publiceert:</text>
+<text xml:space="preserve" x="1118" y="272" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#1f2933">/odom/unfiltered  Odometry</text>
+<text xml:space="preserve" x="1118" y="293" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#1f2933">/joint_states     JointState</text>
+<text xml:space="preserve" x="1118" y="314" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#1f2933">/p3dx/status      Status</text>
+<text xml:space="preserve" x="1118" y="335" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#1f2933">/imu/data         Imu  (*)</text>
+<text xml:space="preserve" x="1108" y="370" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#52606d">Motorregeling + odometrie</text>
+<text xml:space="preserve" x="1108" y="390" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#52606d">lokaal op de ESP32 (FreeRTOS-taken)</text>
+<rect x="1130" y="470" width="290" height="50" rx="7" fill="#fffaf0" stroke="#c77d12" stroke-width="1.5"/>
+<text xml:space="preserve" x="1142" y="492" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">Motoren + encoders</text>
+<text xml:space="preserve" x="1142" y="510" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">2× PWM/DIR + kwadratuur-encoders (L/R)</text>
+<rect x="1130" y="536" width="290" height="50" rx="7" fill="#fffaf0" stroke="#c77d12" stroke-width="1.5"/>
+<text xml:space="preserve" x="1142" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">IMU MPU6050</text>
+<text xml:space="preserve" x="1142" y="576" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">I²C (SDA 36 / SCL 37), INT 38</text>
+<rect x="1130" y="602" width="290" height="50" rx="7" fill="#fffaf0" stroke="#c77d12" stroke-width="1.5"/>
+<text xml:space="preserve" x="1142" y="624" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">Statusdisplay 1.77" TFT</text>
+<text xml:space="preserve" x="1142" y="642" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">ST7735 via SPI, door firmware aangestuurd</text>
+<rect x="1130" y="668" width="290" height="50" rx="7" fill="#fffaf0" stroke="#c77d12" stroke-width="1.5"/>
+<text xml:space="preserve" x="1142" y="690" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2933">Bumpers, buzzer, motor-enable</text>
+<text xml:space="preserve" x="1142" y="708" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">GPIO, origineel P3-DX paneel (UCP)</text>
+<line x1="1108" y1="420" x2="1108" y2="693" stroke="#c77d12" stroke-width="2.5"/>
+<line x1="1108" y1="495" x2="1130" y2="495" stroke="#c77d12" stroke-width="2" marker-end="url(#mc77d12)"/>
+<line x1="1108" y1="561" x2="1130" y2="561" stroke="#c77d12" stroke-width="2" marker-end="url(#mc77d12)"/>
+<line x1="1108" y1="627" x2="1130" y2="627" stroke="#c77d12" stroke-width="2" marker-end="url(#mc77d12)"/>
+<line x1="1108" y1="693" x2="1130" y2="693" stroke="#c77d12" stroke-width="2" marker-end="url(#mc77d12)"/>
+<rect x="590" y="660" width="280" height="66" rx="10" fill="#f0eefb" stroke="#6b5bb5" stroke-width="2"/>
+<text xml:space="preserve" x="730.0" y="688" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#4b3d8f">Slamtec RPLidar A1</text>
+<text xml:space="preserve" x="730.0" y="710" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#52606d">360° laserscanner op de robot</text>
+<line x1="730.0" y1="570" x2="730.0" y2="660" stroke="#6b5bb5" stroke-width="2.5" marker-start="url(#m6b5bb5)" marker-end="url(#m6b5bb5)"/>
+<text xml:space="preserve" x="742.0" y="602" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#4b3d8f">USB  /dev/rplidar · 115200 baud</text>
+<line x1="385" y1="340" x2="530" y2="340" stroke="#2f6fb3" stroke-width="3" marker-start="url(#m2f6fb3)" marker-end="url(#m2f6fb3)"/>
+<text xml:space="preserve" x="395" y="278" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#1d4f86">Wi-Fi hotspot</text>
+<text xml:space="preserve" x="395" y="299" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#1d4f86">p3dx1, of</text>
+<text xml:space="preserve" x="395" y="320" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#1d4f86">ethernet (LAN)</text>
+<text xml:space="preserve" x="395" y="366" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">ROS 2 DDS</text>
+<text xml:space="preserve" x="395" y="384" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">domain 0</text>
+<text xml:space="preserve" x="395" y="402" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933"></text>
+<text xml:space="preserve" x="395" y="420" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">/cmd_vel →</text>
+<text xml:space="preserve" x="395" y="438" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">← /scan /odom</text>
+<text xml:space="preserve" x="395" y="456" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">← /tf /map*</text>
+<text xml:space="preserve" x="395" y="474" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">← /p3dx/status</text>
+<text xml:space="preserve" x="395" y="492" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">/p3dx/reset →</text>
+<line x1="930" y1="280" x2="1090" y2="280" stroke="#c77d12" stroke-width="3" marker-start="url(#mc77d12)" marker-end="url(#mc77d12)"/>
+<text xml:space="preserve" x="940" y="222" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#8a5300">USB serieel</text>
+<text xml:space="preserve" x="940" y="243" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#8a5300">/dev/ttyACM0</text>
+<text xml:space="preserve" x="940" y="306" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">micro-ROS</text>
+<text xml:space="preserve" x="940" y="324" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">XRCE-DDS</text>
+<text xml:space="preserve" x="940" y="342" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2933">115200 baud</text>
+<text xml:space="preserve" x="30" y="814" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">(*) IMU-publisher alleen met -DINCLUDE_IMU in platformio.ini (staat nu uit); EKF gebruikt standaard alleen wielodometrie (ekf.yaml).</text>
+<text xml:space="preserve" x="30" y="832" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#52606d">/map alleen als SLAM/Nav2 draait. Nav2 en SLAM kunnen ook op de Pi draaien; rviz2 hoort op de laptop.</text>
+</svg>

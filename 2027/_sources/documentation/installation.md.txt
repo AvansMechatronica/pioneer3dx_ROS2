@@ -77,7 +77,7 @@ ros2 launch p3dx_gazebo p3dx_mazeworld.launch.py
 
 ## microROS agent
 
-De p3dx-robot maakt gebruik van microROS om te communiceren met de host-computer.
+De p3dx-robot maakt gebruik van microROS om via USB (serieel) te communiceren met de Raspberry Pi. Installeer de microROS agent daarom op de Raspberry Pi.
 
 ### Installatie microROS agent
 

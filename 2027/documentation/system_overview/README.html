@@ -1,0 +1,231 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systeemoverzicht &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/version_switcher.css?v=642ec124" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=da6e2728"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../_static/version_switcher.js?v=d6ca6292"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="Installatie" href="../installation.html" />
+    <link rel="prev" title="Inleiding" href="../summary.html" />
+   
+  <meta name="docs-version" content="2027">
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ROS2 Pioneer 3DX
+              <img src="../../_static/avans-hogeschool.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../summary.html">Inleiding</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Systeemoverzicht</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#development-computer-laptop">Development computer (laptop)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#raspberry-pi-5">Raspberry Pi 5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#micro-ros-board-esp32-s3">micro-ROS board (ESP32-S3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rplidar-a1">RPLidar A1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#afbeelding-aanpassen">Afbeelding aanpassen</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation.html">Simulatie wereld modellen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../teleoperation.html">Teleoperatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../navigation.html">Navigatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../robot_migration.html">Robot migratie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Veel gestelde vragen</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ROS2 Pioneer 3DX</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Systeemoverzicht</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/documentation/system_overview/README.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="systeemoverzicht">
+<h1>Systeemoverzicht<a class="headerlink" href="#systeemoverzicht" title="Link to this heading"></a></h1>
+<p><img alt="Systeemoverzicht P3-DX" src="../../_images/systeemoverzicht.svg" /></p>
+<p>Het systeem bestaat uit drie rekeneenheden die samen één ROS 2 Jazzy-netwerk vormen.</p>
+<section id="development-computer-laptop">
+<h2>Development computer (laptop)<a class="headerlink" href="#development-computer-laptop" title="Link to this heading"></a></h2>
+<ul>
+<li><p>Ubuntu 24.04 met ROS 2 Jazzy.</p></li>
+<li><p>Hierop draaien de grafische tools: <code class="docutils literal notranslate"><span class="pre">rviz2</span></code>, de status monitor (<code class="docutils literal notranslate"><span class="pre">p3dx_status_monitor</span></code>), teleoperatie (joystick of toetsenbord) en eventueel SLAM en Nav2.</p></li>
+<li><p>De status monitor start je op de laptop met:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>p3dx_utils<span class="w"> </span>p3dx_status_monitor
+</pre></div>
+</div>
+</li>
+<li><p>Verbinding met de robot via de Wi-Fi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> van de Raspberry Pi (Pi op <code class="docutils literal notranslate"><span class="pre">10.42.0.1</span></code>, zie <a class="reference internal" href="../raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot</span></a>) of via ethernet (<code class="docutils literal notranslate"><span class="pre">192.168.2.43</span></code>).</p></li>
+<li><p>ROS 2 communiceert via DDS. Laptop en Pi moeten dezelfde <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> gebruiken: <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+</ul>
+</section>
+<section id="raspberry-pi-5">
+<h2>Raspberry Pi 5<a class="headerlink" href="#raspberry-pi-5" title="Link to this heading"></a></h2>
+<ul>
+<li><p>Zit op de robot, Ubuntu 24.04 Server met ROS 2 Jazzy, workspace <code class="docutils literal notranslate"><span class="pre">~/p3dx_ws</span></code>.</p></li>
+<li><p>Wordt gestart met:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>bringup.launch.py<span class="w"> </span>base_serial_port:<span class="o">=</span>/dev/ttyACM0<span class="w"> </span>micro_ros_transport:<span class="o">=</span>serial<span class="w"> </span>lidar:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>status_monitor:<span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</li>
+<li><p>Met <code class="docutils literal notranslate"><span class="pre">status_monitor:=false</span></code> start de status monitor niet op de Pi (die draait op de laptop). De launch start dan:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">micro_ros_agent</span></code>: de brug tussen het micro-ROS board (serieel) en het ROS 2-netwerk.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code>: publiceert het robotmodel (URDF) en de vaste transformaties.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ekf_filter_node</span></code> (robot_localization): maakt van <code class="docutils literal notranslate"><span class="pre">/odom/unfiltered</span></code> de gefilterde <code class="docutils literal notranslate"><span class="pre">/odom</span></code> en de transformatie <code class="docutils literal notranslate"><span class="pre">odom</span> <span class="pre">→</span> <span class="pre">base_footprint</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rplidar_node</span></code>: de driver van de RPLidar A1 (met <code class="docutils literal notranslate"><span class="pre">lidar:=true</span></code>), publiceert <code class="docutils literal notranslate"><span class="pre">/scan</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="micro-ros-board-esp32-s3">
+<h2>micro-ROS board (ESP32-S3)<a class="headerlink" href="#micro-ros-board-esp32-s3" title="Link to this heading"></a></h2>
+<p>Het eigen processorbord vervangt de originele controller. Het is via USB verbonden met de Pi (<code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code>, micro-ROS over serieel, 115200 baud).</p>
+<p>De firmware regelt lokaal (FreeRTOS-taken):</p>
+<ul class="simple">
+<li><p><strong>Motoren en encoders</strong>: snelheidsregeling van de twee wielen op basis van <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code>, en odometrie uit de encoders.</p></li>
+<li><p><strong>IMU (MPU6050)</strong> via I²C. Publiceert <code class="docutils literal notranslate"><span class="pre">/imu/data</span></code> als de firmware met <code class="docutils literal notranslate"><span class="pre">-DINCLUDE_IMU</span></code> is gebouwd (staat standaard uit in <code class="docutils literal notranslate"><span class="pre">platformio.ini</span></code>).</p></li>
+<li><p><strong>Statusdisplay 1.77” TFT (ST7735)</strong> via SPI. Het display wordt door de firmware zelf aangestuurd en toont de status (verbinding, reset, motoren).</p></li>
+<li><p><strong>Bumpers, buzzer en motor-enable</strong> via het originele P3-DX paneel.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Richting</p></th>
+<th class="head"><p>Topic</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pi → board</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_msgs/Twist</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pi → board</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/p3dx/reset</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std_msgs/Bool</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>board → Pi</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/odom/unfiltered</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nav_msgs/Odometry</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>board → Pi</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/joint_states</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/JointState</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>board → Pi</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/p3dx/status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p3dx_interfaces/Status</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>board → Pi</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/imu/data</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/Imu</span></code> (optioneel)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>De micro-ROS firmware gebruikt <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> 0. Gebruik dus op de Pi én de laptop <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">ROS_DOMAIN_ID=0</span></code>.</p>
+</div>
+</section>
+<section id="rplidar-a1">
+<h2>RPLidar A1<a class="headerlink" href="#rplidar-a1" title="Link to this heading"></a></h2>
+<p>De lidar hangt via USB rechtstreeks aan de Raspberry Pi (udev-symlink <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code>, 115200 baud) en wordt uitgelezen door <code class="docutils literal notranslate"><span class="pre">rplidar_node</span></code>. Zie <a class="reference internal" href="../rplidar/README.html"><span class="std std-doc">RPLidar</span></a>.</p>
+</section>
+<section id="afbeelding-aanpassen">
+<h2>Afbeelding aanpassen<a class="headerlink" href="#afbeelding-aanpassen" title="Link to this heading"></a></h2>
+<p>De bron van het diagram is <code class="docutils literal notranslate"><span class="pre">documentation/images/systeemoverzicht.svg</span></code>. Dit is een gewone SVG die je met bijvoorbeeld Inkscape kunt bewerken.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="../summary.html" class="btn btn-neutral float-left" title="Inleiding" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="../installation.html" class="btn btn-neutral float-right" title="Installatie" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

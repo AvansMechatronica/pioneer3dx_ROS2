@@ -55,6 +55,7 @@
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie wereld modellen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Fysieke robot setup</a></li>
@@ -122,21 +123,8 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ros2</span> <span class="n">launch</span> <span class="n">p3dx_navigation</span> <span class="n">localization</span><span class="o">.</span><span class="n">launch</span><span class="o">.</span><span class="n">py</span> <span class="nb">map</span><span class="o">:=/</span><span class="n">home</span><span class="o">/</span><span class="n">gerard</span><span class="o">/</span><span class="n">pioneer_ws</span><span class="o">/</span><span class="n">src</span><span class="o">/</span><span class="n">pioneer3dx_ROS2</span><span class="o">/</span><span class="n">p3dx_navigation</span><span class="o">/</span><span class="n">maps</span><span class="o">/</span><span class="n">maze</span><span class="o">.</span><span class="n">yaml</span>
 </pre></div>
 </div>
-<p>Hardware
-USB:</p>
-<p>WiFi:
-Setup EPS32 lite filesystem see:
-<a class="reference external" href="https://randomnerdtutorials.com/esp32-vs-code-platformio-littlefs/">setup filesystem</a></p>
-<p>Bringup microros:
-Wifi</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ros2</span> <span class="n">launch</span> <span class="n">p3dx_bringup</span> <span class="n">wifi</span><span class="o">.</span><span class="n">launch</span><span class="o">.</span><span class="n">py</span>
-</pre></div>
-</div>
-<p>of</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ros2</span> <span class="n">run</span> <span class="n">micro_ros_agent</span> <span class="n">micro_ros_agent</span> <span class="n">udp4</span> <span class="o">--</span><span class="n">port</span> <span class="mi">8888</span> <span class="o">-</span><span class="n">v6</span>
-</pre></div>
-</div>
-<p>USB</p>
+<p>Hardware (USB, on the Raspberry Pi)</p>
+<p>Bringup microros:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ros2</span> <span class="n">launch</span> <span class="n">p3dx_bringup</span> <span class="n">usb</span><span class="o">.</span><span class="n">launch</span><span class="o">.</span><span class="n">py</span>
 </pre></div>
 </div>

@@ -57,6 +57,7 @@
               <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie</a></li>
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie wereld modellen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Fysieke robot setup</a></li>
@@ -75,7 +76,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#inbouwen-van-het-processorbord">Inbouwen van het processorbord</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#voorbeeld-van-de-bedrading">Voorbeeld van de bedrading</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#modificatie-van-de-bumpers">Modificatie van de bumpers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#lidar-configurarties">Lidar configurarties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lidar-configuraties">Lidar configuraties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#carriers">Carriers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#testen-van-de-migratie">Testen van de migratie</a></li>
 </ul>
@@ -213,93 +214,37 @@ PCB Layout van het processorbord. De componenten zijn als volgt:</p>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Waarschuwing</p>
-<p>Gebruik alleen een originele ESP32-S3-DevKitC van Espressif. Er zijn veel namaak ESP32-S3 boards op de markt die mogelijk niet correct functioneren. Bekend issue met namaak ESP32-S3 dat het LiteFS bestandssysteem niet correct functioneert, wat kan leiden tot problemen met het opslaan van de wifi configuratie.</p>
+<p>Gebruik alleen een originele ESP32-S3-DevKitC van Espressif. Er zijn veel namaak ESP32-S3 boards op de markt die mogelijk niet correct functioneren.</p>
 </div>
 </section>
 </section>
 <section id="programmeren-van-de-processor">
 <h2>Programmeren van de processor<a class="headerlink" href="#programmeren-van-de-processor" title="Link to this heading"></a></h2>
 <p>In de directory <code class="docutils literal notranslate"> <span class="pre">ESP32/ros_controller</span></code> van de Pioneer 3DX repository is de code te vinden die op de ESP32-S3 device moet worden geprogrammeerd. Deze code is verantwoordelijk voor het aansturen van de robot en het communiceren met de ROS2 nodes. Je kunt deze code uploaden naar de ESP32-S3 met Visual Studio Code en de PlatformIO extension.</p>
-<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm docutils">
-<div class="sd-card-body docutils">
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
-Wifi configuratie</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<p>Selecteer in Visual Studio Code de <code class="docutils literal notranslate"><span class="pre">esp32-s3-wroom-wifi</span></code> environment.</p>
-<p><strong>Upload Filesystem image</strong></p>
-<p>Om de wifi configuratie op te slaan, moet er een filesystem image worden geüpload naar de ESP32-S3 device. Dit kan worden gedaan met de volgende commando’s in de terminal van Visual Studio Code:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>ESP32/ros_controller
-pio<span class="w"> </span>run<span class="w"> </span>--target<span class="w"> </span>uploadfs<span class="w"> </span>-e<span class="w"> </span>esp32-s3-wroom-wifi
-</pre></div>
-</div>
-<p><strong>Upload firmware</strong>
-Om de firmware te uploaden naar de ESP32-S3 device, kan het volgende commando worden gebruikt in de terminal van Visual Studio Code:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>ESP32/ros_controller
-pio<span class="w"> </span>run<span class="w"> </span>--target<span class="w"> </span>upload<span class="w"> </span>-e<span class="w"> </span>esp32-s3-wroom-wifi
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
-USB Configuratie</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<p>Selecteer in Visual Studio Code de <code class="docutils literal notranslate"><span class="pre">esp32-s3-wroom-usb</span></code> environment.</p>
+<p>Selecteer in Visual Studio Code de <code class="docutils literal notranslate"><span class="pre">esp32-s3-wroom-usb</span></code> environment. Het processorboard communiceert via USB (micro-ROS over serieel) met de Raspberry Pi.</p>
 <p><strong>Upload firmware</strong></p>
 <p>Om de firmware te uploaden naar de ESP32-S3 device, kan het volgende commando worden gebruikt in de terminal van Visual Studio Code:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>ESP32/ros_controller
 pio<span class="w"> </span>run<span class="w"> </span>--target<span class="w"> </span>upload<span class="w"> </span>-e<span class="w"> </span>esp32-s3-wroom-usb
 </pre></div>
 </div>
-</div>
-</div>
-</div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Notitie</p>
-<p>In de <code class="docutils literal notranslate"><span class="pre">build_flags</span></code> sectie van de geselecteerde environment kan er geslecteerd worden welk type Lidar er wordt gebruikt. Standaard is dit ingesteld op de YD-T-mini, maar dit kan worden aangepast naar de LDS-08 door de juiste environment te wijzigen:</p>
+<div class="admonition important">
+<p class="admonition-title">Belangrijk</p>
+<p>De lidar (RPLidar A1) hangt via USB aan de Raspberry Pi, niet aan het processorboard. Zet daarom in de <code class="docutils literal notranslate"><span class="pre">build_flags</span></code> van de <code class="docutils literal notranslate"><span class="pre">esp32-s3-wroom-usb</span></code> environment <code class="docutils literal notranslate"><span class="pre">INCLUDE_LIDAR</span></code> uit. Staat deze aan zonder lidar op het processorboard, dan blijft de firmware bij het opstarten wachten op “Lidar Wait for sync”.</p>
 <div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">build_flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
-<span class="c1">; Enable WiFi</span>
-<span class="w">  </span><span class="na">-DWIFI </span>
-<span class="c1">; Enable WiFi config debug</span>
-<span class="w">  </span><span class="na">-DNETWORK_CONFIG_DEBUG</span>
-<span class="c1">; Enable native USB CDC serial on ESP32-S3, do not change this when using WiFi transport for micro-ROS </span>
+<span class="c1">; Enable native USB CDC serial on ESP32-S3</span>
 <span class="w">  </span><span class="na">-DARDUINO_USB_MODE</span><span class="o">=</span><span class="s">1</span>
 <span class="w">  </span><span class="na">-DARDUINO_USB_CDC_ON_BOOT</span><span class="o">=</span><span class="s">1</span>
-<span class="c1">; Enable TFT print for WiFi status</span>
-<span class="w">  </span><span class="na">-DWIFI_INCLUDE_TFT_PRINT</span>
-<span class="c1">; Enable general debugging</span>
-<span class="c1">;  -DDEBUG </span>
-<span class="c1">; Enable motor controller debug</span>
-<span class="c1">;  -DDEBUG_MOTOR_CONTROLLER </span>
-<span class="c1">; Detach encoder interrupts during critical sections to prevent issues with the ESP32-S3&#39;s USB CDC implementation, use with caution as it may cause missed encoder ticks</span>
-<span class="c1">; -DDE_ATTACH_ENCODER_INTERRUPTS</span>
 <span class="c1">; Enable multiple executors for publishers</span>
 <span class="w">  </span><span class="na">-DMULTIPLE_PUBLISH_EXECUTORS</span>
 <span class="c1">; Enable bumper handling </span>
 <span class="w">  </span><span class="na">-DHANDLE_BUMPERS </span>
-<span class="c1">; Enable LIDAR</span>
-<span class="w">  </span><span class="na">-DINCLUDE_LIDAR</span>
-<span class="c1">; Lidar type, choose one of the following based on your hardware</span>
-<span class="c1">;  -DLIDAR_LDS08</span>
-<span class="c1">; LIDAR angle offset for LDS-08, adjust as needed for your specific mounting orientation</span>
-<span class="c1">;  -DLIDAR_ANGLE_OFFSET=-90 </span>
-<span class="c1">; Invert LIDAR scan for LDS-08, adjust as needed based on your specific mounting orientation and desired scan direction</span>
-<span class="c1">;  -DLIDAR_INVERT_SCAN </span>
-<span class="w">  </span><span class="na">-DLIDAR_YD_T_MINI</span>
-<span class="c1">; LiDAR angle offset for YDLIDAR T-mini Plus, adjust as needed for your specific mounting orientation</span>
-<span class="w">  </span><span class="na">-DLIDAR_ANGLE_OFFSET</span><span class="o">=</span><span class="s">180</span>
-<span class="c1">; Invert LIDAR scan for YDLIDAR T-mini Plus, adjust as needed based on your specific mounting orientation and desired scan direction  </span>
-<span class="w">  </span><span class="na">-DLIDAR_INVERT_SCAN </span>
-<span class="c1">; Enable LIDAR debug</span>
-<span class="w">  </span><span class="na">-DDEBUG_LIDAR</span>
-<span class="c1">; Set core debug level to maximum</span>
-<span class="w"> </span><span class="na">-DCORE_DEBUG_LEVEL</span><span class="o">=</span><span class="s">3</span>
-<span class="c1">; Enable IMU not tested yet, use with caution</span>
+<span class="c1">; Lidar op het processorboard: uit, de RPLidar hangt aan de Raspberry Pi</span>
+<span class="c1">;  -DINCLUDE_LIDAR</span>
+<span class="c1">; Enable IMU (MPU6050), publiceert /imu/data. Nog niet getest, use with caution</span>
 <span class="c1">;  -DINCLUDE_IMU </span>
-<span class="c1">; Enable IMU debug</span>
-<span class="c1">;  -DDEBUG_IMU</span>
-<span class="c1">; Enable IMU acquisition debug</span>
-<span class="c1">;  -DDEBUG_IMU_AQUISITION</span>
+
+<span class="na">board_microros_transport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">serial</span>
 </pre></div>
 </div>
 </div>
@@ -316,7 +261,7 @@ pio<span class="w"> </span>run<span class="w"> </span>--target<span class="w"> <
 <li><p>Sluit de front-bumpers aan op de J3 connector van het processorbord.</p></li>
 <li><p>Sluit de rear-bumpers aan op de J1 connector van het processorbord.</p></li>
 <li><p>Sluit het digital display aan op de U4 connector van het processorbord (gebruik hiervoor bandkabel).</p></li>
-<li><p>Sluit de Lidar aan op de J6 connector van het processorbord.(zie verderop voor de verschillende Lidar carriers)</p></li>
+<li><p>De J6 (lidar) connector van het processorbord blijft leeg: de RPLidar A1 wordt met USB op de Raspberry Pi aangesloten (zie <a class="reference internal" href="rplidar/README.html"><span class="std std-doc">RPLidar</span></a>).</p></li>
 <li><p>Sluit de voeding van het motordriver-board aan op de J5 connector van het processorbord.</p>
 <ul>
 <li><p>Verwijder de gele draad van de voeding uit het motordriver-board.</p></li>
@@ -367,16 +312,20 @@ Na modificatie</p>
 <li><p>Herhaal bovenstaande stappen voor zowel de front-bumpers als de rear-bumpers.</p></li>
 </ul>
 </section>
-<section id="lidar-configurarties">
-<h2>Lidar configurarties<a class="headerlink" href="#lidar-configurarties" title="Link to this heading"></a></h2>
-<p>Er zijn twee verschillende Lidar opties beschikbaar voor de Pioneer 3DX robot: de LDS-08 en de YD-T-mini. Beide Lidar’s kunnen worden geïntegreerd met het nieuwe processorbord en bieden verschillende functies en prestaties.</p>
+<section id="lidar-configuraties">
+<h2>Lidar configuraties<a class="headerlink" href="#lidar-configuraties" title="Link to this heading"></a></h2>
+<p>In de standaardconfiguratie wordt een Slamtec RPLidar A1 gebruikt die via USB op de Raspberry Pi is aangesloten. Zie <a class="reference internal" href="rplidar/README.html"><span class="std std-doc">RPLidar</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>De onderstaande lidars (LDS-08 en YD-T-mini) op de J6 connector van het processorbord worden niet meer gebruikt in de standaardconfiguratie. De informatie blijft hier staan als referentie.</p>
+</div>
 <p>Voordat je de lidar aan kun sluiten dien je de draden van de lidar te verlengen zodat deze bij de J6 connector van het processorbord kunnen worden aangesloten. Gebruik voor de verleng draden dezelfde kleur codering als de originele draden van de lidar om verwarring te voorkomen. Sluit vervolgens de verlengde draden aan op de J6 connector van het processorbord volgens schema.</p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
-LDS-08 lidar</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+LDS-08 lidar</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <p><img alt="image" src="../_images/lidar_lds08.jpg" /></p>
 <table class="docutils align-default">
 <thead>
@@ -409,9 +358,9 @@ LDS-08 lidar</label><div class="sd-tab-content docutils" id="sd-tab-item-2-conte
 </tbody>
 </table>
 </div>
-<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
-YD-T-mini lidar</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+YD-T-mini lidar</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <p><img alt="image" src="../_images/lidar_yd_t_mini.jpg" /></p>
 <table class="docutils align-default">
 <thead>
@@ -454,24 +403,24 @@ YD-T-mini lidar</label><div class="sd-tab-content docutils" id="sd-tab-item-3-co
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" for="sd-tab-item-4">
-p3dxControllerCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+p3dxControllerCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <p><img alt="image" src="../_images/pcb-carrier.png" /></p>
 </div>
-<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" for="sd-tab-item-5">
-LidarLds08DisplayCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
+LidarLds08DisplayCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 <p><img alt="image" src="../_images/lidar-lds08-carrier.png" /></p>
 </div>
-<input id="sd-tab-item-6" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" for="sd-tab-item-6">
-LidarYd_t_mini_DisplayCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<input id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" for="sd-tab-item-4">
+LidarYd_t_mini_DisplayCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
 <p><img alt="image" src="../_images/lidar-yd-t-mini-carrier.png" /></p>
 </div>
-<input id="sd-tab-item-7" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" for="sd-tab-item-7">
-RaspberryPiPowerCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
+<input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" for="sd-tab-item-5">
+RaspberryPiPowerCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 <p><img alt="image" src="../_images/raspbarry-pi-power-carrier.png" /></p>
 </div>
 </div>
