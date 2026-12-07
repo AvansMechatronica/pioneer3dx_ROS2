@@ -69,10 +69,13 @@
     mesh_file="${base_mesh_file}"
   />
 
-  <!-- IMU is niet perse nodig-->
-<!--
-  <xacro:imu/>
--->
+  <!-- IMU (MPU6050 on the micro-ROS board). Provides the base_link -> imu_link TF that the
+       EKF needs for /imu/data. Fill in the real position and chip orientation. -->
+  <xacro:property name="imu_xyz" value="0 0 0"/>
+  <!-- Chip x-axis points to the front of the robot (checked by Gerard). With the chip
+       facing up (z up) rpy stays 0 0 0; if z points down at rest (acc.z about -9.8), use "${pi} 0 0". -->
+  <xacro:property name="imu_rpy" value="0 0 0"/>
+  <xacro:imu xyz="${imu_xyz}" rpy="${imu_rpy}"/>
   <xacro:rplidar frame_id="laser" parent_link="base_link">
     <origin xyz="${rplidar_x_offset} ${rplidar_y_offset} ${rplidar_z_offset}"
             rpy="0 0 ${pi/2}"/>

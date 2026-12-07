@@ -36,6 +36,14 @@
 #define EARTH_GRAVITY_MS2 9.80665  //m/s2
 #define DEG_TO_RAD        0.017453292519943295769236907684886
 #define RAD_TO_DEG        57.295779513082320876798154814105
+// The MotionApps20 DMP FIFO delivers acceleration at +-2g with 8192 LSB/g
+// (see dmpGetLinearAccel() in the library). Do NOT use get_acce_resolution()
+// for DMP data: that gives 16384 LSB/g and doubles the result.
+#define DMP_ACCEL_LSB_PER_G 8192.0f
+// Interval of the IMU read task. The DMP delivers about 100Hz.
+#ifndef IMU_READ_PERIOD_MS
+#define IMU_READ_PERIOD_MS 10
+#endif
 
 // Main IMU class for MPU6050 sensor integration
 class imu_mpu6050 {
@@ -71,6 +79,9 @@ class imu_mpu6050 {
     float getYaw();
 
     VectorFloat getGravity();
+
+    // True when the MPU6050 answered and the DMP was initialised
+    bool isReady() { return dmpReady; }
 
 #ifndef TESTING
     // Publishes IMU message to ROS topic
@@ -108,15 +119,19 @@ class imu_mpu6050 {
     // Yaw, Pitch, Roll container [yaw, pitch, roll]
     float ypr[3];
 
-    VectorInt16 aa;         // [x, y, z]            Accel sensor measurements
-    VectorInt16 gg;         // [x, y, z]            Gyro sensor measurements
-    VectorInt16 aaWorld;    // [x, y, z]            World-frame accel sensor measurements
-    VectorInt16 ggWorld;    // [x, y, z]            World-frame gyro sensor measurements
-    float euler[3];         // [psi, theta, phi]    Euler angle container
+    VectorInt16 aa;         // [x, y, z]            Accel sensor measurements (DMP, 8192 LSB/g)
+    VectorInt16 gg;         // [x, y, z]            Gyro sensor measurements (2000 deg/s full scale)
+
+    // Set after the first valid DMP packet; publish() does nothing before that
+    volatile bool haveData = false;
+
+    // Protects q, gravity, ypr, aa and gg: update() runs in its own FreeRTOS task,
+    // publish() runs in the micro-ROS executor
+    portMUX_TYPE dataMux = portMUX_INITIALIZER_UNLOCKED;
 
 
     // FreeRTOS task handle for IMU processing
-    TaskHandle_t imuTaskHandle;
+    TaskHandle_t imuTaskHandle = nullptr;
     
     // Static task function for FreeRTOS
     static void imuTaskFunction(void* parameter);

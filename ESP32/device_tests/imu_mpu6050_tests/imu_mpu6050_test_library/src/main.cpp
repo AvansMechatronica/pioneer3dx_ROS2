@@ -26,7 +26,9 @@ void setup() {
   Serial.begin(115200);
   delay(1000); // Wait for serial monitor to open
   
+  Serial.println("IMU test: keep the robot still during calibration");
   imu = new imu_mpu6050(I2C_SCL_PIN, I2C_SDA_PIN, IMU_INT_PIN);
+  Serial.println(imu->isReady() ? "IMU ready, values follow (2Hz)" : "IMU init FAILED, check wiring/I2C address");
 }
 
 void loop() {

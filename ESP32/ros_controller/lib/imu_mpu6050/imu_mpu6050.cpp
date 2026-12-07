@@ -41,8 +41,11 @@ imu_mpu6050::imu_mpu6050(int scl_pin, int sda_pin, int int_pin){
     DEBUG_PRINT("Initialiseer IMU op SCL pin %d, SDA pin %d, INT pin %d\n", scl_pin, sda_pin, int_pin);
     mpu = new MPU6050();
 
-    // Initialize I2C communication and MPU6050 sensor
+    // Initialize I2C communication and MPU6050 sensor (sets dmpReady)
     bool init_ok = initialize(scl_pin, sda_pin);
+    if (!init_ok) {
+        DEBUG_PRINT("IMU init mislukt, er wordt niets gepubliceerd\n");
+    }
 
 #ifndef TESTING
 
@@ -88,6 +91,11 @@ imu_mpu6050::imu_mpu6050(int scl_pin, int sda_pin, int int_pin){
 
 
 #endif
+    // Without a working DMP there is nothing to read: no task
+    if (!init_ok) {
+        return;
+    }
+
     // Create dedicated FreeRTOS task for continuous IMU data reading
     const uint16_t stackSize = 4096 * 2; // Stack size in bytes
     const UBaseType_t priority = 1;   // Task priority
@@ -100,13 +108,16 @@ imu_mpu6050::imu_mpu6050(int scl_pin, int sda_pin, int int_pin){
         &imuTaskHandle        // Handle to store task reference
     );
     if (result != pdPASS) {
-        DEBUG_PRINT("Fout bij aanmaken scan taak\n"); // Error creating scan task
+        DEBUG_PRINT("Fout bij aanmaken IMU taak\n"); // Error creating IMU task
         // Handle task creation error appropriately
     }
 }
 
 // Destructor: Cleans up ROS resources
 imu_mpu6050::~imu_mpu6050() {
+    if (imuTaskHandle != nullptr) {
+        vTaskDelete(imuTaskHandle);
+    }
 #ifndef TESTING
     // Clean up publisher and release resources
     sensor_msgs__msg__Imu__fini(&imu_msg);
@@ -123,7 +134,7 @@ void imu_mpu6050::imuTaskFunction(void* parameter) {
 #ifdef TESTING
         vTaskDelay(500/ portTICK_PERIOD_MS); 
 #else
-        vTaskDelay(100 / portTICK_PERIOD_MS); // Prevent I2C hammering
+        vTaskDelay(IMU_READ_PERIOD_MS / portTICK_PERIOD_MS); // DMP delivers ~100Hz
 #endif
 
         imu->update(); // Update IMU readings
@@ -139,11 +150,12 @@ bool imu_mpu6050::initialize(int scl_pin, int sda_pin, int speed) {
     mpu->initialize();
 
     if(mpu->testConnection() == false){
-        DEBUG_PRINT("MPU6050 connection failed");
+        // Also printed without DEBUG_IMU: a wrong ID points to a clone chip or wrong I2C address
+        Serial.printf("IMU: MPU6050 not found on I2C 0x68 (device ID 0x%02X)\n", mpu->getDeviceID());
         return false;
     }
     else {
-        DEBUG_PRINT("MPU6050 connection successful");
+        DEBUG_PRINT("MPU6050 connection successful\n");
     }
 
     // Initialize DMP (Digital Motion Processor) for sensor fusion
@@ -163,19 +175,19 @@ bool imu_mpu6050::initialize(int scl_pin, int sda_pin, int speed) {
         mpu->CalibrateAccel(6);  // Calibration Time: generate offsets and calibrate our MPU6050
         mpu->CalibrateGyro(6);
 
-        DEBUG_PRINT("These are the Active offsets: ");
+        DEBUG_PRINT("These are the Active offsets:\n");
         mpu->PrintActiveOffsets();
-        DEBUG_PRINT("Enabling DMP...");   //Turning ON DMP
+        DEBUG_PRINT("Enabling DMP...\n");   //Turning ON DMP
 
         mpu->setDMPEnabled(true); 
         mpuIntStatus = mpu->getIntStatus();
         /* Set the DMP Ready flag so the main loop() function knows it is okay to use it */
 
-        DEBUG_PRINT("DMP ready! Waiting for first interrupt...");
+        DEBUG_PRINT("DMP ready\n");
         dmpReady = true;
         packetSize = mpu->dmpGetFIFOPacketSize(); //Get expected DMP packet size for later comparison
     } else {
-        DEBUG_PRINT("DMP Initialization failed");
+        DEBUG_PRINT("DMP Initialization failed (code %d)\n", devStatus);
         return false;
     }
     return true;
@@ -183,7 +195,7 @@ bool imu_mpu6050::initialize(int scl_pin, int sda_pin, int speed) {
 
 // Test if MPU6050 is connected and responding
 bool imu_mpu6050::testConnection() {
-    return false;//mpu->testConnection();
+    return mpu->testConnection();
 }
 
 // Publish IMU data to ROS topic
@@ -191,25 +203,35 @@ bool imu_mpu6050::testConnection() {
 #ifndef TESTING
 rcl_ret_t imu_mpu6050::publish() {
 
-    // Read latest DMP packet before publishing
-    //update();
+    // Nothing to publish without a working IMU (prevents publishing a fake yaw of 0)
+    if (!dmpReady || !haveData) {
+        return RCL_RET_OK;
+    }
 
+    // Take a consistent copy of the data written by the IMU task
+    Quaternion q_c;
+    VectorInt16 aa_c, gg_c;
+    portENTER_CRITICAL(&dataMux);
+    q_c = q;
+    aa_c = aa;
+    gg_c = gg;
+    portEXIT_CRITICAL(&dataMux);
 
-    // Populate ROS message with linear acceleration in sensor frame (m/s^2)
-    imu_msg.linear_acceleration.x = aa.x * mpu->get_acce_resolution() * EARTH_GRAVITY_MS2;
-    imu_msg.linear_acceleration.y = aa.y * mpu->get_acce_resolution() * EARTH_GRAVITY_MS2;
-    imu_msg.linear_acceleration.z = aa.z * mpu->get_acce_resolution() * EARTH_GRAVITY_MS2;
+    // Linear acceleration in sensor frame (m/s^2), gravity included (REP-145)
+    imu_msg.linear_acceleration.x = aa_c.x / DMP_ACCEL_LSB_PER_G * EARTH_GRAVITY_MS2;
+    imu_msg.linear_acceleration.y = aa_c.y / DMP_ACCEL_LSB_PER_G * EARTH_GRAVITY_MS2;
+    imu_msg.linear_acceleration.z = aa_c.z / DMP_ACCEL_LSB_PER_G * EARTH_GRAVITY_MS2;
 
-    // Populate ROS message with orientation (quaternion)
-    imu_msg.orientation.x = q.x;
-    imu_msg.orientation.y = q.y;
-    imu_msg.orientation.z = q.z;
-    imu_msg.orientation.w = q.w;
+    // Orientation (quaternion). No magnetometer: yaw is relative to start-up and drifts.
+    imu_msg.orientation.x = q_c.x;
+    imu_msg.orientation.y = q_c.y;
+    imu_msg.orientation.z = q_c.z;
+    imu_msg.orientation.w = q_c.w;
 
-    // Populate angular velocity in rad/s (sensor frame)
-    imu_msg.angular_velocity.x = gg.x * mpu->get_gyro_resolution() * DEG_TO_RAD;
-    imu_msg.angular_velocity.y = gg.y * mpu->get_gyro_resolution() * DEG_TO_RAD;
-    imu_msg.angular_velocity.z = gg.z * mpu->get_gyro_resolution() * DEG_TO_RAD;
+    // Angular velocity in rad/s (sensor frame), gyro full scale is 2000 deg/s
+    imu_msg.angular_velocity.x = gg_c.x * mpu->get_gyro_resolution() * DEG_TO_RAD;
+    imu_msg.angular_velocity.y = gg_c.y * mpu->get_gyro_resolution() * DEG_TO_RAD;
+    imu_msg.angular_velocity.z = gg_c.z * mpu->get_gyro_resolution() * DEG_TO_RAD;
 
     // Set timestamp from synchronized micro-ROS epoch time
     int64_t now_ms = rmw_uros_epoch_millis();
@@ -230,54 +252,76 @@ rcl_ret_t imu_mpu6050::publish() {
 void imu_mpu6050::update(){
 
     if (!dmpReady){
-        DEBUG_PRINT("DMP not ready, cannot update IMU data\n");
         return;
-    }   
-    /* Read a packet from FIFO */
-    if (mpu->dmpGetCurrentFIFOPacket(fifoBuffer)) { // Get the Latest packet 
-        /*Display quaternion values in easy matrix form: w x y z */
-        mpu->dmpGetQuaternion(&q, fifoBuffer);
-#if defined(DEBUG_IMU_AQUISITION)
-        DEBUG_PRINT("quat: %f, %f, %f, %f\n", q.w, q.x, q.y, q.z);
-#endif
-        mpu->dmpGetGravity(&gravity, &q);
+    }
+    /* Read the latest packet from the FIFO */
+    if (mpu->dmpGetCurrentFIFOPacket(fifoBuffer)) {
+        Quaternion q_l;
+        VectorFloat gravity_l;
+        VectorInt16 aa_l, gg_l;
+        float ypr_l[3];
 
-        /* Display initial world-frame acceleration, adjusted to remove gravity
-        and rotated based on known orientation from Quaternion */
-        mpu->dmpGetAccel(&aa, fifoBuffer);
-        mpu->dmpConvertToWorldFrame(&aaWorld, &aa, &q);
+        mpu->dmpGetQuaternion(&q_l, fifoBuffer);
+        mpu->dmpGetGravity(&gravity_l, &q_l);
+        mpu->dmpGetAccel(&aa_l, fifoBuffer);
+        mpu->dmpGetGyro(&gg_l, fifoBuffer);
+        mpu->dmpGetYawPitchRoll(ypr_l, &q_l, &gravity_l);
+
+        portENTER_CRITICAL(&dataMux);
+        q = q_l;
+        gravity = gravity_l;
+        aa = aa_l;
+        gg = gg_l;
+        ypr[0] = ypr_l[0]; ypr[1] = ypr_l[1]; ypr[2] = ypr_l[2];
+        haveData = true;
+        portEXIT_CRITICAL(&dataMux);
+
 #if defined(DEBUG_IMU_AQUISITION)
-        DEBUG_PRINT("aworld: %f, %f, %f\n", aaWorld.x * mpu->get_acce_resolution() * EARTH_GRAVITY_MS2, aaWorld.y * mpu->get_acce_resolution() * EARTH_GRAVITY_MS2, aaWorld.z * mpu->get_acce_resolution() * EARTH_GRAVITY_MS2);
-#endif
-        /* Display gyro data in world frame (rotated based on known orientation from Quaternion) */
-        mpu->dmpGetGyro(&gg, fifoBuffer);
-        mpu->dmpConvertToWorldFrame(&ggWorld, &gg, &q);
-#if defined(DEBUG_IMU_AQUISITION)
-        DEBUG_PRINT("ggWorld: %f, %f, %f\n", ggWorld.x * mpu->get_gyro_resolution() * DEG_TO_RAD, ggWorld.y * mpu->get_gyro_resolution() * DEG_TO_RAD, ggWorld.z * mpu->get_gyro_resolution() * DEG_TO_RAD);
-#endif
-        /* Display Euler angles in degrees */
-        mpu->dmpGetYawPitchRoll(ypr, &q, &gravity);
-#if defined(DEBUG_IMU_AQUISITION)
-        DEBUG_PRINT("ypr: %f, %f, %f\n\n", ypr[0] * RAD_TO_DEG, ypr[1] * RAD_TO_DEG, ypr[2] * RAD_TO_DEG);
+        static uint32_t last_print = 0;
+        if (millis() - last_print >= 500) {   // limit serial output to 2Hz
+            last_print = millis();
+            DEBUG_PRINT("quat w,x,y,z: %.3f, %.3f, %.3f, %.3f\n", q_l.w, q_l.x, q_l.y, q_l.z);
+            DEBUG_PRINT("accel m/s2: %.2f, %.2f, %.2f\n",
+                aa_l.x / DMP_ACCEL_LSB_PER_G * EARTH_GRAVITY_MS2,
+                aa_l.y / DMP_ACCEL_LSB_PER_G * EARTH_GRAVITY_MS2,
+                aa_l.z / DMP_ACCEL_LSB_PER_G * EARTH_GRAVITY_MS2);
+            DEBUG_PRINT("gyro rad/s: %.3f, %.3f, %.3f\n",
+                gg_l.x * mpu->get_gyro_resolution() * DEG_TO_RAD,
+                gg_l.y * mpu->get_gyro_resolution() * DEG_TO_RAD,
+                gg_l.z * mpu->get_gyro_resolution() * DEG_TO_RAD);
+            DEBUG_PRINT("ypr deg: %.1f, %.1f, %.1f\n\n", ypr_l[0] * RAD_TO_DEG, ypr_l[1] * RAD_TO_DEG, ypr_l[2] * RAD_TO_DEG);
+        }
 #endif
     }
 }
 
 // Get roll angle in radians
 float imu_mpu6050::getRoll(){
-    return ypr[2];
+    portENTER_CRITICAL(&dataMux);
+    float v = ypr[2];
+    portEXIT_CRITICAL(&dataMux);
+    return v;
 }
 
 // Get pitch angle in radians
 float imu_mpu6050::getPitch(){
-    return ypr[1];
+    portENTER_CRITICAL(&dataMux);
+    float v = ypr[1];
+    portEXIT_CRITICAL(&dataMux);
+    return v;
 }
 
 // Get yaw angle in radians
 float imu_mpu6050::getYaw(){
-    return ypr[0];
+    portENTER_CRITICAL(&dataMux);
+    float v = ypr[0];
+    portEXIT_CRITICAL(&dataMux);
+    return v;
 }       
 
 VectorFloat imu_mpu6050::getGravity(){
-    return gravity;
+    portENTER_CRITICAL(&dataMux);
+    VectorFloat g = gravity;
+    portEXIT_CRITICAL(&dataMux);
+    return g;
 }

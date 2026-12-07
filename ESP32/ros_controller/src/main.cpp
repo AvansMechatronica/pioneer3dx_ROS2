@@ -40,6 +40,9 @@ rcl_timer_t statusPublisherTimer;      // Publishes system status
 #if defined(INCLUDE_LIDAR)
 rcl_timer_t lidarPublisherTimer;      // Publishes lidar data
 #endif
+#if defined(INCLUDE_IMU)
+rcl_timer_t imuPublisherTimer;        // Publishes IMU data
+#endif
 
 
 TaskHandle_t motorcontrolTaskHandle;
@@ -249,7 +252,12 @@ void setup() {
   jointstate = new Jointstate(&node);
 
 #if defined(INCLUDE_IMU)
+  tft_printf(ST77XX_MAGENTA, "IMU calibration\nkeep robot still\n");
   imu = new imu_mpu6050(&node, I2C_SCL_PIN, I2C_SDA_PIN, IMU_INT_PIN);
+  if (!imu->isReady()) {
+    Serial.println("IMU (MPU6050) not found or DMP init failed, /imu/data will not be published");
+    tft_printf(ST77XX_RED, "IMU init failed\n");
+  }
 #endif // INCLUDE_IMU
 
   // Initialize timers and executor
@@ -262,8 +270,14 @@ void setup() {
   executer_count++;
 
   RCCHECK(rclc_timer_init_default(&odomPublisherTimer, &support,
-    RCL_MS_TO_NS(100), odomPublisher_timerCallBack));  // 5Hz, toggle between odometry and IMU publishing
+    RCL_MS_TO_NS(200), odomPublisher_timerCallBack));  // 5Hz
   executer_count++;
+
+#if defined(INCLUDE_IMU)
+  RCCHECK(rclc_timer_init_default(&imuPublisherTimer, &support,
+    RCL_MS_TO_NS(IMU_PUBLISH_PERIOD_MS), imuPublisher_timerCallBack));
+  executer_count++;
+#endif // INCLUDE_IMU
 
 
 #if defined(INCLUDE_LIDAR)
@@ -287,6 +301,10 @@ void setup() {
   RCCHECK(rclc_executor_add_timer(&executor, &jointstatePublisherTimer)); 
 
   RCCHECK(rclc_executor_add_timer(&executor, &odomPublisherTimer));
+
+#if defined(INCLUDE_IMU)
+  RCCHECK(rclc_executor_add_timer(&executor, &imuPublisherTimer));
+#endif // INCLUDE_IMU
 
   // Start lidar
 #if defined(INCLUDE_LIDAR)
@@ -445,27 +463,27 @@ void statusPublisher(){
 }
 
 /**
- * Timer callback for high-frequency publishers (10Hz)
- * Publishes odometry, joint states, lidar data, and IMU data
+ * Timer callback for the odometry publisher (5Hz)
  */
-bool odom_publish_toggle = false; // Toggle to alternate between odometry and imu publishing
 void odomPublisher_timerCallBack(rcl_timer_t* timer, int64_t last_call_time) {
   RCLC_UNUSED(last_call_time);
   if (timer != NULL){
-
-    if(odom_publish_toggle){
-      RCSOFTCHECK(odometry->publish());
-    }
-    else{
-#if defined(INCLUDE_IMU)
-      RCSOFTCHECK(imu->publish());
-#endif
-    }
-    odom_publish_toggle = !odom_publish_toggle; // Alternate next time
+    RCSOFTCHECK(odometry->publish());
   }
 }
 
-
+#if defined(INCLUDE_IMU)
+/**
+ * Timer callback for the IMU publisher (IMU_PUBLISH_PERIOD_MS)
+ * publish() does nothing as long as the IMU has not delivered valid data.
+ */
+void imuPublisher_timerCallBack(rcl_timer_t* timer, int64_t last_call_time) {
+  RCLC_UNUSED(last_call_time);
+  if (timer != NULL){
+    RCSOFTCHECK(imu->publish());
+  }
+}
+#endif // INCLUDE_IMU
 
 void statusPublisher_timerCallBack(rcl_timer_t* timer, int64_t last_call_time) {
   RCLC_UNUSED(last_call_time);

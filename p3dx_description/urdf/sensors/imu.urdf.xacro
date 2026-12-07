@@ -1,11 +1,16 @@
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
-  <xacro:macro name="imu">
+  <!-- xyz: position of the MPU6050 relative to base_link.
+       rpy: orientation of the chip axes. Check on the robot (REP-103: x forward, y left, z up):
+         - standing still: linear_acceleration.z is about +9.8, x and y about 0
+         - turning counter-clockwise (seen from above): angular_velocity.z > 0
+       Correct a wrong axis here, not in the firmware. -->
+  <xacro:macro name="imu" params="xyz:='0 0 0' rpy:='0 0 0'">
     <link name="imu_link"/>
     
     <joint name="imu_to_base_link" type="fixed">
       <parent link="base_link"/>
       <child link="imu_link"/>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
     </joint>
   
     <gazebo>

@@ -39,13 +39,16 @@ def launch_setup(context, *args, **kwargs):
     micro_ros_transport = LaunchConfiguration('micro_ros_transport')
     micro_ros_port = LaunchConfiguration('micro_ros_port')
     status_monitor = LaunchConfiguration('status_monitor')
+    use_imu_value = LaunchConfiguration('use_imu').perform(context)
     micro_ros_transport_value = micro_ros_transport.perform(context)
 
 
     # Package paths
+    # EKF: wheel odometry only, or wheel odometry + IMU gyro (use_imu:=true,
+    # needs firmware built with -DINCLUDE_IMU)
+    ekf_config_file = 'ekf_w_imu.yaml' if use_imu_value == 'true' else 'ekf.yaml'
     ekf_config_path = PathJoinSubstitution(
-        [FindPackageShare("p3dx_base"), "config", "ekf.yaml"]
-        #[FindPackageShare("p3dx_base"), "config", "ekf_w_imu.yaml"] Untested IMU integration
+        [FindPackageShare("p3dx_base"), "config", ekf_config_file]
     )
 
     description_launch_path = os.path.join(
@@ -170,6 +173,13 @@ def generate_launch_description():
             name='status_monitor',
             default_value='true',
             description='Enable status monitor node',
+            choices=['true', 'false']
+        ),
+
+        DeclareLaunchArgument(
+            name='use_imu',
+            default_value='false',
+            description='Fuse /imu/data (MPU6050 gyro) in the EKF',
             choices=['true', 'false']
         ),
 

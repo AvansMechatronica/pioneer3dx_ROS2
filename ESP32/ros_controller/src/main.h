@@ -30,6 +30,9 @@
 
 #if defined(INCLUDE_IMU)
 #include <imu_mpu6050.h>
+#ifndef IMU_PUBLISH_PERIOD_MS
+#define IMU_PUBLISH_PERIOD_MS 40  // 25Hz
+#endif
 #endif
 
 #include <p3dx_interfaces/msg/status.h>
