@@ -28,7 +28,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Zoeken" href="../../search.html" />
     <link rel="next" title="RPLidar A1 (USB) met ROS 2" href="../rplidar/README.html" />
-    <link rel="prev" title="Fysieke robot setup" href="../real_robot_setup.html" />
+    <link rel="prev" title="Installatie Raspberry Pi" href="../raspberry_pi_installation.html" />
    
   <meta name="docs-version" content="2027">
 
@@ -54,13 +54,17 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#voorbereiding-ssh-toegang-vanaf-de-dev-laptop">0. Voorbereiding: SSH-toegang vanaf de dev-laptop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#hotspot-installeren-op-de-pi">1. Hotspot installeren (op de Pi)</a></li>
@@ -70,11 +74,24 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../faq.html">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -125,6 +142,7 @@ ssh-copy-id<span class="w"> </span>student@&lt;pi-eth0-ip&gt;<span class="w">   
 <section id="hotspot-installeren-op-de-pi">
 <h2>1. Hotspot installeren (op de Pi)<a class="headerlink" href="#hotspot-installeren-op-de-pi" title="Link to this heading"></a></h2>
 <p>Doe dit via ethernet of met toetsenbord/scherm, niet via SSH over wifi (wlan0 wordt access point, een bestaande wifi-verbinding valt dan weg).</p>
+<p>Download eerst het script <a class="reference download internal" download="" href="../../_downloads/f9a0e7c380e8bb0917d911ad4fc35ba9/setup_p3dx1_hotspot.sh"><code class="xref download docutils literal notranslate"><span class="pre">setup_p3dx1_hotspot.sh</span></code></a> (of gebruik het bestand uit <code class="docutils literal notranslate"><span class="pre">documentation/documentation/raspberry_pi_hotspot/</span></code> in je clone) en kopieer het vanaf de laptop naar de Pi:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>setup_p3dx1_hotspot.sh<span class="w"> </span>student@&lt;pi-eth0-ip&gt;:~
 ssh<span class="w"> </span>student@&lt;pi-eth0-ip&gt;
 chmod<span class="w"> </span>+x<span class="w"> </span>setup_p3dx1_hotspot.sh
@@ -215,7 +233,7 @@ sudo<span class="w"> </span>dmesg<span class="w"> </span><span class="p">|</span
 <section id="ros-2-over-de-hotspot">
 <h2>2. ROS 2 over de hotspot<a class="headerlink" href="#ros-2-over-de-hotspot" title="Link to this heading"></a></h2>
 <p>Zet op <strong>beide</strong> machines in <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> (na <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">/opt/ros/jazzy/setup.bash</span></code>):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">42</span><span class="w">                         </span><span class="c1"># zelfde getal op Pi en laptop (0-101)</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">0</span><span class="w">                          </span><span class="c1"># firmware micro-ROS board gebruikt domein 0</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">ROS_AUTOMATIC_DISCOVERY_RANGE</span><span class="o">=</span>SUBNET<span class="w">     </span><span class="c1"># niet LOCALHOST, anders zie je elkaar niet</span>
 <span class="c1"># export RMW_IMPLEMENTATION=rmw_fastrtps_cpp     # Jazzy-default; moet op beide gelijk zijn</span>
 </pre></div>
@@ -237,14 +255,14 @@ ros2<span class="w"> </span>multicast<span class="w"> </span>send<span class="w"
 </section>
 <section id="micro-ros-agent">
 <h2>3. micro-ROS agent<a class="headerlink" href="#micro-ros-agent" title="Link to this heading"></a></h2>
-<p>De agent draait op de Pi en koppelt het micro-ROS board aan het DDS-netwerk. Alles wat het board publiceert is daarna vanzelf ook op de laptop zichtbaar, zolang <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> gelijk is (start de agent in een shell waar die variabelen gezet zijn).</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># board via USB/serieel</span>
-ros2<span class="w"> </span>run<span class="w"> </span>micro_ros_agent<span class="w"> </span>micro_ros_agent<span class="w"> </span>serial<span class="w"> </span>--dev<span class="w"> </span>/dev/ttyUSB0<span class="w"> </span>-b<span class="w"> </span><span class="m">115200</span>
-<span class="c1"># board via wifi/UDP (als het board zelf met p3dx1 verbindt)</span>
-ros2<span class="w"> </span>run<span class="w"> </span>micro_ros_agent<span class="w"> </span>micro_ros_agent<span class="w"> </span>udp4<span class="w"> </span>--port<span class="w"> </span><span class="m">8888</span><span class="w">      </span><span class="c1"># board -&gt; agent op 10.42.0.1:8888</span>
+<p>De agent draait op de Pi en koppelt het micro-ROS board aan het DDS-netwerk. Alles wat het board publiceert is daarna ook op de laptop zichtbaar, zolang <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> gelijk is (start de agent in een shell waar die variabelen gezet zijn).</p>
+<p>Normaal start <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> de agent, zie <a class="reference internal" href="../real_robot_setup.html"><span class="std std-doc">Echte robot starten</span></a>. Alleen de agent, om te testen:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>usb.launch.py
+<span class="c1"># of direct:</span>
+ros2<span class="w"> </span>run<span class="w"> </span>micro_ros_agent<span class="w"> </span>micro_ros_agent<span class="w"> </span>serial<span class="w"> </span>--dev<span class="w"> </span>/dev/ttyACM0<span class="w"> </span>-b<span class="w"> </span><span class="m">115200</span>
 </pre></div>
 </div>
-<p>Tip: maak een udev-regel (<code class="docutils literal notranslate"><span class="pre">/dev/pioneer_board</span></code>) zodat de poortnaam vast is, en start agent + bringup met een systemd-service, zodat de robot na het aanzetten zonder SSH klaarstaat.</p>
+<p>Tip: start <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> met een systemd-service, zodat de robot na het aanzetten zonder SSH klaarstaat.</p>
 </section>
 </section>
 
@@ -252,7 +270,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>micro_ros_agent<span clas
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
-        <a href="../real_robot_setup.html" class="btn btn-neutral float-left" title="Fysieke robot setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="../raspberry_pi_installation.html" class="btn btn-neutral float-left" title="Installatie Raspberry Pi" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
         <a href="../rplidar/README.html" class="btn btn-neutral float-right" title="RPLidar A1 (USB) met ROS 2" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

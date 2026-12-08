@@ -1,26 +1,70 @@
-# Cartografie
+# Kaart maken (SLAM)
 
-## Start de robot
-### Simulatie
-Start 1 van de virtuele werelden die beschreven zijn in [simulatie](./simulation.md)
-### Real World
-Start de p3dx robot zoals beschreven in [echte robot](./real_robot_setup.md)
+Met [SLAM Toolbox](https://github.com/SteveMacenski/slam_toolbox) maak je een kaart van de omgeving. SLAM en RViz draaien op de laptop; de robot (of de simulatie) levert `/scan`, `/odom` en `/tf`.
 
+## 1. Start de robot
 
-## Start [SLAM Toolbox](https://github.com/SteveMacenski/slam_toolbox):
+:::::{card}
+
+::::{tab-set}
+
+:::{tab-item} Simulatie
+Start een van de werelden uit [Simulatie](./simulation.md), bijvoorbeeld:
+```bash
+# Laptop
+ros2 launch p3dx_gazebo mazeworld.launch.py
+```
+:::
+
+:::{tab-item} Echte robot
+Start de robot op de Raspberry Pi zoals beschreven in [Echte robot starten](./real_robot_setup.md):
+```bash
+# Raspberry Pi
+ros2 launch p3dx_bringup robot.launch.py
+```
+:::
+
+::::
+
+:::::
+
+## 2. Start SLAM Toolbox
+
+:::::{card}
+
+::::{tab-set}
+
+:::{tab-item} Simulatie
+```bash
+# Laptop
+ros2 launch p3dx_navigation slam.launch.py sim:=true
+```
+:::
+
+:::{tab-item} Echte robot
+```bash
+# Laptop
+ros2 launch p3dx_bringup laptop.launch.py mode:=slam
+```
+Dit start SLAM Toolbox, RViz en de status monitor. Hetzelfde zonder status monitor: `ros2 launch p3dx_navigation slam.launch.py`.
+:::
+
+::::
+
+:::::
+
+## 3. Rijd de robot rond
+
+Bestuur de robot [handmatig](./teleoperation.md) totdat het hele werkgebied in de kaart staat. Rijd rustig, vooral bij het draaien. Als alternatief kun je met de `2D Goal Pose`-tool in RViz een doel geven tijdens het mappen, zie de [Nav2-tutorial](https://docs.nav2.org/tutorials/docs/navigation2_with_slam.html).
+
+## 4. Sla de kaart op
+
+Sla de kaart op terwijl SLAM nog draait, bijvoorbeeld in een eigen map `~/maps`:
 
 ```bash
-ros2 launch p3dx_navigation slam.launch.py
+# Laptop
+mkdir -p ~/maps && cd ~/maps
+ros2 run nav2_map_server map_saver_cli -f <kaartnaam> --ros-args -p save_map_timeout:=10000.0
 ```
 
-## Beweeg de robot om te starten met mappen
-
-Bestuur de robot [handmatig](./teleoperation.md) totdat de robot het volledige werkgebied heeft afgedekt. Als alternatief kun je de `2D Goal Pose` tool in RVIZ gebruiken om een autonoom doel in te stellen tijdens het mappen. Meer informatie [hier](https://navigation.ros.org/tutorials/docs/navigation2_with_slam.html).
-
-## Sla de kaart op
-
-```bash
-cd p3dx/p3dx_navigation/maps
-ros2 run nav2_map_server map_saver_cli -f <map_name> --ros-args -p save_map_timeout:=10000.
-```
-
+Dit maakt `<kaartnaam>.yaml` en `<kaartnaam>.pgm`. Die gebruik je bij [Navigatie](./navigation.md).

@@ -27,7 +27,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Zoeken" href="../../search.html" />
-    <link rel="next" title="Installatie" href="../installation.html" />
+    <link rel="next" title="Snelstart" href="../quickstart.html" />
     <link rel="prev" title="Inleiding" href="../summary.html" />
    
   <meta name="docs-version" content="2027">
@@ -54,7 +54,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../summary.html">Inleiding</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Systeemoverzicht</a><ul>
@@ -65,16 +65,33 @@
 <li class="toctree-l2"><a class="reference internal" href="#afbeelding-aanpassen">Afbeelding aanpassen</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../faq.html">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -110,8 +127,10 @@
 <ul>
 <li><p>Ubuntu 24.04 met ROS 2 Jazzy.</p></li>
 <li><p>Hierop draaien de grafische tools: <code class="docutils literal notranslate"><span class="pre">rviz2</span></code>, de status monitor (<code class="docutils literal notranslate"><span class="pre">p3dx_status_monitor</span></code>), teleoperatie (joystick of toetsenbord) en eventueel SLAM en Nav2.</p></li>
-<li><p>De status monitor start je op de laptop met:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>p3dx_utils<span class="w"> </span>p3dx_status_monitor
+<li><p>Deze onderdelen start je op de laptop met één launch file (zie <a class="reference internal" href="../real_robot_setup.html"><span class="std std-doc">Echte robot starten</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>laptop.launch.py<span class="w">                  </span><span class="c1"># status monitor + RViz</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>laptop.launch.py<span class="w"> </span>mode:<span class="o">=</span>slam<span class="w">       </span><span class="c1"># + kaart maken</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>laptop.launch.py<span class="w"> </span>mode:<span class="o">=</span>navigation<span class="w"> </span><span class="c1"># + Nav2</span>
 </pre></div>
 </div>
 </li>
@@ -124,18 +143,19 @@
 <ul>
 <li><p>Zit op de robot, Ubuntu 24.04 Server met ROS 2 Jazzy, workspace <code class="docutils literal notranslate"><span class="pre">~/p3dx_ws</span></code>.</p></li>
 <li><p>Wordt gestart met:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>bringup.launch.py<span class="w"> </span>base_serial_port:<span class="o">=</span>/dev/ttyACM0<span class="w"> </span>micro_ros_transport:<span class="o">=</span>serial<span class="w"> </span>lidar:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>status_monitor:<span class="o">=</span><span class="nb">false</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>robot.launch.py
 </pre></div>
 </div>
 </li>
-<li><p>Met <code class="docutils literal notranslate"><span class="pre">status_monitor:=false</span></code> start de status monitor niet op de Pi (die draait op de laptop). De launch start dan:</p>
+<li><p>Deze launch start:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">micro_ros_agent</span></code>: de brug tussen het micro-ROS board (serieel) en het ROS 2-netwerk.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">micro_ros_agent</span></code>: de brug tussen het micro-ROS board (serieel, <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code>) en het ROS 2-netwerk.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">robot_state_publisher</span></code>: publiceert het robotmodel (URDF) en de vaste transformaties.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ekf_filter_node</span></code> (robot_localization): maakt van <code class="docutils literal notranslate"><span class="pre">/odom/unfiltered</span></code> de gefilterde <code class="docutils literal notranslate"><span class="pre">/odom</span></code> en de transformatie <code class="docutils literal notranslate"><span class="pre">odom</span> <span class="pre">→</span> <span class="pre">base_footprint</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rplidar_node</span></code>: de driver van de RPLidar A1 (met <code class="docutils literal notranslate"><span class="pre">lidar:=true</span></code>), publiceert <code class="docutils literal notranslate"><span class="pre">/scan</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ekf_filter_node</span></code> (robot_localization): maakt van <code class="docutils literal notranslate"><span class="pre">/odom/unfiltered</span></code> de gefilterde <code class="docutils literal notranslate"><span class="pre">/odom</span></code> en de transformatie <code class="docutils literal notranslate"><span class="pre">odom</span> <span class="pre">→</span> <span class="pre">base_footprint</span></code>. Met <code class="docutils literal notranslate"><span class="pre">use_imu:=true</span></code> gebruikt de EKF ook de IMU.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rplidar_node</span></code>: de driver van de RPLidar A1, publiceert <code class="docutils literal notranslate"><span class="pre">/scan</span></code> (standaard aan, uitzetten met <code class="docutils literal notranslate"><span class="pre">lidar:=false</span></code>).</p></li>
 </ul>
 </li>
+<li><p>De status monitor start niet op de Pi, die draait op de laptop.</p></li>
 </ul>
 </section>
 <section id="micro-ros-board-esp32-s3">
@@ -144,7 +164,7 @@
 <p>De firmware regelt lokaal (FreeRTOS-taken):</p>
 <ul class="simple">
 <li><p><strong>Motoren en encoders</strong>: snelheidsregeling van de twee wielen op basis van <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code>, en odometrie uit de encoders.</p></li>
-<li><p><strong>IMU (MPU6050)</strong> via I²C. Publiceert <code class="docutils literal notranslate"><span class="pre">/imu/data</span></code> als de firmware met <code class="docutils literal notranslate"><span class="pre">-DINCLUDE_IMU</span></code> is gebouwd (staat standaard uit in <code class="docutils literal notranslate"><span class="pre">platformio.ini</span></code>).</p></li>
+<li><p><strong>IMU (MPU6050)</strong> via I²C. Publiceert <code class="docutils literal notranslate"><span class="pre">/imu/data</span></code> als de firmware met <code class="docutils literal notranslate"><span class="pre">-DINCLUDE_IMU</span></code> is gebouwd (staat aan in <code class="docutils literal notranslate"><span class="pre">platformio.ini</span></code>).</p></li>
 <li><p><strong>Statusdisplay 1.77” TFT (ST7735)</strong> via SPI. Het display wordt door de firmware zelf aangestuurd en toont de status (verbinding, reset, motoren).</p></li>
 <li><p><strong>Bumpers, buzzer en motor-enable</strong> via het originele P3-DX paneel.</p></li>
 </ul>
@@ -178,7 +198,7 @@
 </tr>
 <tr class="row-odd"><td><p>board → Pi</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/imu/data</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/Imu</span></code> (optioneel)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/Imu</span></code> (met <code class="docutils literal notranslate"><span class="pre">-DINCLUDE_IMU</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -193,7 +213,7 @@
 </section>
 <section id="afbeelding-aanpassen">
 <h2>Afbeelding aanpassen<a class="headerlink" href="#afbeelding-aanpassen" title="Link to this heading"></a></h2>
-<p>De bron van het diagram is <code class="docutils literal notranslate"><span class="pre">documentation/images/systeemoverzicht.svg</span></code>. Dit is een gewone SVG die je met bijvoorbeeld Inkscape kunt bewerken.</p>
+<p>Het diagram staat in <code class="docutils literal notranslate"><span class="pre">documentation/images/systeemoverzicht.svg</span></code>. Dit is een gewone SVG die je met bijvoorbeeld Inkscape kunt bewerken.</p>
 </section>
 </section>
 
@@ -202,7 +222,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
         <a href="../summary.html" class="btn btn-neutral float-left" title="Inleiding" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
-        <a href="../installation.html" class="btn btn-neutral float-right" title="Installatie" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../quickstart.html" class="btn btn-neutral float-right" title="Snelstart" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

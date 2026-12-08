@@ -1,42 +1,66 @@
-.. Example documentation master file, created by
-   sphinx-quickstart on Sat Sep 23 20:35:12 2023.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+Pioneer 3DX met ROS 2 Jazzy
+===========================
 
-Welkom bij de Pioneer 3DX documentatie!
-=========================================
+Deze documentatie beschrijft hoe je de omgebouwde Pioneer P3-DX robot gebruikt met ROS 2 Jazzy:
+installeren, simuleren, de echte robot starten, besturen, een kaart maken en navigeren.
+In de bijlage staat hoe een originele P3-DX wordt omgebouwd.
 
-**Welkom bij de Pioneer 3DX documentatie** 
-
-**Vrijwillige donaties voor dit project**
-
-`Support Pioneer 3DX Development <https://www.paypal.com/donate/?business=HG6WLGFWKCANG&no_recurring=1&item_name=For+future+railtrack+develpment&currency_code=EUR>`_
-
+Nieuw? Begin met de :doc:`Inleiding <documentation/summary>`, het :doc:`Systeemoverzicht <documentation/system_overview/README>`
+en de :doc:`Snelstart <documentation/quickstart>`.
 
 .. note::
-   Dit is een open-source prive project, en wordt toegepast bij courses van de Avans Hogeschool. Alle bijdragen zijn welkom, of het nu gaat om code, documentatie of feedback.
-   Als je wilt bijdragen, neem dan contact op via de GitHub-repository.
+   Dit is een open-source project dat wordt gebruikt in courses van Avans Hogeschool.
+   Bijdragen in de vorm van code, documentatie of feedback zijn welkom via de
+   `GitHub-repository <https://github.com/AvansMechatronica/pioneer3dx_ROS2>`_.
+
+   `Vrijwillige donatie voor dit project <https://www.paypal.com/donate/?business=HG6WLGFWKCANG&no_recurring=1&item_name=Pioneer+3DX+ROS2+development&currency_code=EUR>`_
 
 
 .. toctree::
    :maxdepth: 2
-   :caption: Contents:
+   :caption: Aan de slag
 
    documentation/summary.md
    documentation/system_overview/README.md
+   documentation/quickstart.md
+   documentation/whats_new.md
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Installatie
+
    documentation/installation.md
-   documentation/simulation.md
-   documentation/real_robot_setup.md
+   documentation/raspberry_pi_installation.md
    documentation/raspberry_pi_hotspot/README.md
    documentation/rplidar/README.md
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Gebruik
+
+   documentation/simulation.md
+   documentation/real_robot_setup.md
    documentation/teleoperation.md
    documentation/mapping.md
    documentation/navigation.md
-   documentation/robot_migration.md
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Naslag
+
+   documentation/packages.md
+   documentation/troubleshooting.md
    documentation/faq.md
 
+.. toctree::
+   :maxdepth: 2
+   :caption: Bijlage: robot ombouwen
+
+   documentation/robot_migration.md
 
 
-License
-=======
-`License CC BY-NC-SA 4.0 <https://creativecommons.org/licenses/by-nc-sa/4.0/>`_
+Licentie
+========
+De documentatie valt onder `CC BY-NC-SA 4.0 <https://creativecommons.org/licenses/by-nc-sa/4.0/>`_.
+De broncode valt onder de Apache 2.0-licentie (zie de headers van de bestanden).
+Voor het ontwerp van het processorbord gelden aparte voorwaarden, zie :doc:`Robot ombouwen <documentation/robot_migration>`.

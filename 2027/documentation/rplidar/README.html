@@ -27,7 +27,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Zoeken" href="../../search.html" />
-    <link rel="next" title="Teleoperatie" href="../teleoperation.html" />
+    <link rel="next" title="Simulatie" href="../simulation.html" />
     <link rel="prev" title="Wifi-hotspot p3dx1 op de Raspberry Pi + ROS 2 over wifi" href="../raspberry_pi_hotspot/README.html" />
    
   <meta name="docs-version" content="2027">
@@ -54,13 +54,17 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">RPLidar A1 (USB) met ROS 2</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#driver-installeren">1. Driver installeren</a></li>
@@ -70,11 +74,24 @@
 <li class="toctree-l2"><a class="reference internal" href="#problemen">Problemen</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../faq.html">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -125,7 +142,7 @@ Het frame <code class="docutils literal notranslate"><span class="pre">laser</sp
 <p>Zonder udev-regel krijgt de lidar een wisselende naam (<code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB0</span></code>, <code class="docutils literal notranslate"><span class="pre">/dev/ttyUSB1</span></code>, …).
 De regel <code class="docutils literal notranslate"><span class="pre">p3dx_bringup/config/udev/99-rplidar.rules</span></code> maakt de vaste symlink <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code> aan en geeft lees- en schrijfrechten.</p>
 <p>Voer dit uit op de Raspberry Pi, vanuit de workspace:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>cp<span class="w"> </span>~/pioneer_ws/src/pioneer3dx_ROS2/p3dx_bringup/config/udev/99-rplidar.rules<span class="w"> </span>/etc/udev/rules.d/
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>cp<span class="w"> </span>~/p3dx_ws/src/pioneer3dx_ROS2/p3dx_bringup/config/udev/99-rplidar.rules<span class="w"> </span>/etc/udev/rules.d/
 sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload-rules
 sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger
 </pre></div>
@@ -149,16 +166,8 @@ De ESP32 van de P3-DX komt op <code class="docutils literal notranslate"><span c
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>lidar.launch.py
 </pre></div>
 </div>
-<p>De USB micro-ROS agent en de lidar samen starten:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>p3dx_robot.launch.py
-</pre></div>
-</div>
-<p>Dit start dezelfde agent(s) als <code class="docutils literal notranslate"><span class="pre">usb.launch.py</span></code> (standaard één op <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code>)
-en de lidar op <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code>. De argumenten van beide launchbestanden blijven
-beschikbaar, bijvoorbeeld <code class="docutils literal notranslate"><span class="pre">num_agents:=2</span> <span class="pre">serial_port:=/dev/ttyUSB0</span></code>. Deze
-combinatie start geen robotbeschrijving of EKF.</p>
-<p>Of samen met de rest van de robot:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>bringup.launch.py<span class="w"> </span>lidar:<span class="o">=</span><span class="nb">true</span>
+<p>Normaal start de lidar met de rest van de robot (de lidar staat daar standaard aan):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>robot.launch.py
 </pre></div>
 </div>
 <p>Argumenten van <code class="docutils literal notranslate"><span class="pre">lidar.launch.py</span></code>:</p>
@@ -208,7 +217,7 @@ combinatie start geen robotbeschrijving of EKF.</p>
 </tr>
 </tbody>
 </table>
-<p>In <code class="docutils literal notranslate"><span class="pre">bringup.launch.py</span></code> zet <code class="docutils literal notranslate"><span class="pre">lidar:=true</span></code> de lidar aan (standaard <code class="docutils literal notranslate"><span class="pre">false</span></code>). Met <code class="docutils literal notranslate"><span class="pre">lidar_serial_port:=...</span></code> kies je een andere poort, en met <code class="docutils literal notranslate"><span class="pre">lidar_yaw:=...</span></code> een andere draaiing.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> staat de lidar standaard aan; <code class="docutils literal notranslate"><span class="pre">lidar:=false</span></code> zet hem uit. Met <code class="docutils literal notranslate"><span class="pre">lidar_serial_port:=...</span></code> kies je een andere poort, en met <code class="docutils literal notranslate"><span class="pre">lidar_yaw:=...</span></code> een andere draaiing.</p>
 </section>
 <section id="controleren">
 <h2>4. Controleren<a class="headerlink" href="#controleren" title="Link to this heading"></a></h2>
@@ -236,7 +245,7 @@ Let op: de URDF draait de lidar-link zelf ook al 90° (<code class="docutils lit
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
         <a href="../raspberry_pi_hotspot/README.html" class="btn btn-neutral float-left" title="Wifi-hotspot p3dx1 op de Raspberry Pi + ROS 2 over wifi" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
-        <a href="../teleoperation.html" class="btn btn-neutral float-right" title="Teleoperatie" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../simulation.html" class="btn btn-neutral float-right" title="Simulatie" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

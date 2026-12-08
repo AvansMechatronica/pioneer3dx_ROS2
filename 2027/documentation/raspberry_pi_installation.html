@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installatie Raspberry Pi &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../_static/version_switcher.css?v=642ec124" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=da6e2728"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../_static/version_switcher.js?v=d6ca6292"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Wifi-hotspot p3dx1 op de Raspberry Pi + ROS 2 over wifi" href="raspberry_pi_hotspot/README.html" />
+    <link rel="prev" title="Installatie development computer" href="installation.html" />
+   
+  <meta name="docs-version" content="2027">
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS2 Pioneer 3DX
+              <img src="../_static/avans-hogeschool.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie development computer</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installatie Raspberry Pi</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#besturingssysteem-en-ros-2">1. Besturingssysteem en ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ssh-toegang-en-hotspot">2. SSH-toegang en hotspot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workspace">3. Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#micro-ros-agent">4. micro-ROS agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rechten-op-seriele-poorten">5. Rechten op seriële poorten</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#udev-regel-voor-de-lidar">6. udev-regel voor de lidar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#omgeving-in-bashrc">7. Omgeving in <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tijdsynchronisatie">8. Tijdsynchronisatie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testen">9. Testen</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Kaart maken (SLAM)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot ombouwen</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS2 Pioneer 3DX</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installatie Raspberry Pi</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/raspberry_pi_installation.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installatie-raspberry-pi">
+<h1>Installatie Raspberry Pi<a class="headerlink" href="#installatie-raspberry-pi" title="Link to this heading"></a></h1>
+<p>Deze pagina beschrijft de installatie van de Raspberry Pi 5 op de robot. Alle commando’s draaien op de Pi, tenzij anders vermeld.</p>
+<section id="besturingssysteem-en-ros-2">
+<h2>1. Besturingssysteem en ROS 2<a class="headerlink" href="#besturingssysteem-en-ros-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Installeer <strong>Ubuntu 24.04 Server (64-bit)</strong> voor de Raspberry Pi, bijvoorbeeld met de <a class="reference external" href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>. Gebruikersnaam <code class="docutils literal notranslate"><span class="pre">student</span></code>, hostname <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code>.</p></li>
+<li><p>Installeer <strong>ROS 2 Jazzy</strong> (<code class="docutils literal notranslate"><span class="pre">ros-jazzy-ros-base</span></code> is genoeg) volgens de <a class="reference external" href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html">officiële handleiding</a>, plus <code class="docutils literal notranslate"><span class="pre">python3-rosdep</span></code> en <code class="docutils literal notranslate"><span class="pre">python3-colcon-common-extensions</span></code>.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Waarschuwing</p>
+<p>Gebruik een voeding van 5V/5A. Met een zwakkere voeding meldt de Pi “power supply is not capable of supplying 5A” en kunnen wifi en USB-apparaten wegvallen.</p>
+</div>
+</section>
+<section id="ssh-toegang-en-hotspot">
+<h2>2. SSH-toegang en hotspot<a class="headerlink" href="#ssh-toegang-en-hotspot" title="Link to this heading"></a></h2>
+<p>Stel SSH in vanaf de laptop en installeer de wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code>, zie <a class="reference internal" href="raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot</span></a>.</p>
+</section>
+<section id="workspace">
+<h2>3. Workspace<a class="headerlink" href="#workspace" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Raspberry Pi</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>~/p3dx_ws/src
+<span class="nb">cd</span><span class="w"> </span>~/p3dx_ws/src
+git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span><span class="m">2027</span><span class="w"> </span>https://github.com/AvansMechatronica/pioneer3dx_ROS2.git
+touch<span class="w"> </span>pioneer3dx_ROS2/ESP32/COLCON_IGNORE<span class="w">   </span><span class="c1"># firmware niet meebouwen met colcon</span>
+<span class="nb">cd</span><span class="w"> </span>~/p3dx_ws
+rosdep<span class="w"> </span>update
+rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>-y
+colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p><code class="docutils literal notranslate"><span class="pre">ESP32/COLCON_IGNORE</span></code> voorkomt dat colcon de PlatformIO-libraries van de firmware als ROS-packages probeert te bouwen. In de repository staat dit bestand al; het <code class="docutils literal notranslate"><span class="pre">touch</span></code>-commando is voor oudere checkouts.</p>
+</div>
+</section>
+<section id="micro-ros-agent">
+<h2>4. micro-ROS agent<a class="headerlink" href="#micro-ros-agent" title="Link to this heading"></a></h2>
+<p>De agent wordt gebouwd met <code class="docutils literal notranslate"><span class="pre">micro_ros_setup</span></code>, de officiële route:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Raspberry Pi</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+mkdir<span class="w"> </span>-p<span class="w"> </span>~/uros_ws<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/uros_ws
+git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>jazzy<span class="w"> </span>https://github.com/micro-ROS/micro_ros_setup.git<span class="w"> </span>src/micro_ros_setup
+rosdep<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>-y
+colcon<span class="w"> </span>build
+<span class="nb">source</span><span class="w"> </span>install/local_setup.bash
+ros2<span class="w"> </span>run<span class="w"> </span>micro_ros_setup<span class="w"> </span>create_agent_ws.sh
+ros2<span class="w"> </span>run<span class="w"> </span>micro_ros_setup<span class="w"> </span>build_agent.sh
+</pre></div>
+</div>
+<p>Het script <code class="docutils literal notranslate"><span class="pre">install.bash</span></code> in de root van de repository doet hetzelfde.</p>
+</section>
+<section id="rechten-op-seriele-poorten">
+<h2>5. Rechten op seriële poorten<a class="headerlink" href="#rechten-op-seriele-poorten" title="Link to this heading"></a></h2>
+<p>De gebruiker moet in de groep <code class="docutils literal notranslate"><span class="pre">dialout</span></code> zitten om <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code> (micro-ROS board) te mogen openen:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Raspberry Pi</span>
+sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>dialout<span class="w"> </span>student
+</pre></div>
+</div>
+<p>Log daarna opnieuw in.</p>
+</section>
+<section id="udev-regel-voor-de-lidar">
+<h2>6. udev-regel voor de lidar<a class="headerlink" href="#udev-regel-voor-de-lidar" title="Link to this heading"></a></h2>
+<p>Zie <a class="reference internal" href="rplidar/README.html"><span class="std std-doc">RPLidar, sectie udev-regel</span></a>. Daarna heet de lidar altijd <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code>.</p>
+</section>
+<section id="omgeving-in-bashrc">
+<h2>7. Omgeving in <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code><a class="headerlink" href="#omgeving-in-bashrc" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Raspberry Pi</span>
+grep<span class="w"> </span>-qxF<span class="w"> </span><span class="s2">&quot;source ~/uros_ws/install/local_setup.bash&quot;</span><span class="w"> </span>~/.bashrc<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;source ~/uros_ws/install/local_setup.bash&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+grep<span class="w"> </span>-qxF<span class="w"> </span><span class="s2">&quot;source ~/p3dx_ws/install/setup.bash&quot;</span><span class="w"> </span>~/.bashrc<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;source ~/p3dx_ws/install/setup.bash&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+grep<span class="w"> </span>-qxF<span class="w"> </span><span class="s2">&quot;export ROS_DOMAIN_ID=0&quot;</span><span class="w"> </span>~/.bashrc<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export ROS_DOMAIN_ID=0&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+grep<span class="w"> </span>-qxF<span class="w"> </span><span class="s2">&quot;export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET&quot;</span><span class="w"> </span>~/.bashrc<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+</pre></div>
+</div>
+</section>
+<section id="tijdsynchronisatie">
+<h2>8. Tijdsynchronisatie<a class="headerlink" href="#tijdsynchronisatie" title="Link to this heading"></a></h2>
+<p>De Pi heeft geen RTC. Zonder internet loopt de klok verkeerd en dat geeft TF-fouten op de laptop. Installeer <code class="docutils literal notranslate"><span class="pre">chrony</span></code> op de Pi en de laptop, zie <a class="reference internal" href="raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot, sectie 2</span></a>.</p>
+</section>
+<section id="testen">
+<h2>9. Testen<a class="headerlink" href="#testen" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Raspberry Pi</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>robot.launch.py
+</pre></div>
+</div>
+<p>Zie <a class="reference internal" href="real_robot_setup.html"><span class="std std-doc">Echte robot starten</span></a> voor de argumenten en wat je moet zien.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installatie development computer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="raspberry_pi_hotspot/README.html" class="btn btn-neutral float-right" title="Wifi-hotspot p3dx1 op de Raspberry Pi + ROS 2 over wifi" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

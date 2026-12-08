@@ -1,41 +1,51 @@
-# Installatie
+# Installatie development computer
 
-## P3dx workspace
+Deze pagina beschrijft de installatie op de development computer (laptop). Voor de Raspberry Pi op de robot, zie [Installatie Raspberry Pi](./raspberry_pi_installation.md).
 
-### Clone repository
+## Vereisten
 
-:::::{card} 
+* Ubuntu 24.04 (Noble).
+* ROS 2 Jazzy (desktop-installatie), volgens de [officiële installatiehandleiding](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html).
+* `rosdep` en `colcon`:
+
+  ```bash
+  # Laptop
+  sudo apt install python3-rosdep python3-colcon-common-extensions
+  sudo rosdep init   # alleen de eerste keer
+  ```
+
+## Repository clonen
+
+:::::{card}
 
 ::::{tab-set}
 
-:::{tab-item} Met GIT-repository support
+:::{tab-item} Met eigen fork (aanbevolen)
 
-* Maak een account aan bij [Github](https://github.com/) en login op dit account
+* Maak een account aan bij [GitHub](https://github.com/) en log in.
+* Open de [pioneer3dx_ROS2](https://github.com/AvansMechatronica/pioneer3dx_ROS2) repository.
+* Maak een fork naar je eigen account door op het **Fork**-icoon te klikken:
 
-* Open de [pioneer3dx_ROS2](https://github.com/AvansMechatronica/pioneer3dx_ROS2) repository
+![Fork-knop op GitHub](../images/fork.jpg)
 
-* Maak een Fork van de repository naar je eigen Github account door op het **Fork icoon**  te klikken:
-
-![image](../images/fork.jpg)
-
-* Volg de instructies, maar wijzig de naam van de nieuwe repository niet. Bevestig met **Create Fork**  
-
-* Nu kun je de workspace als volgt creëren
+* Volg de instructies, maar wijzig de naam van de nieuwe repository niet. Bevestig met **Create Fork**.
+* Maak de workspace aan:
 
 ```bash
+# Laptop
 mkdir -p ~/p3dx_ws/src
 cd ~/p3dx_ws/src
 git clone https://github.com/<jouw_account_naam>/pioneer3dx_ROS2.git
 ```
 
-*ps. Het gebruik van github (zoals add, commit & push commando's) valt  buiten de scope van deze documentatie*
+*Het gebruik van git (add, commit, push) valt buiten deze documentatie.*
 
 :::
 
-:::{tab-item} Zonder GIT-repository support
+:::{tab-item} Zonder fork
 
-* Je kunt de workspace als volgt creëren
 ```bash
+# Laptop
 mkdir -p ~/p3dx_ws/src
 cd ~/p3dx_ws/src
 git clone https://github.com/AvansMechatronica/pioneer3dx_ROS2.git
@@ -47,61 +57,45 @@ git clone https://github.com/AvansMechatronica/pioneer3dx_ROS2.git
 
 :::::
 
+:::{note}
+Kies de branch van het schooljaar, bijvoorbeeld `git checkout 2027`. De documentatie heeft per branch een eigen versie.
+:::
 
+## Workspace bouwen
 
-
-
-### Build workspace
 ```bash
+# Laptop
 cd ~/p3dx_ws/
 rosdep update
-rosdep install --from-paths src/pioneer3dx_ROS2/p3dx --ignore-src -y
+rosdep install --from-paths src --ignore-src -y
 colcon build --symlink-install
 source install/setup.bash
 ```
 
-### Add setup.bash to .bashrc
-Voer onderstaande commando's uit in een terminal:
-```bash
-if ! grep -Fxq "source $(pwd)/install/setup.bash" ~/.bashrc; then
-    echo "source $(pwd)/install/setup.bash" >> ~/.bashrc
-    echo "Added source command to .bashrc"
-else
-    echo "Source command already exists in .bashrc"
-fi  
-```
-### Test setup
-```bash
-ros2 launch p3dx_gazebo p3dx_mazeworld.launch.py 
-```
+## Omgeving instellen in `.bashrc`
 
-## microROS agent
-
-De p3dx-robot maakt gebruik van microROS om via USB (serieel) te communiceren met de Raspberry Pi. Installeer de microROS agent daarom op de Raspberry Pi.
-
-### Installatie microROS agent
+Voer dit één keer uit, vanuit `~/p3dx_ws`:
 
 ```bash
-mkdir -p ~/microROS_agent_ws/src
-cd ~/microROS_agent_ws/src
-
-# Verkrijg de juiste ROS2 distributie
-git clone -b jazzy https://github.com/micro-ROS/micro-ROS-Agent.git
-
-cd ..
-# Build de microROS agent
-colcon build --symlink-install
-source install/setup.bash
-echo "source ~/microROS_agent_ws/install/setup.bash" >> ~/.bashrc
+# Laptop
+cd ~/p3dx_ws
+grep -qxF "source $(pwd)/install/setup.bash" ~/.bashrc || echo "source $(pwd)/install/setup.bash" >> ~/.bashrc
+grep -qxF "export ROS_DOMAIN_ID=0" ~/.bashrc || echo "export ROS_DOMAIN_ID=0" >> ~/.bashrc
+source ~/.bashrc
 ```
 
+`ROS_DOMAIN_ID=0` is nodig omdat de firmware van het micro-ROS board domein 0 gebruikt. Op de Pi staat dezelfde waarde.
 
-### Add setup.bash to .bashrc
+## Test: simulatie starten
+
 ```bash
-if ! grep -Fxq "source $(pwd)/install/setup.bash" ~/.bashrc; then
-    echo "source $(pwd)/install/setup.bash" >> ~/.bashrc
-    echo "Added source command to .bashrc"
-else
-    echo "Source command already exists in .bashrc"
-fi  
+# Laptop
+ros2 launch p3dx_gazebo mazeworld.launch.py
 ```
+
+Gazebo opent met de P3-DX in een doolhof. Zie [Simulatie](./simulation.md) voor de andere werelden.
+
+## Volgende stappen
+
+* [Installatie Raspberry Pi](./raspberry_pi_installation.md) (als de Pi nog niet klaar is).
+* [Echte robot starten](./real_robot_setup.md).

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulatie wereld modellen &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
+  <title>Simulatie &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -27,8 +27,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Zoeken" href="../search.html" />
-    <link rel="next" title="Fysieke robot setup" href="real_robot_setup.html" />
-    <link rel="prev" title="Installatie" href="installation.html" />
+    <link rel="next" title="Echte robot starten" href="real_robot_setup.html" />
+    <link rel="prev" title="RPLidar A1 (USB) met ROS 2" href="rplidar/README.html" />
    
   <meta name="docs-version" content="2027">
 
@@ -54,25 +54,43 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Simulatie wereld modellen</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Simulatie</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#maze">Maze</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#depot">Depot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#warehouse">Warehouse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#argumenten-mazeworld-launch-py">Argumenten (<code class="docutils literal notranslate"><span class="pre">mazeworld.launch.py</span></code>)</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Fysieke robot setup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="faq.html">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -89,7 +107,7 @@
           <div role="navigation" aria-label="Paginanavigatie">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Simulatie wereld modellen</li>
+      <li class="breadcrumb-item active">Simulatie</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/documentation/simulation.md.txt" rel="nofollow"> Bekijk paginabron</a>
       </li>
@@ -99,41 +117,58 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="simulatie-wereld-modellen">
-<h1>Simulatie wereld modellen<a class="headerlink" href="#simulatie-wereld-modellen" title="Link to this heading"></a></h1>
-<p>Er zijn een aantal wereld modellen beschikbaar om de p3dx in een virtuele omgeving te laten rondrijden.</p>
+  <section id="simulatie">
+<h1>Simulatie<a class="headerlink" href="#simulatie" title="Link to this heading"></a></h1>
+<p>Er zijn een aantal werelden beschikbaar om de P3-DX in Gazebo te laten rondrijden. Alles draait op de laptop.</p>
+<div class="admonition important">
+<p class="admonition-title">Belangrijk</p>
+<p>Geef bij SLAM en navigatie in simulatie altijd <code class="docutils literal notranslate"><span class="pre">sim:=true</span></code> mee, zodat de nodes de simulatietijd gebruiken. Zie <a class="reference internal" href="mapping.html"><span class="std std-doc">Kaart maken</span></a> en <a class="reference internal" href="navigation.html"><span class="std std-doc">Navigatie</span></a>.</p>
+</div>
 <section id="maze">
 <h2>Maze<a class="headerlink" href="#maze" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_gazebo<span class="w"> </span>p3dx_mazeworld.launch.py<span class="w"> </span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_gazebo<span class="w"> </span>mazeworld.launch.py
 </pre></div>
 </div>
-<p>Bijbehorende map voor navigatie:</p>
-<ul class="simple">
-<li><p>p3dx_navigation/maps/maze.yaml</p></li>
-<li><p>p3dx_navigation/maps/maze.pgm</p></li>
-</ul>
+<p>Bijbehorende kaart voor navigatie: <code class="docutils literal notranslate"><span class="pre">p3dx_navigation/maps/maze.yaml</span></code> (en <code class="docutils literal notranslate"><span class="pre">maze.pgm</span></code>).</p>
 </section>
 <section id="depot">
 <h2>Depot<a class="headerlink" href="#depot" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_gazebo<span class="w"> </span>p3dx_depotworld.launch.py<span class="w"> </span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_gazebo<span class="w"> </span>depotworld.launch.py
 </pre></div>
 </div>
-<p>Bijbehorende map voor navigatie:</p>
-<ul class="simple">
-<li><p>p3dx_navigation/maps/depot.yaml</p></li>
-<li><p>p3dx_navigation/maps/depot.pgm</p></li>
-</ul>
+<p>Bijbehorende kaart voor navigatie: <code class="docutils literal notranslate"><span class="pre">p3dx_navigation/maps/depot.yaml</span></code> (en <code class="docutils literal notranslate"><span class="pre">depot.pgm</span></code>).</p>
 </section>
 <section id="warehouse">
 <h2>Warehouse<a class="headerlink" href="#warehouse" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_gazebo<span class="w"> </span>p3dx_warehouseworld.launch.py<span class="w"> </span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_gazebo<span class="w"> </span>warehouseworld.launch.py
 </pre></div>
 </div>
-<p>Bijbehorende map voor navigatie:</p>
-<ul class="simple">
-<li><p>p3dx_navigation/maps/warehouse.yaml</p></li>
-<li><p>p3dx_navigation/maps/warehouse.pgm</p></li>
-</ul>
+<p>Bijbehorende kaart voor navigatie: <code class="docutils literal notranslate"><span class="pre">p3dx_navigation/maps/warehouse.yaml</span></code> (en <code class="docutils literal notranslate"><span class="pre">warehouse.pgm</span></code>).</p>
+</section>
+<section id="argumenten-mazeworld-launch-py">
+<h2>Argumenten (<code class="docutils literal notranslate"><span class="pre">mazeworld.launch.py</span></code>)<a class="headerlink" href="#argumenten-mazeworld-launch-py" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Standaard</p></th>
+<th class="head"><p>Beschrijving</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gui</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Start de Gazebo-gebruikersinterface</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spawn_x</span></code>, <code class="docutils literal notranslate"><span class="pre">spawn_y</span></code>, <code class="docutils literal notranslate"><span class="pre">spawn_z</span></code>, <code class="docutils literal notranslate"><span class="pre">spawn_yaw</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Startpositie van de robot</p></td>
+</tr>
+</tbody>
+</table>
+<p>Besturen gaat net als bij de echte robot, zie <a class="reference internal" href="teleoperation.html"><span class="std std-doc">Teleoperatie</span></a>.</p>
 </section>
 </section>
 
@@ -141,8 +176,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
-        <a href="installation.html" class="btn btn-neutral float-left" title="Installatie" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
-        <a href="real_robot_setup.html" class="btn btn-neutral float-right" title="Fysieke robot setup" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="rplidar/README.html" class="btn btn-neutral float-left" title="RPLidar A1 (USB) met ROS 2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="real_robot_setup.html" class="btn btn-neutral float-right" title="Echte robot starten" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welkom bij de Pioneer 3DX documentatie! &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
+  <title>Pioneer 3DX met ROS 2 Jazzy &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -53,20 +53,37 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="documentation/summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation/installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation/simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/faq.html">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation/packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation/robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -83,7 +100,7 @@
           <div role="navigation" aria-label="Paginanavigatie">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Welkom bij de Pioneer 3DX documentatie!</li>
+      <li class="breadcrumb-item active">Pioneer 3DX met ROS 2 Jazzy</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.rst.txt" rel="nofollow"> Bekijk paginabron</a>
       </li>
@@ -93,18 +110,22 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="welkom-bij-de-pioneer-3dx-documentatie">
-<h1>Welkom bij de Pioneer 3DX documentatie!<a class="headerlink" href="#welkom-bij-de-pioneer-3dx-documentatie" title="Link to this heading"></a></h1>
-<p><strong>Welkom bij de Pioneer 3DX documentatie</strong></p>
-<p><strong>Vrijwillige donaties voor dit project</strong></p>
-<p><a class="reference external" href="https://www.paypal.com/donate/?business=HG6WLGFWKCANG&amp;no_recurring=1&amp;item_name=For+future+railtrack+develpment&amp;currency_code=EUR">Support Pioneer 3DX Development</a></p>
+  <section id="pioneer-3dx-met-ros-2-jazzy">
+<h1>Pioneer 3DX met ROS 2 Jazzy<a class="headerlink" href="#pioneer-3dx-met-ros-2-jazzy" title="Link to this heading"></a></h1>
+<p>Deze documentatie beschrijft hoe je de omgebouwde Pioneer P3-DX robot gebruikt met ROS 2 Jazzy:
+installeren, simuleren, de echte robot starten, besturen, een kaart maken en navigeren.
+In de bijlage staat hoe een originele P3-DX wordt omgebouwd.</p>
+<p>Nieuw? Begin met de <a class="reference internal" href="documentation/summary.html"><span class="doc">Inleiding</span></a>, het <a class="reference internal" href="documentation/system_overview/README.html"><span class="doc">Systeemoverzicht</span></a>
+en de <a class="reference internal" href="documentation/quickstart.html"><span class="doc">Snelstart</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Notitie</p>
-<p>Dit is een open-source prive project, en wordt toegepast bij courses van de Avans Hogeschool. Alle bijdragen zijn welkom, of het nu gaat om code, documentatie of feedback.
-Als je wilt bijdragen, neem dan contact op via de GitHub-repository.</p>
+<p>Dit is een open-source project dat wordt gebruikt in courses van Avans Hogeschool.
+Bijdragen in de vorm van code, documentatie of feedback zijn welkom via de
+<a class="reference external" href="https://github.com/AvansMechatronica/pioneer3dx_ROS2">GitHub-repository</a>.</p>
+<p><a class="reference external" href="https://www.paypal.com/donate/?business=HG6WLGFWKCANG&amp;no_recurring=1&amp;item_name=Pioneer+3DX+ROS2+development&amp;currency_code=EUR">Vrijwillige donatie voor dit project</a></p>
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="documentation/summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/system_overview/README.html">Systeemoverzicht</a><ul>
@@ -115,20 +136,32 @@ Als je wilt bijdragen, neem dan contact op via de GitHub-repository.</p>
 <li class="toctree-l2"><a class="reference internal" href="documentation/system_overview/README.html#afbeelding-aanpassen">Afbeelding aanpassen</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/installation.html">Installatie</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="documentation/installation.html#p3dx-workspace">P3dx workspace</a></li>
-<li class="toctree-l2"><a class="reference internal" href="documentation/installation.html#microros-agent">microROS agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation/installation.html">Installatie development computer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation/installation.html#vereisten">Vereisten</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/installation.html#repository-clonen">Repository clonen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/installation.html#workspace-bouwen">Workspace bouwen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/installation.html#omgeving-instellen-in-bashrc">Omgeving instellen in <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/installation.html#test-simulatie-starten">Test: simulatie starten</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/installation.html#volgende-stappen">Volgende stappen</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/simulation.html">Simulatie wereld modellen</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="documentation/simulation.html#maze">Maze</a></li>
-<li class="toctree-l2"><a class="reference internal" href="documentation/simulation.html#depot">Depot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="documentation/simulation.html#warehouse">Warehouse</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/real_robot_setup.html">Fysieke robot setup</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="documentation/real_robot_setup.html#starten-van-de-robot-op-de-raspberry-pi">Starten van de robot (op de Raspberry Pi)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="documentation/real_robot_setup.html#development-computer">Development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/raspberry_pi_installation.html">Installatie Raspberry Pi</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation/raspberry_pi_installation.html#besturingssysteem-en-ros-2">1. Besturingssysteem en ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/raspberry_pi_installation.html#ssh-toegang-en-hotspot">2. SSH-toegang en hotspot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/raspberry_pi_installation.html#workspace">3. Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/raspberry_pi_installation.html#micro-ros-agent">4. micro-ROS agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/raspberry_pi_installation.html#rechten-op-seriele-poorten">5. Rechten op seriële poorten</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/raspberry_pi_installation.html#udev-regel-voor-de-lidar">6. udev-regel voor de lidar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/raspberry_pi_installation.html#omgeving-in-bashrc">7. Omgeving in <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/raspberry_pi_installation.html#tijdsynchronisatie">8. Tijdsynchronisatie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/raspberry_pi_installation.html#testen">9. Testen</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a><ul>
@@ -147,37 +180,85 @@ Als je wilt bijdragen, neem dan contact op via de GitHub-repository.</p>
 <li class="toctree-l2"><a class="reference internal" href="documentation/rplidar/README.html#problemen">Problemen</a></li>
 </ul>
 </li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation/simulation.html">Simulatie</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation/simulation.html#maze">Maze</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/simulation.html#depot">Depot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/simulation.html#warehouse">Warehouse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/simulation.html#argumenten-mazeworld-launch-py">Argumenten (<code class="docutils literal notranslate"><span class="pre">mazeworld.launch.py</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/real_robot_setup.html">Echte robot starten</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation/real_robot_setup.html#op-de-raspberry-pi-robot-launch-py">Op de Raspberry Pi: <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/real_robot_setup.html#op-de-laptop-laptop-launch-py">Op de laptop: <code class="docutils literal notranslate"><span class="pre">laptop.launch.py</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/real_robot_setup.html#opstartvolgorde-op-het-display">Opstartvolgorde op het display</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/real_robot_setup.html#netwerk-tussen-laptop-en-pi">Netwerk tussen laptop en Pi</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/mapping.html">Cartografie</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="documentation/mapping.html#start-de-robot">Start de robot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="documentation/mapping.html#start-slam-toolbox">Start SLAM Toolbox:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="documentation/mapping.html#beweeg-de-robot-om-te-starten-met-mappen">Beweeg de robot om te starten met mappen</a></li>
-<li class="toctree-l2"><a class="reference internal" href="documentation/mapping.html#sla-de-kaart-op">Sla de kaart op</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/mapping.html">Kaart maken (SLAM)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation/mapping.html#start-de-robot">1. Start de robot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/mapping.html#start-slam-toolbox">2. Start SLAM Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/mapping.html#rijd-de-robot-rond">3. Rijd de robot rond</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/mapping.html#sla-de-kaart-op">4. Sla de kaart op</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="documentation/navigation.html">Navigatie</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="documentation/navigation.html#bouwen-navigatie-package">Bouwen navigatie package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="documentation/navigation.html#starten-navigatie">Starten Navigatie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/navigation.html#start-de-robot">1. Start de robot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/navigation.html#start-nav2-met-je-kaart">2. Start Nav2 met je kaart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/navigation.html#navigeren-in-rviz">3. Navigeren in RViz</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/robot_migration.html">Robot migratie</a><ul>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation/packages.html">ROS-packages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation/packages.html#rviz-met-alleen-het-robotmodel">RViz met alleen het robotmodel</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/troubleshooting.html">Problemen oplossen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation/troubleshooting.html#laptop-ziet-geen-topics-van-de-robot">Laptop ziet geen topics van de robot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/troubleshooting.html#geen-topics-van-het-micro-ros-board">Geen topics van het micro-ROS board</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/troubleshooting.html#lidar">Lidar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/troubleshooting.html#tf-fouten-of-message-too-old">TF-fouten of “message too old”</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/troubleshooting.html#wifi-hotspot-p3dx1-niet-zichtbaar">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> niet zichtbaar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/troubleshooting.html#pi-valt-uit-of-usb-apparaten-verdwijnen">Pi valt uit of USB-apparaten verdwijnen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/troubleshooting.html#colcon-build-faalt-op-de-pi"><code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> faalt op de Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/troubleshooting.html#robot-rijdt-niet">Robot rijdt niet</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="documentation/faq.html">Veelgestelde vragen</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation/robot_migration.html">Robot ombouwen</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="documentation/robot_migration.html#bouw-van-het-processorbord">Bouw van het processorbord</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation/robot_migration.html#programmeren-van-de-processor">Programmeren van de processor</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation/robot_migration.html#inbouwen-van-het-processorbord">Inbouwen van het processorbord</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation/robot_migration.html#voorbeeld-van-de-bedrading">Voorbeeld van de bedrading</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation/robot_migration.html#modificatie-van-de-bumpers">Modificatie van de bumpers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation/robot_migration.html#lidar-configuraties">Lidar configuraties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation/robot_migration.html#raspberry-pi-op-de-robot">Raspberry Pi op de robot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation/robot_migration.html#carriers">Carriers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="documentation/robot_migration.html#testen-van-de-migratie">Testen van de migratie</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="documentation/faq.html">Veel gestelde vragen</a></li>
 </ul>
 </div>
 </section>
-<section id="license">
-<h1>License<a class="headerlink" href="#license" title="Link to this heading"></a></h1>
-<p><a class="reference external" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">License CC BY-NC-SA 4.0</a></p>
+<section id="licentie">
+<h1>Licentie<a class="headerlink" href="#licentie" title="Link to this heading"></a></h1>
+<p>De documentatie valt onder <a class="reference external" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+De broncode valt onder de Apache 2.0-licentie (zie de headers van de bestanden).
+Voor het ontwerp van het processorbord gelden aparte voorwaarden, zie <a class="reference internal" href="documentation/robot_migration.html"><span class="doc">Robot ombouwen</span></a>.</p>
 </section>
 
 

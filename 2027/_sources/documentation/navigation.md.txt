@@ -1,27 +1,50 @@
 # Navigatie
 
+Met [Nav2](https://docs.nav2.org/) laat je de robot zelfstandig naar een doel rijden op een bestaande kaart. Nav2 en RViz draaien op de laptop.
 
-## Bouwen navigatie package
-Open `p3dx_navigation/launch/navigation.launch.py` en wijzig *MAP_NAME* naar de naam van de nieuw aangemaakte kaart. 
+## 1. Start de robot
 
-Bouw de p3dx_navigatie package(er zijn nieuwe bestanden toegevoegd):
+Start de simulatie of de echte robot, zoals beschreven bij [Kaart maken, stap 1](./mapping.md).
 
+## 2. Start Nav2 met je kaart
+
+Geef de kaart mee met `map:=` (het pad naar het `.yaml`-bestand). Opnieuw bouwen is dan niet nodig.
+
+:::::{card}
+
+::::{tab-set}
+
+:::{tab-item} Simulatie
 ```bash
-cd ~/pioneer_ws/
-colcon build --symlink-install --packages-select p3dx_navigation
-source install/setup.bash
+# Laptop
+ros2 launch p3dx_navigation navigation.launch.py sim:=true map:=$HOME/p3dx_ws/src/pioneer3dx_ROS2/p3dx_navigation/maps/maze.yaml
 ```
+:::
 
-## Starten Navigatie
-Voer het [Nav2](https://docs.nav2.org/tutorials/docs/navigation2_on_real_turtlebot3.html) pakket uit:
+:::{tab-item} Echte robot
+```bash
+# Laptop
+ros2 launch p3dx_bringup laptop.launch.py mode:=navigation map:=$HOME/maps/<kaartnaam>.yaml
+```
+Hetzelfde zonder status monitor: `ros2 launch p3dx_navigation navigation.launch.py map:=$HOME/maps/<kaartnaam>.yaml`.
+:::
 
-    ros2 launch p3dx_navigation navigation.launch.py
+::::
 
-Optionele parameter voor het laden van kaarten:
-- **map** - Pad naar nieuw aangemaakte kaart <kaartnaam.yaml>.
+:::::
 
+Zonder `map:=` laadt `navigation.launch.py` de kaart die in `MAP_NAME` in `p3dx_navigation/launch/navigation.launch.py` staat (standaard `maze`).
 
-cd ~/pioneer_ws/
-rosdep update
-rosdep install --from-paths src/pioneer3dx_ROS2/p3dx --ignore-src -y
-colcon build --symlink-install
+Argumenten van `p3dx_navigation/navigation.launch.py`:
+
+| Argument | Standaard | Beschrijving |
+|---|---|---|
+| `sim` | `false` | `true` in simulatie (gebruikt de simulatietijd) |
+| `rviz` | `true` | Start RViz |
+| `map` | `maps/maze.yaml` | Pad naar de kaart (`.yaml`) |
+| `initial_pose_x`, `initial_pose_y`, `initial_pose_yaw` | `0.5`, `0.0`, `0.0` | Beginpositie van de robot op de kaart |
+
+## 3. Navigeren in RViz
+
+1. Klopt de positie van de robot op de kaart niet, geef dan met **2D Pose Estimate** de juiste positie en richting aan.
+2. Geef met **Nav2 Goal** (of **2D Goal Pose**) een doel. De robot plant een route en rijdt erheen.

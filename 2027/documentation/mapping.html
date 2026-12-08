@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cartografie &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
+  <title>Kaart maken (SLAM) &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -54,30 +54,43 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
-<li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Cartografie</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#start-de-robot">Start de robot</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#simulatie">Simulatie</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#real-world">Real World</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#start-slam-toolbox">Start SLAM Toolbox:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#beweeg-de-robot-om-te-starten-met-mappen">Beweeg de robot om te starten met mappen</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#sla-de-kaart-op">Sla de kaart op</a></li>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Kaart maken (SLAM)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#start-de-robot">1. Start de robot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#start-slam-toolbox">2. Start SLAM Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rijd-de-robot-rond">3. Rijd de robot rond</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sla-de-kaart-op">4. Sla de kaart op</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="faq.html">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -94,7 +107,7 @@
           <div role="navigation" aria-label="Paginanavigatie">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Cartografie</li>
+      <li class="breadcrumb-item active">Kaart maken (SLAM)</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/documentation/mapping.md.txt" rel="nofollow"> Bekijk paginabron</a>
       </li>
@@ -104,35 +117,75 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="cartografie">
-<h1>Cartografie<a class="headerlink" href="#cartografie" title="Link to this heading"></a></h1>
+  <section id="kaart-maken-slam">
+<h1>Kaart maken (SLAM)<a class="headerlink" href="#kaart-maken-slam" title="Link to this heading"></a></h1>
+<p>Met <a class="reference external" href="https://github.com/SteveMacenski/slam_toolbox">SLAM Toolbox</a> maak je een kaart van de omgeving. SLAM en RViz draaien op de laptop; de robot (of de simulatie) levert <code class="docutils literal notranslate"><span class="pre">/scan</span></code>, <code class="docutils literal notranslate"><span class="pre">/odom</span></code> en <code class="docutils literal notranslate"><span class="pre">/tf</span></code>.</p>
 <section id="start-de-robot">
-<h2>Start de robot<a class="headerlink" href="#start-de-robot" title="Link to this heading"></a></h2>
-<section id="simulatie">
-<h3>Simulatie<a class="headerlink" href="#simulatie" title="Link to this heading"></a></h3>
-<p>Start 1 van de virtuele werelden die beschreven zijn in <a class="reference internal" href="simulation.html"><span class="std std-doc">simulatie</span></a></p>
-</section>
-<section id="real-world">
-<h3>Real World<a class="headerlink" href="#real-world" title="Link to this heading"></a></h3>
-<p>Start de p3dx robot zoals beschreven in <a class="reference internal" href="real_robot_setup.html"><span class="std std-doc">echte robot</span></a></p>
-</section>
+<h2>1. Start de robot<a class="headerlink" href="#start-de-robot" title="Link to this heading"></a></h2>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Simulatie</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<p>Start een van de werelden uit <a class="reference internal" href="simulation.html"><span class="std std-doc">Simulatie</span></a>, bijvoorbeeld:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_gazebo<span class="w"> </span>mazeworld.launch.py
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Echte robot</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<p>Start de robot op de Raspberry Pi zoals beschreven in <a class="reference internal" href="real_robot_setup.html"><span class="std std-doc">Echte robot starten</span></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Raspberry Pi</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>robot.launch.py
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="start-slam-toolbox">
-<h2>Start <a class="reference external" href="https://github.com/SteveMacenski/slam_toolbox">SLAM Toolbox</a>:<a class="headerlink" href="#start-slam-toolbox" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_navigation<span class="w"> </span>slam.launch.py
+<h2>2. Start SLAM Toolbox<a class="headerlink" href="#start-slam-toolbox" title="Link to this heading"></a></h2>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+Simulatie</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_navigation<span class="w"> </span>slam.launch.py<span class="w"> </span>sim:<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
+Echte robot</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>laptop.launch.py<span class="w"> </span>mode:<span class="o">=</span>slam
+</pre></div>
+</div>
+<p>Dit start SLAM Toolbox, RViz en de status monitor. Hetzelfde zonder status monitor: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">p3dx_navigation</span> <span class="pre">slam.launch.py</span></code>.</p>
+</div>
+</div>
+</div>
+</div>
 </section>
-<section id="beweeg-de-robot-om-te-starten-met-mappen">
-<h2>Beweeg de robot om te starten met mappen<a class="headerlink" href="#beweeg-de-robot-om-te-starten-met-mappen" title="Link to this heading"></a></h2>
-<p>Bestuur de robot <a class="reference internal" href="teleoperation.html"><span class="std std-doc">handmatig</span></a> totdat de robot het volledige werkgebied heeft afgedekt. Als alternatief kun je de <code class="docutils literal notranslate"><span class="pre">2D</span> <span class="pre">Goal</span> <span class="pre">Pose</span></code> tool in RVIZ gebruiken om een autonoom doel in te stellen tijdens het mappen. Meer informatie <a class="reference external" href="https://navigation.ros.org/tutorials/docs/navigation2_with_slam.html">hier</a>.</p>
+<section id="rijd-de-robot-rond">
+<h2>3. Rijd de robot rond<a class="headerlink" href="#rijd-de-robot-rond" title="Link to this heading"></a></h2>
+<p>Bestuur de robot <a class="reference internal" href="teleoperation.html"><span class="std std-doc">handmatig</span></a> totdat het hele werkgebied in de kaart staat. Rijd rustig, vooral bij het draaien. Als alternatief kun je met de <code class="docutils literal notranslate"><span class="pre">2D</span> <span class="pre">Goal</span> <span class="pre">Pose</span></code>-tool in RViz een doel geven tijdens het mappen, zie de <a class="reference external" href="https://docs.nav2.org/tutorials/docs/navigation2_with_slam.html">Nav2-tutorial</a>.</p>
 </section>
 <section id="sla-de-kaart-op">
-<h2>Sla de kaart op<a class="headerlink" href="#sla-de-kaart-op" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>p3dx/p3dx_navigation/maps
-ros2<span class="w"> </span>run<span class="w"> </span>nav2_map_server<span class="w"> </span>map_saver_cli<span class="w"> </span>-f<span class="w"> </span>&lt;map_name&gt;<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>save_map_timeout:<span class="o">=</span><span class="m">10000</span>.
+<h2>4. Sla de kaart op<a class="headerlink" href="#sla-de-kaart-op" title="Link to this heading"></a></h2>
+<p>Sla de kaart op terwijl SLAM nog draait, bijvoorbeeld in een eigen map <code class="docutils literal notranslate"><span class="pre">~/maps</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>~/maps<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/maps
+ros2<span class="w"> </span>run<span class="w"> </span>nav2_map_server<span class="w"> </span>map_saver_cli<span class="w"> </span>-f<span class="w"> </span>&lt;kaartnaam&gt;<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>save_map_timeout:<span class="o">=</span><span class="m">10000</span>.0
 </pre></div>
 </div>
+<p>Dit maakt <code class="docutils literal notranslate"><span class="pre">&lt;kaartnaam&gt;.yaml</span></code> en <code class="docutils literal notranslate"><span class="pre">&lt;kaartnaam&gt;.pgm</span></code>. Die gebruik je bij <a class="reference internal" href="navigation.html"><span class="std std-doc">Navigatie</span></a>.</p>
 </section>
 </section>
 

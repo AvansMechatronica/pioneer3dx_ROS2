@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robot migratie &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
+  <title>Robot ombouwen &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -27,8 +27,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Zoeken" href="../search.html" />
-    <link rel="next" title="Veel gestelde vragen" href="faq.html" />
-    <link rel="prev" title="Navigatie" href="navigation.html" />
+    <link rel="prev" title="Veelgestelde vragen" href="faq.html" />
    
   <meta name="docs-version" content="2027">
 
@@ -54,19 +53,37 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Robot migratie</a><ul>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Robot ombouwen</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#bouw-van-het-processorbord">Bouw van het processorbord</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#schema">Schema</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pcb">PCB</a></li>
@@ -77,11 +94,11 @@
 <li class="toctree-l2"><a class="reference internal" href="#voorbeeld-van-de-bedrading">Voorbeeld van de bedrading</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#modificatie-van-de-bumpers">Modificatie van de bumpers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#lidar-configuraties">Lidar configuraties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#raspberry-pi-op-de-robot">Raspberry Pi op de robot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#carriers">Carriers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#testen-van-de-migratie">Testen van de migratie</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="faq.html">Veel gestelde vragen</a></li>
 </ul>
 
         </div>
@@ -98,7 +115,7 @@
           <div role="navigation" aria-label="Paginanavigatie">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Robot migratie</li>
+      <li class="breadcrumb-item active">Robot ombouwen</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/documentation/robot_migration.md.txt" rel="nofollow"> Bekijk paginabron</a>
       </li>
@@ -108,14 +125,18 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="robot-migratie">
-<h1>Robot migratie<a class="headerlink" href="#robot-migratie" title="Link to this heading"></a></h1>
+  <section id="robot-ombouwen">
+<h1>Robot ombouwen<a class="headerlink" href="#robot-ombouwen" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>Deze bijlage is bedoeld voor docenten en bouwers die een originele P3-DX ombouwen. Voor het gebruik van een omgebouwde robot is dit niet nodig.</p>
+</div>
 <p>Om de Pioneer 3DX geschikt te maken voor de ROS2 migratie, zijn er een aantal aanpassingen nodig. Deze aanpassingen zijn onderverdeeld in verschillende categorieën, zoals de bouw van het processorbord, het programmeren van de processor, het inbouwen van het processorbord, de modificatie van de bumpers en het testen van de migratie.</p>
 <p>Uit de Pioneer 3DX robot wordt het oude processorbord verwijderd en vervangen door een nieuw processorbord dat is ontworpen om een ESP32-S3 device te integreren. De bumpers van de robot en het bedieningspaneel blijven behouden en worden opnieuw aangesloten op het nieuwe processorbord.</p>
-<p>Er wordt een Lidar toegevoegd aan de robot, waarbij er twee opties zijn: de LDS-08 en de YD-T-mini.</p>
+<p>Op de robot komen daarnaast een Raspberry Pi 5 en een Slamtec RPLidar A1, die met USB op de Pi is aangesloten (zie “Raspberry Pi op de robot” hieronder en <a class="reference internal" href="rplidar/README.html"><span class="std std-doc">RPLidar</span></a>).</p>
 <section id="bouw-van-het-processorbord">
 <h2>Bouw van het processorbord<a class="headerlink" href="#bouw-van-het-processorbord" title="Link to this heading"></a></h2>
-<p>In de directory <code class="docutils literal notranslate"><span class="pre">kiCad</span></code> van de Pioneer 3DX repostory is het ontwerp van het processorbord te vinden. Dit bord zal worden gebruikt om de ESP32-S3 device te integreren in de Pioneer 3DX en zal ook de nodige componenten bevatten voor de communicatie en voeding van de processor.</p>
+<p>In de directory <code class="docutils literal notranslate"><span class="pre">kiCad</span></code> van de Pioneer 3DX repository is het ontwerp van het processorbord te vinden. Dit bord zal worden gebruikt om de ESP32-S3 device te integreren in de Pioneer 3DX en zal ook de nodige componenten bevatten voor de communicatie en voeding van de processor.</p>
 <div class="admonition note">
 <p class="admonition-title">Notitie</p>
 <p>Je kunt het processorboard zelf laten produceren bij een PCB fabrikant zoals b.v. JLCPCB of PCBWay.
@@ -202,10 +223,10 @@ PCB Layout van het processorbord. De componenten zijn als volgt:</p>
 </tr>
 <tr class="row-odd"><td><p>12</p></td>
 <td><p>R2,R3</p></td>
-<td><p>1</p></td>
+<td><p>2</p></td>
 <td><p>100k</p></td>
 </tr>
-<tr class="row-even"><td><p>14</p></td>
+<tr class="row-even"><td><p>13</p></td>
 <td><p>U1</p></td>
 <td><p>1</p></td>
 <td><p>MPU6050</p></td>
@@ -223,31 +244,55 @@ PCB Layout van het processorbord. De componenten zijn als volgt:</p>
 <p>In de directory <code class="docutils literal notranslate"> <span class="pre">ESP32/ros_controller</span></code> van de Pioneer 3DX repository is de code te vinden die op de ESP32-S3 device moet worden geprogrammeerd. Deze code is verantwoordelijk voor het aansturen van de robot en het communiceren met de ROS2 nodes. Je kunt deze code uploaden naar de ESP32-S3 met Visual Studio Code en de PlatformIO extension.</p>
 <p>Selecteer in Visual Studio Code de <code class="docutils literal notranslate"><span class="pre">esp32-s3-wroom-usb</span></code> environment. Het processorboard communiceert via USB (micro-ROS over serieel) met de Raspberry Pi.</p>
 <p><strong>Upload firmware</strong></p>
-<p>Om de firmware te uploaden naar de ESP32-S3 device, kan het volgende commando worden gebruikt in de terminal van Visual Studio Code:</p>
+<p>Sluit de ESP32-S3-DevKitC met een USB-datakabel aan op de computer waarop PlatformIO staat (meestal de laptop). Gebruik de poort met het opschrift <strong>USB</strong> (native USB, niet <strong>UART</strong>). Upload daarna de firmware:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>ESP32/ros_controller
 pio<span class="w"> </span>run<span class="w"> </span>--target<span class="w"> </span>upload<span class="w"> </span>-e<span class="w"> </span>esp32-s3-wroom-usb
 </pre></div>
 </div>
+<p><strong>Build-opties</strong></p>
+<p>De opties staan in de <code class="docutils literal notranslate"><span class="pre">build_flags</span></code> van <code class="docutils literal notranslate"><span class="pre">ESP32/ros_controller/platformio.ini</span></code>. Pas ze daar aan; de belangrijkste:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Vlag</p></th>
+<th class="head"><p>Standaard</p></th>
+<th class="head"><p>Betekenis</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DARDUINO_USB_MODE=1</span></code>, <code class="docutils literal notranslate"><span class="pre">-DARDUINO_USB_CDC_ON_BOOT=1</span></code></p></td>
+<td><p>aan</p></td>
+<td><p>Native USB CDC voor micro-ROS over serieel. Niet wijzigen.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DMULTIPLE_PUBLISH_EXECUTORS</span></code></p></td>
+<td><p>aan</p></td>
+<td><p>Meerdere executors voor de publishers</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DHANDLE_BUMPERS</span></code></p></td>
+<td><p>aan</p></td>
+<td><p>Bumpers uitlezen</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DINCLUDE_IMU</span></code></p></td>
+<td><p>aan</p></td>
+<td><p>IMU (MPU6050, I²C SDA 36 / SCL 37), publiceert <code class="docutils literal notranslate"><span class="pre">/imu/data</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-DINCLUDE_LIDAR</span></code></p></td>
+<td><p>uit</p></td>
+<td><p>Lidar op het processorbord (oude LDS-08 / YD-T-mini). Laat uit: de RPLidar hangt aan de Pi.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-DDEBUG</span></code>, <code class="docutils literal notranslate"><span class="pre">-DDEBUG_MOTOR_CONTROLLER</span></code>, <code class="docutils literal notranslate"><span class="pre">-DDEBUG_IMU</span></code>, …</p></td>
+<td><p>uit</p></td>
+<td><p>Extra debuguitvoer</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">board_microros_transport</span> <span class="pre">=</span> <span class="pre">serial</span></code> zorgt dat micro-ROS via USB loopt.</p>
 <div class="admonition important">
 <p class="admonition-title">Belangrijk</p>
-<p>De lidar (RPLidar A1) hangt via USB aan de Raspberry Pi, niet aan het processorboard. Zet daarom in de <code class="docutils literal notranslate"><span class="pre">build_flags</span></code> van de <code class="docutils literal notranslate"><span class="pre">esp32-s3-wroom-usb</span></code> environment <code class="docutils literal notranslate"><span class="pre">INCLUDE_LIDAR</span></code> uit. Staat deze aan zonder lidar op het processorboard, dan blijft de firmware bij het opstarten wachten op “Lidar Wait for sync”.</p>
-<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">build_flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
-<span class="c1">; Enable native USB CDC serial on ESP32-S3</span>
-<span class="w">  </span><span class="na">-DARDUINO_USB_MODE</span><span class="o">=</span><span class="s">1</span>
-<span class="w">  </span><span class="na">-DARDUINO_USB_CDC_ON_BOOT</span><span class="o">=</span><span class="s">1</span>
-<span class="c1">; Enable multiple executors for publishers</span>
-<span class="w">  </span><span class="na">-DMULTIPLE_PUBLISH_EXECUTORS</span>
-<span class="c1">; Enable bumper handling </span>
-<span class="w">  </span><span class="na">-DHANDLE_BUMPERS </span>
-<span class="c1">; Lidar op het processorboard: uit, de RPLidar hangt aan de Raspberry Pi</span>
-<span class="c1">;  -DINCLUDE_LIDAR</span>
-<span class="c1">; Enable IMU (MPU6050), publiceert /imu/data. Nog niet getest, use with caution</span>
-<span class="c1">;  -DINCLUDE_IMU </span>
-
-<span class="na">board_microros_transport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">serial</span>
-</pre></div>
+<p>Staat <code class="docutils literal notranslate"><span class="pre">INCLUDE_LIDAR</span></code> aan zonder lidar op het processorbord, dan blijft de firmware bij het opstarten wachten op “Lidar Wait for sync”.</p>
 </div>
-</div>
+<p><strong>Controleren</strong></p>
+<p>Sluit het board aan op de Raspberry Pi, start <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">p3dx_bringup</span> <span class="pre">usb.launch.py</span></code> op de Pi en controleer op de Pi of laptop met <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">/odom/unfiltered</span></code>, <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>, <code class="docutils literal notranslate"><span class="pre">/p3dx/status</span></code> en <code class="docutils literal notranslate"><span class="pre">/imu/data</span></code> verschijnen.</p>
+<p>Voor het testen van losse onderdelen (encoders, motoren, regelaar, IMU) staan testprogramma’s in <code class="docutils literal notranslate"><span class="pre">ESP32/device_tests/</span></code>.</p>
 </section>
 <section id="inbouwen-van-het-processorbord">
 <h2>Inbouwen van het processorbord<a class="headerlink" href="#inbouwen-van-het-processorbord" title="Link to this heading"></a></h2>
@@ -278,15 +323,15 @@ pio<span class="w"> </span>run<span class="w"> </span>--target<span class="w"> <
 </section>
 <section id="modificatie-van-de-bumpers">
 <h2>Modificatie van de bumpers<a class="headerlink" href="#modificatie-van-de-bumpers" title="Link to this heading"></a></h2>
-<p>Orgineel zijn de bumpers van de Pioneer 3DX robot geconfigureerd in een wired active-high <code class="docutils literal notranslate"><span class="pre">AND</span></code> configuratie. Voor de ROS2 migratie is het nodig om deze te modificeren naar een active-low <code class="docutils literal notranslate"><span class="pre">AND</span></code> configuratie.</p>
+<p>Origineel zijn de bumpers van de Pioneer 3DX robot geconfigureerd in een wired active-high <code class="docutils literal notranslate"><span class="pre">AND</span></code> configuratie. Voor de ROS2 migratie is het nodig om deze te modificeren naar een active-low <code class="docutils literal notranslate"><span class="pre">AND</span></code> configuratie.</p>
 <ul class="simple">
 <li><p>Verwijder de 4 schroeven net boven de bumpers. Hierdoor komt de beschermingskap aan de onderkant van de robot los.
 <img alt="image" src="../_images/bumper_screw.jpg" /></p></li>
+<li><p>Draai de robot op zijn kop en onderstaande aansluitingen worden zichtbaar.
+<img alt="image" src="../_images/bumper_down.jpg" /></p></li>
+<li><p>Verplaats de draden van iedere micro-switch de <code class="docutils literal notranslate"><span class="pre">NC</span></code>-aansluiting naar de <code class="docutils literal notranslate"><span class="pre">NO</span></code>-aansluiting. Hierdoor worden de bumpers geconfigureerd in een active-low configuratie.
+Laat de <code class="docutils literal notranslate"><span class="pre">COM</span></code>-aansluiting ongemoeid.</p></li>
 </ul>
-<p>*Draai de robot op zijn kop en onderstaande aansluitingen worden zichtbaar.
-<img alt="image" src="../_images/bumper_down.jpg" /></p>
-<p>*Verplaats de draden van iedere micro-switch de <code class="docutils literal notranslate"><span class="pre">NC</span></code>-aansluiting naar de <code class="docutils literal notranslate"><span class="pre">NO</span></code>-aansluiting. Hierdoor worden de bumpers geconfigureerd in een active-low configuratie.
-Laat de <code class="docutils literal notranslate"><span class="pre">COM</span></code>-aansluiting ongemoeid.</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
 <div class="sd-col sd-d-flex-row docutils">
@@ -397,35 +442,76 @@ YD-T-mini lidar</label><div class="sd-tab-content docutils" id="sd-tab-item-1-co
 </div>
 </div>
 </section>
+<section id="raspberry-pi-op-de-robot">
+<h2>Raspberry Pi op de robot<a class="headerlink" href="#raspberry-pi-op-de-robot" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>De Raspberry Pi 5 wordt in de carrier gemonteerd (zie hieronder, <code class="docutils literal notranslate"><span class="pre">PiCover</span></code>).</p></li>
+<li><p>Voeding: gebruik een 5V/5A-voeding voor de Pi.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Waarschuwing</p>
+<p>Met een zwakkere voeding meldt de Pi “power supply is not capable of supplying 5A” en kunnen wifi en USB-apparaten (micro-ROS board, lidar) wegvallen.</p>
+</div>
+<ul class="simple">
+<li><p>Sluit het micro-ROS board met USB aan op de Pi. Het board verschijnt als <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code>.</p></li>
+<li><p>Sluit de RPLidar A1 met USB aan op de Pi. Met de udev-regel verschijnt de lidar als <code class="docutils literal notranslate"><span class="pre">/dev/rplidar</span></code>.</p></li>
+<li><p>Installatie van de software: zie <a class="reference internal" href="raspberry_pi_installation.html"><span class="std std-doc">Installatie Raspberry Pi</span></a>.</p></li>
+</ul>
+</section>
 <section id="carriers">
 <h2>Carriers<a class="headerlink" href="#carriers" title="Link to this heading"></a></h2>
-<p>Voor de diverse onderdelen van de robot zijn er carriers ontworpen om de verschillende componenten netjes te kunnen monteren en aansluiten op het processorbord. Deze carriers zijn ontworpen in FreeCAD. De bestanden van de carriers zijn te vinden in de directory <code class="docutils literal notranslate"><span class="pre">freecad</span></code> van de Pioneer 3DX repository. De carriers zijn te exporteren naar verschillende formaten voor productie of 3D-printen. Hieronder is een overzicht van de verschillende carriers.</p>
-<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm docutils">
+<p>De carriers zijn ontworpen in FreeCAD en staan in de map <code class="docutils literal notranslate"><span class="pre">freecad</span></code> van de repository. De huidige versie staat in <code class="docutils literal notranslate"><span class="pre">freecad/carrier_v12</span></code>, met per onderdeel een <code class="docutils literal notranslate"><span class="pre">.step</span></code>- en <code class="docutils literal notranslate"><span class="pre">.stl</span></code>-bestand om te 3D-printen:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Onderdeel</p></th>
+<th class="head"><p>Functie</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Carrier</span></code></p></td>
+<td><p>Basisplaat in de robot</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LidarTower</span></code></p></td>
+<td><p>Toren voor de RPLidar A1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PiCover</span></code></p></td>
+<td><p>Montage en afdekking van de Raspberry Pi</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PowerCover</span></code></p></td>
+<td><p>Afdekking van de voeding</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DisplayFrame</span></code></p></td>
+<td><p>Frame voor het 1.77”-display</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OakBracket</span></code></p></td>
+<td><p>Beugel voor een OAK-camera (optioneel)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Het FreeCAD-model wordt gegenereerd met de macro <code class="docutils literal notranslate"><span class="pre">p3dx_carrier.FCMacro</span></code>.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
-p3dxControllerCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<p><img alt="image" src="../_images/pcb-carrier.png" /></p>
+<p class="sd-card-text"><img alt="Carrier v12, samenstelling" src="../_images/carrier-v12-assembly.png" />
+Samenstelling</p>
 </div>
-<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
-LidarLds08DisplayCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<p><img alt="image" src="../_images/lidar-lds08-carrier.png" /></p>
 </div>
-<input id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" for="sd-tab-item-4">
-LidarYd_t_mini_DisplayCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
-<p><img alt="image" src="../_images/lidar-yd-t-mini-carrier.png" /></p>
 </div>
-<input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" for="sd-tab-item-5">
-RaspberryPiPowerCarrier.FCStd</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
-<p><img alt="image" src="../_images/raspbarry-pi-power-carrier.png" /></p>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<p class="sd-card-text"><img alt="Carrier v12, onderdelen" src="../_images/carrier-v12-parts.png" />
+Onderdelen</p>
 </div>
 </div>
 </div>
 </div>
+</div>
+<p>De carrier voor het processorbord staat in <code class="docutils literal notranslate"><span class="pre">freecad/p3dxControllerCarrier.FCStd</span></code>:</p>
+<p><img alt="Carrier processorbord" src="../_images/pcb-carrier.png" /></p>
+<p>Oudere carriers (voor de LDS-08 en YD-T-mini lidar en de eerste Pi-voedingscarrier) staan in <code class="docutils literal notranslate"><span class="pre">freecad/Old</span></code>.</p>
 </section>
 <section id="testen-van-de-migratie">
 <h2>Testen van de migratie<a class="headerlink" href="#testen-van-de-migratie" title="Link to this heading"></a></h2>
@@ -439,8 +525,7 @@ Zie <a class="reference internal" href="real_robot_setup.html"><span class="std 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
-        <a href="navigation.html" class="btn btn-neutral float-left" title="Navigatie" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
-        <a href="faq.html" class="btn btn-neutral float-right" title="Veel gestelde vragen" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="faq.html" class="btn btn-neutral float-left" title="Veelgestelde vragen" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
     </div>
 
   <hr/>

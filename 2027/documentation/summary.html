@@ -28,7 +28,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Zoeken" href="../search.html" />
     <link rel="next" title="Systeemoverzicht" href="system_overview/README.html" />
-    <link rel="prev" title="Welkom bij de Pioneer 3DX documentatie!" href="../index.html" />
+    <link rel="prev" title="Pioneer 3DX met ROS 2 Jazzy" href="../index.html" />
    
   <meta name="docs-version" content="2027">
 
@@ -54,20 +54,37 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="faq.html">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -96,39 +113,38 @@
              
   <section id="inleiding">
 <h1>Inleiding<a class="headerlink" href="#inleiding" title="Link to this heading"></a></h1>
-<p><img alt="p3dx" src="../_images/p3dx_robot.jpeg" /></p>
-<p>Originele Pioneer P3DX robot</p>
-<p>In deze documentatie wordt beschreven hoe een Pioneer 3DX robot (aangeduid als P3DX-robot), een ontwerp uit 2007, kan worden omgebouwd tot een robot die geschikt is om te besturen met het ROS2 jazzy systeem.
-De basis is hiervoor een nieuw processorbord gebaseerd op een ESP32-S3-N16R8 processor</p>
-<p>De P3DX-robot heeft de volgende eigenschappen:</p>
+<p><img alt="Originele Pioneer P3-DX robot" src="../_images/p3dx_robot.jpeg" /></p>
+<p>Originele Pioneer P3-DX robot</p>
+<p>In deze documentatie wordt beschreven hoe je een Pioneer P3-DX robot (verder: P3-DX), een ontwerp uit 2007, gebruikt met ROS 2 Jazzy.
+De originele controller is vervangen door een eigen processorbord met een ESP32-S3-N16R8 (het micro-ROS board) en een Raspberry Pi 5 op de robot.</p>
+<p>Eigenschappen van de omgebouwde P3-DX:</p>
 <ul class="simple">
-<li><p>Bestaand processorboard is vervangen door nieuw processorboard gebaseerd op een ESP32-S3-N16R8 processor</p></li>
-<li><p>1.77” status display</p></li>
-<li><p>Beperkte functionaliteit van het bestaande controle paneel.</p></li>
-<li><p>Op de robot zit een Raspberry Pi 5 (Ubuntu 24.04, ROS 2 Jazzy). Het processorboard communiceert met de Pi via micro-ROS over USB (serieel, <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code>); op de Pi draait de micro-ROS agent.</p></li>
+<li><p>Eigen processorbord (micro-ROS board) met een ESP32-S3-N16R8. Dit bord regelt de motoren, leest de encoders, de IMU en de bumpers, en stuurt het statusdisplay aan.</p></li>
+<li><p>1.77” statusdisplay.</p></li>
+<li><p>Beperkte functionaliteit van het bestaande bedieningspaneel.</p></li>
+<li><p>Een Raspberry Pi 5 op de robot (Ubuntu 24.04 Server, ROS 2 Jazzy). Het micro-ROS board is via USB met de Pi verbonden (micro-ROS over serieel, <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code>). Op de Pi draait de micro-ROS agent.</p></li>
 <li><p>De development computer (laptop) is via de wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> van de Pi of via ethernet verbonden met hetzelfde ROS 2-netwerk (<code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID=0</span></code>).</p></li>
-<li><p>Besturen met een z.g.n. cmd_vel topic (twist.geometry_msgs.msg)</p></li>
-<li><p>Op de robot zijn de volgende sensoren aanwezig:</p>
+<li><p>Besturen via het topic <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code> (<code class="docutils literal notranslate"><span class="pre">geometry_msgs/Twist</span></code>).</p></li>
+<li><p>Sensoren en topics:</p>
 <ul>
-<li><p>Lidar (Slamtec RPLidar A1, via USB aangesloten op de Raspberry Pi), topic /scan</p></li>
-<li><p>Imu (MPU6050 op het processorboard), topic /imu/data (optioneel, standaard uitgeschakeld in de firmware)</p></li>
-<li><p>Odometer, topics /odom/unfiltered &amp; /odom/filtered</p></li>
-<li><p>Bumpers, topics /p3dx/status</p></li>
+<li><p>Lidar: Slamtec RPLidar A1, via USB op de Raspberry Pi, topic <code class="docutils literal notranslate"><span class="pre">/scan</span></code>.</p></li>
+<li><p>IMU: MPU6050 op het processorbord, topic <code class="docutils literal notranslate"><span class="pre">/imu/data</span></code>. De firmware publiceert dit standaard (<code class="docutils literal notranslate"><span class="pre">-DINCLUDE_IMU</span></code>); de EKF gebruikt de IMU alleen met <code class="docutils literal notranslate"><span class="pre">use_imu:=true</span></code>.</p></li>
+<li><p>Odometrie: <code class="docutils literal notranslate"><span class="pre">/odom/unfiltered</span></code> (wielodometrie van het board) en <code class="docutils literal notranslate"><span class="pre">/odom</span></code> (gefilterd door de EKF op de Pi).</p></li>
+<li><p>Bumpers, accuspanning en motorstatus: topic <code class="docutils literal notranslate"><span class="pre">/p3dx/status</span></code>.</p></li>
 </ul>
 </li>
-<li><p>De robot kan worden gereset met het /p3dx/reset (bool) topic.</p></li>
-<li><p>Een grafische user interface (status monitor, draait op de development computer) is voor raadplegen status en resetten van de p3dx-robot</p></li>
+<li><p>De robot kan worden gereset via het topic <code class="docutils literal notranslate"><span class="pre">/p3dx/reset</span></code> (<code class="docutils literal notranslate"><span class="pre">std_msgs/Bool</span></code>).</p></li>
+<li><p>Een grafische status monitor op de laptop toont de status en kan de robot resetten.</p></li>
 </ul>
-<p><img alt="Pioneer 3DX mobiele" src="../_images/p3dxWithLidarAndDisplay.jpg" /></p>
-<p>Gemodificeerde P3DX-robot met lidar en 1.77” status display.</p>
-<p>Zie het <a class="reference internal" href="system_overview/README.html"><span class="std std-doc">systeemoverzicht</span></a> voor hoe laptop, Raspberry Pi, processorboard en lidar met elkaar verbonden zijn.</p>
-<p><img alt="PCB" src="../_images/real_pcb.jpg" />
-Nieuw processorboard gebaseerd op een ESP32-S3-N16R8 processor.</p>
-<p>In deze documentatie worden de benodigde stappen, configuraties en voorbeeldcommando’s beschreven om de robot in gebruik te nemen met ROS2 Jazzy.</p>
-<p>Tevens wordt beschreven hoe een bestaande robot kan worden omgebouwd. Alle tekeningen en bijbehorende documentatie zijn beschikbaar in de <a class="reference external" href="https://github.com/AvansMechatronica/pioneer3dx_ROS2">github repository</a>.</p>
+<p><img alt="Omgebouwde P3-DX met lidar en statusdisplay" src="../_images/p3dxWithLidarAndDisplay.jpg" /></p>
+<p>Omgebouwde P3-DX met lidar en 1.77” statusdisplay.</p>
+<p>Zie het <a class="reference internal" href="system_overview/README.html"><span class="std std-doc">systeemoverzicht</span></a> voor hoe laptop, Raspberry Pi, micro-ROS board en lidar met elkaar verbonden zijn, en de <a class="reference internal" href="quickstart.html"><span class="std std-doc">snelstart</span></a> om de robot direct te gebruiken.</p>
+<p><img alt="Nieuw processorbord" src="../_images/real_pcb.jpg" /></p>
+<p>Nieuw processorbord (micro-ROS board) met een ESP32-S3-N16R8.</p>
+<p>Alle tekeningen en bijbehorende bestanden staan in de <a class="reference external" href="https://github.com/AvansMechatronica/pioneer3dx_ROS2">GitHub-repository</a>. Hoe je een originele P3-DX ombouwt, staat in de bijlage <a class="reference internal" href="robot_migration.html"><span class="std std-doc">Robot ombouwen</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Notitie</p>
-<p>Het processorboard is via USB met de Raspberry Pi verbonden en gebruikt micro-ROS over serieel. Voordat je de robot gebruikt, moet het processorboard geprogrammeerd zijn met de USB-firmware. Zie hiervoor de <a class="reference internal" href="robot_migration.html"><span class="std std-doc">firmware installatie instructies</span></a> (sectie “Programmeren van de processor”)</p>
+<p>Het micro-ROS board moet geprogrammeerd zijn met de USB-firmware voordat je de robot gebruikt. Zie <a class="reference internal" href="robot_migration.html"><span class="std std-doc">Robot ombouwen, sectie “Programmeren van de processor”</span></a>.</p>
 </div>
 </section>
 
@@ -136,7 +152,7 @@ Nieuw processorboard gebaseerd op een ESP32-S3-N16R8 processor.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
-        <a href="../index.html" class="btn btn-neutral float-left" title="Welkom bij de Pioneer 3DX documentatie!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="../index.html" class="btn btn-neutral float-left" title="Pioneer 3DX met ROS 2 Jazzy" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
         <a href="system_overview/README.html" class="btn btn-neutral float-right" title="Systeemoverzicht" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

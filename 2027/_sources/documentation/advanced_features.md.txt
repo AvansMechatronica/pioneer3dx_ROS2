@@ -1,1 +1,0 @@
-# Geavanceerde Functies

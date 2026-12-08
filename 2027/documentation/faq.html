@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veel gestelde vragen &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
+  <title>Veelgestelde vragen &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -27,7 +27,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Zoeken" href="../search.html" />
-    <link rel="prev" title="Robot migratie" href="robot_migration.html" />
+    <link rel="next" title="Robot ombouwen" href="robot_migration.html" />
+    <link rel="prev" title="Problemen oplossen" href="troubleshooting.html" />
    
   <meta name="docs-version" content="2027">
 
@@ -53,20 +54,37 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -83,7 +101,7 @@
           <div role="navigation" aria-label="Paginanavigatie">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Veel gestelde vragen</li>
+      <li class="breadcrumb-item active">Veelgestelde vragen</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/documentation/faq.md.txt" rel="nofollow"> Bekijk paginabron</a>
       </li>
@@ -93,15 +111,30 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="veel-gestelde-vragen">
-<h1>Veel gestelde vragen<a class="headerlink" href="#veel-gestelde-vragen" title="Link to this heading"></a></h1>
+  <section id="veelgestelde-vragen">
+<h1>Veelgestelde vragen<a class="headerlink" href="#veelgestelde-vragen" title="Link to this heading"></a></h1>
+<p><strong>Wat draait waar?</strong>
+Op de Raspberry Pi: <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> (micro-ROS agent, robot_state_publisher, EKF, lidar). Op de laptop: <code class="docutils literal notranslate"><span class="pre">laptop.launch.py</span></code> (status monitor, RViz, SLAM/Nav2, joystick). Zie het <a class="reference internal" href="system_overview/README.html"><span class="std std-doc">systeemoverzicht</span></a>.</p>
+<p><strong>Moet ik op de Pi en de laptop dezelfde workspace hebben?</strong>
+Ja, beide hebben de repository nodig (zelfde branch), omdat ze dezelfde berichten (<code class="docutils literal notranslate"><span class="pre">p3dx_interfaces</span></code>) en robotbeschrijving gebruiken.</p>
+<p><strong>Kan SLAM of Nav2 ook op de Pi draaien?</strong>
+Ja, start dan <code class="docutils literal notranslate"><span class="pre">p3dx_navigation</span> <span class="pre">slam.launch.py</span> <span class="pre">rviz:=false</span></code> of <code class="docutils literal notranslate"><span class="pre">navigation.launch.py</span> <span class="pre">rviz:=false</span></code> op de Pi, en op de laptop alleen RViz (<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">p3dx_viz</span> <span class="pre">slam.launch.py</span></code> of <code class="docutils literal notranslate"><span class="pre">navigation.launch.py</span></code>).</p>
+<p><strong>Waarom <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID=0</span></code>?</strong>
+De firmware van het micro-ROS board gebruikt vast domein 0. Andere waarden op de Pi of laptop zorgen dat je het board niet ziet.</p>
+<p><strong>Hoe gebruik ik de IMU?</strong>
+De firmware publiceert <code class="docutils literal notranslate"><span class="pre">/imu/data</span></code>. Start de robot met <code class="docutils literal notranslate"><span class="pre">use_imu:=true</span></code> om de IMU in de EKF te gebruiken.</p>
+<p><strong>Kan ik micro-ROS via wifi gebruiken?</strong>
+Nee, sinds 2027 alleen via USB (serieel). Wifi is alleen nog de verbinding tussen laptop en Pi.</p>
+<p><strong>Hoe test ik alleen de verbinding met het board?</strong>
+<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">p3dx_bringup</span> <span class="pre">usb.launch.py</span></code> op de Pi, daarna <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code> (zie <a class="reference internal" href="real_robot_setup.html"><span class="std std-doc">Echte robot starten</span></a>).</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
-        <a href="robot_migration.html" class="btn btn-neutral float-left" title="Robot migratie" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="troubleshooting.html" class="btn btn-neutral float-left" title="Problemen oplossen" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="robot_migration.html" class="btn btn-neutral float-right" title="Robot ombouwen" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

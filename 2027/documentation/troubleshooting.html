@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Problemen &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
+  <title>Problemen oplossen &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -27,6 +27,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Veelgestelde vragen" href="faq.html" />
+    <link rel="prev" title="ROS-packages" href="packages.html" />
    
   <meta name="docs-version" content="2027">
 
@@ -52,20 +54,47 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="faq.html">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="packages.html">ROS-packages</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Problemen oplossen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#laptop-ziet-geen-topics-van-de-robot">Laptop ziet geen topics van de robot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#geen-topics-van-het-micro-ros-board">Geen topics van het micro-ROS board</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lidar">Lidar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tf-fouten-of-message-too-old">TF-fouten of “message too old”</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#wifi-hotspot-p3dx1-niet-zichtbaar">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> niet zichtbaar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pi-valt-uit-of-usb-apparaten-verdwijnen">Pi valt uit of USB-apparaten verdwijnen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#colcon-build-faalt-op-de-pi"><code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> faalt op de Pi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#robot-rijdt-niet">Robot rijdt niet</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -82,7 +111,7 @@
           <div role="navigation" aria-label="Paginanavigatie">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Problemen</li>
+      <li class="breadcrumb-item active">Problemen oplossen</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/documentation/troubleshooting.md.txt" rel="nofollow"> Bekijk paginabron</a>
       </li>
@@ -92,14 +121,69 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="problemen">
-<h1>Problemen<a class="headerlink" href="#problemen" title="Link to this heading"></a></h1>
+  <section id="problemen-oplossen">
+<h1>Problemen oplossen<a class="headerlink" href="#problemen-oplossen" title="Link to this heading"></a></h1>
+<section id="laptop-ziet-geen-topics-van-de-robot">
+<h2>Laptop ziet geen topics van de robot<a class="headerlink" href="#laptop-ziet-geen-topics-van-de-robot" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Verschillende <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code></strong>: controleer op de Pi en de laptop <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$ROS_DOMAIN_ID</span></code>. Beide moeten <code class="docutils literal notranslate"><span class="pre">0</span></code> zijn, net als de firmware.</p></li>
+<li><p><strong>Discovery-bereik</strong>: <code class="docutils literal notranslate"><span class="pre">ROS_AUTOMATIC_DISCOVERY_RANGE</span></code> mag niet <code class="docutils literal notranslate"><span class="pre">LOCALHOST</span></code> zijn. Zet <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET</span></code> op beide.</p></li>
+<li><p><strong>Firewall op de laptop</strong>: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ufw</span> <span class="pre">allow</span> <span class="pre">from</span> <span class="pre">10.42.0.0/24</span></code>.</p></li>
+<li><p><strong>Multicast</strong>: test met <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">multicast</span> <span class="pre">receive</span></code> (laptop) en <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">multicast</span> <span class="pre">send</span></code> (Pi).</p></li>
+<li><p><strong>Twee netwerken op de laptop</strong>: zie <a class="reference internal" href="raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot, sectie 2</span></a>.</p></li>
+<li><p><strong>Vastgelopen daemon</strong>: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">daemon</span> <span class="pre">stop</span></code> en daarna opnieuw <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code>.</p></li>
+</ul>
+</section>
+<section id="geen-topics-van-het-micro-ros-board">
+<h2>Geen topics van het micro-ROS board<a class="headerlink" href="#geen-topics-van-het-micro-ros-board" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Geen <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code></strong>: controleer met <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">/dev/ttyACM*</span></code> en <code class="docutils literal notranslate"><span class="pre">lsusb</span></code> of het board gezien wordt. Gebruik een USB-datakabel (geen laadkabel) op de USB-poort van de DevKitC met het opschrift <strong>USB</strong> (native USB, niet <strong>UART</strong>).</p></li>
+<li><p><strong>Geen rechten</strong>: <code class="docutils literal notranslate"><span class="pre">Permission</span> <span class="pre">denied</span></code> op <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code> betekent dat de gebruiker niet in de groep <code class="docutils literal notranslate"><span class="pre">dialout</span></code> zit: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">usermod</span> <span class="pre">-aG</span> <span class="pre">dialout</span> <span class="pre">$USER</span></code>, daarna opnieuw inloggen.</p></li>
+<li><p><strong>Poort bezet</strong>: maar één agent kan de poort openen. Stop <code class="docutils literal notranslate"><span class="pre">usb.launch.py</span></code> of een losse agent als <code class="docutils literal notranslate"><span class="pre">robot.launch.py</span></code> draait.</p></li>
+<li><p><strong>Board opnieuw starten</strong>: druk op <strong>Reset Robot</strong> in de status monitor, of op de reset-knop van de ESP32.</p></li>
+</ul>
+</section>
+<section id="lidar">
+<h2>Lidar<a class="headerlink" href="#lidar" title="Link to this heading"></a></h2>
+<p>Zie <a class="reference internal" href="rplidar/README.html"><span class="std std-doc">RPLidar, sectie Problemen</span></a>. Klopt de richting van de scan niet, pas dan <code class="docutils literal notranslate"><span class="pre">lidar_yaw</span></code> aan.</p>
+</section>
+<section id="tf-fouten-of-message-too-old">
+<h2>TF-fouten of “message too old”<a class="headerlink" href="#tf-fouten-of-message-too-old" title="Link to this heading"></a></h2>
+<p>De klokken van de Pi en de laptop lopen niet gelijk. De Pi heeft geen RTC. Installeer <code class="docutils literal notranslate"><span class="pre">chrony</span></code>, zie <a class="reference internal" href="raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot, sectie 2</span></a>.</p>
+</section>
+<section id="wifi-hotspot-p3dx1-niet-zichtbaar">
+<h2>Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> niet zichtbaar<a class="headerlink" href="#wifi-hotspot-p3dx1-niet-zichtbaar" title="Link to this heading"></a></h2>
+<p>Meestal draait er een tweede NetworkManager als snap. Oplossing: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">snap</span> <span class="pre">disable</span> <span class="pre">network-manager</span></code> en daarna <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">nmcli</span> <span class="pre">con</span> <span class="pre">up</span> <span class="pre">p3dx1-hotspot</span></code>. Zie de tabel in <a class="reference internal" href="raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot</span></a>.</p>
+</section>
+<section id="pi-valt-uit-of-usb-apparaten-verdwijnen">
+<h2>Pi valt uit of USB-apparaten verdwijnen<a class="headerlink" href="#pi-valt-uit-of-usb-apparaten-verdwijnen" title="Link to this heading"></a></h2>
+<p>De voeding is te zwak. De Pi 5 heeft een 5V/5A-voeding nodig; de melding “power supply is not capable of supplying 5A” wijst hierop.</p>
+</section>
+<section id="colcon-build-faalt-op-de-pi">
+<h2><code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">build</span></code> faalt op de Pi<a class="headerlink" href="#colcon-build-faalt-op-de-pi" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Fouten in libraries onder <code class="docutils literal notranslate"><span class="pre">ESP32/</span></code>: maak <code class="docutils literal notranslate"><span class="pre">ESP32/COLCON_IGNORE</span></code> aan (zie <a class="reference internal" href="raspberry_pi_installation.html"><span class="std std-doc">Installatie Raspberry Pi</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rosdep</span></code> kan <code class="docutils literal notranslate"><span class="pre">joy-linux</span></code> niet vinden: gebruik een recente checkout, daar staat in <code class="docutils literal notranslate"><span class="pre">p3dx/package.xml</span></code> de juiste naam <code class="docutils literal notranslate"><span class="pre">joy_linux</span></code>.</p></li>
+</ul>
+</section>
+<section id="robot-rijdt-niet">
+<h2>Robot rijdt niet<a class="headerlink" href="#robot-rijdt-niet" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Staat motor-enable aan? Zie <code class="docutils literal notranslate"><span class="pre">motor_enable</span></code> in de status monitor.</p></li>
+<li><p>Bij de joystick: houd de enable-knop (RB, of LB linkshandig) ingedrukt. Zie <a class="reference internal" href="teleoperation.html"><span class="std std-doc">Teleoperatie</span></a>.</p></li>
+<li><p>Komt er iets op <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code>? <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/cmd_vel</span></code>.</p></li>
+<li><p>Is een bumper ingedrukt? Zie <code class="docutils literal notranslate"><span class="pre">bumpers</span></code> in de status monitor.</p></li>
+</ul>
+</section>
 </section>
 
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="packages.html" class="btn btn-neutral float-left" title="ROS-packages" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="faq.html" class="btn btn-neutral float-right" title="Veelgestelde vragen" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 

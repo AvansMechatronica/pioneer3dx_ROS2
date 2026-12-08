@@ -27,8 +27,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Zoeken" href="../search.html" />
-    <link rel="next" title="Cartografie" href="mapping.html" />
-    <link rel="prev" title="RPLidar A1 (USB) met ROS 2" href="rplidar/README.html" />
+    <link rel="next" title="Kaart maken (SLAM)" href="mapping.html" />
+    <link rel="prev" title="Echte robot starten" href="real_robot_setup.html" />
    
   <meta name="docs-version" content="2027">
 
@@ -54,20 +54,37 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
 <li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie wereld modellen</a></li>
-<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Fysieke robot setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Teleoperatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mapping.html">Cartografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot migratie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="faq.html">Veel gestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot ombouwen</a></li>
 </ul>
 
         </div>
@@ -96,48 +113,57 @@
              
   <section id="teleoperatie">
 <h1>Teleoperatie<a class="headerlink" href="#teleoperatie" title="Link to this heading"></a></h1>
-<p>Zowel in simulatie als op de echte robot kun je de robot besturen met behulp van teleoperatie. Er zijn verschillende manieren om dit te doen, waaronder het gebruik van een toetsenbord of een joystick.</p>
+<p>Zowel in simulatie als op de echte robot kun je de robot handmatig besturen, met een toetsenbord of een joystick. De commando’s draaien op de laptop. De P3-DX is een differential-drive robot: hij kan vooruit, achteruit en draaien, maar niet zijwaarts schuiven.</p>
 <div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
-Toetsenbord Teleop</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<p>Voer <a class="reference external" href="https://index.ros.org/r/teleop_twist_keyboard/">teleop_twist_keyboard</a> uit om de robot te besturen met je toetsenbord:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>teleop_twist_keyboard<span class="w"> </span>teleop_twist_keyboard
+Toetsenbord</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<p>Start <a class="reference external" href="https://index.ros.org/r/teleop_twist_keyboard/">teleop_twist_keyboard</a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>run<span class="w"> </span>teleop_twist_keyboard<span class="w"> </span>teleop_twist_keyboard
 </pre></div>
 </div>
-<p>Druk op:</p>
+<p>Toetsen (het terminalvenster moet actief zijn):</p>
 <ul class="simple">
-<li><p><strong>i</strong> - Om de robot vooruit te laten rijden.</p></li>
-<li><p><strong>,</strong> - Om de robot achteruit te laten rijden.</p></li>
-<li><p><strong>j</strong> - Om de robot CCW (tegen de klok in) te draaien.</p></li>
-<li><p><strong>l</strong> - Om de robot CW (met de klok mee) te draaien.</p></li>
-<li><p><strong>shift + j</strong> - Om de robot naar links te laten schuiven (voor mecanum robots).</p></li>
-<li><p><strong>shift + l</strong> - Om de robot naar rechts te laten schuiven (voor mecanum robots).</p></li>
-<li><p><strong>u / o / m / .</strong> - Gebruikt voor het draaien van de robot, door lineaire snelheid x en hoeksnelheid z te combineren.</p></li>
+<li><p><strong>i</strong>: vooruit rijden.</p></li>
+<li><p><strong>,</strong>: achteruit rijden.</p></li>
+<li><p><strong>j</strong>: linksom draaien (tegen de klok in).</p></li>
+<li><p><strong>l</strong>: rechtsom draaien (met de klok mee).</p></li>
+<li><p><strong>u / o / m / .</strong>: rijden en draaien tegelijk (bocht).</p></li>
+<li><p><strong>k</strong>: stoppen.</p></li>
+<li><p><strong>q / z</strong>: alle snelheden hoger / lager.</p></li>
 </ul>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
-Joystick support</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<p>Voer onderstaand commando uit om de robot te besturen met je joystick:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>joy_teleop.launch.py
+Joystick</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<p>Getest met een Logitech F710 gamepad. Zet de schakelaar aan de bovenkant op <strong>X</strong> (XInput); de <strong>MODE</strong>-led moet uit zijn.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>joy_teleop.launch.py
 </pre></div>
 </div>
-<p>Linkshandig</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>joy_teleop.launch.py<span class="w"> </span>left_handed:<span class="o">=</span><span class="nb">true</span>
+<p>of samen met de rest van de laptoptools:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>laptop.launch.py<span class="w"> </span>joy:<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
+<p>Bediening (standaard, <code class="docutils literal notranslate"><span class="pre">joy_right_handed.yaml</span></code>):</p>
 <ul class="simple">
-<li><p>Op de F710 Gamepad moet de bovenste schakelaar op ‘X’ staan en de ‘MODE’ LED moet uit zijn.</p></li>
+<li><p><strong>RB</strong> (rechter bovenste knop) ingedrukt houden: besturing aan. Zonder RB rijdt de robot niet.</p></li>
+<li><p><strong>Linker joystick omhoog/omlaag</strong>: vooruit/achteruit rijden (max. 1,0 m/s).</p></li>
+<li><p><strong>Linker joystick links/rechts</strong>: draaien (max. 1,0 rad/s).</p></li>
 </ul>
-<p>Druk op Knop/Beweeg Joystick:</p>
+<p>Linkshandig (<code class="docutils literal notranslate"><span class="pre">left_handed:=true</span></code>, <code class="docutils literal notranslate"><span class="pre">joy_left_handed.yaml</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>joy_teleop.launch.py<span class="w"> </span>left_handed:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
 <ul class="simple">
-<li><p><strong>RB (Eerste bovenste rechter knop)</strong> - Houd deze knop ingedrukt terwijl je de joysticks beweegt om de besturing in te schakelen.</p></li>
-<li><p><strong>Linker Joystick Omhoog/Omlaag</strong> - Om de robot vooruit/achteruit te laten rijden.</p></li>
-<li><p><strong>Linker Joystick Links/Rechts</strong> - Om de robot naar links/rechts te laten schuiven.</p></li>
-<li><p><strong>Rechter Joystick Links/Rechts</strong> - Om de robot CW/CCW te draaien.</p></li>
+<li><p><strong>LB</strong> (linker bovenste knop) ingedrukt houden: besturing aan.</p></li>
+<li><p><strong>Rechter joystick omhoog/omlaag</strong>: vooruit/achteruit rijden (max. 0,5 m/s).</p></li>
+<li><p><strong>Rechter joystick links/rechts</strong>: draaien (max. 0,5 rad/s).</p></li>
 </ul>
 </div>
 </div>
@@ -149,8 +175,8 @@ Joystick support</label><div class="sd-tab-content docutils" id="sd-tab-item-1-c
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
-        <a href="rplidar/README.html" class="btn btn-neutral float-left" title="RPLidar A1 (USB) met ROS 2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
-        <a href="mapping.html" class="btn btn-neutral float-right" title="Cartografie" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="real_robot_setup.html" class="btn btn-neutral float-left" title="Echte robot starten" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="mapping.html" class="btn btn-neutral float-right" title="Kaart maken (SLAM)" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
