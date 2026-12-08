@@ -15,7 +15,7 @@
   <depend>gz_ros2_control</depend>
   <depend>tf2_ros</depend>
   <depend>rviz2</depend>
-  <depend>joy-linux</depend>
+  <depend>joy_linux</depend>
   <depend>rplidar_ros</depend>
 
 

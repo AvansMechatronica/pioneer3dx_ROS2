@@ -29,7 +29,7 @@ De regel `p3dx_bringup/config/udev/99-rplidar.rules` maakt de vaste symlink `/de
 Voer dit uit op de Raspberry Pi, vanuit de workspace:
 
 ```bash
-sudo cp ~/pioneer_ws/src/pioneer3dx_ROS2/p3dx_bringup/config/udev/99-rplidar.rules /etc/udev/rules.d/
+sudo cp ~/p3dx_ws/src/pioneer3dx_ROS2/p3dx_bringup/config/udev/99-rplidar.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
@@ -56,21 +56,10 @@ Alleen de lidar:
 ros2 launch p3dx_bringup lidar.launch.py
 ```
 
-De USB micro-ROS agent en de lidar samen starten:
+Normaal start de lidar met de rest van de robot (de lidar staat daar standaard aan):
 
 ```bash
-ros2 launch p3dx_bringup p3dx_robot.launch.py
-```
-
-Dit start dezelfde agent(s) als `usb.launch.py` (standaard één op `/dev/ttyACM0`)
-en de lidar op `/dev/rplidar`. De argumenten van beide launchbestanden blijven
-beschikbaar, bijvoorbeeld `num_agents:=2 serial_port:=/dev/ttyUSB0`. Deze
-combinatie start geen robotbeschrijving of EKF.
-
-Of samen met de rest van de robot:
-
-```bash
-ros2 launch p3dx_bringup bringup.launch.py lidar:=true
+ros2 launch p3dx_bringup robot.launch.py
 ```
 
 Argumenten van `lidar.launch.py`:
@@ -87,7 +76,7 @@ Argumenten van `lidar.launch.py`:
 | `scan_mode`        | (leeg)         | Leeg = standaard van de lidar (A1: Standard, Express, Boost) |
 | `scan_topic`       | `/scan`        | Topic voor de LaserScan                                   |
 
-In `bringup.launch.py` zet `lidar:=true` de lidar aan (standaard `false`). Met `lidar_serial_port:=...` kies je een andere poort, en met `lidar_yaw:=...` een andere draaiing.
+In `robot.launch.py` staat de lidar standaard aan; `lidar:=false` zet hem uit. Met `lidar_serial_port:=...` kies je een andere poort, en met `lidar_yaw:=...` een andere draaiing.
 
 ## 4. Controleren
 

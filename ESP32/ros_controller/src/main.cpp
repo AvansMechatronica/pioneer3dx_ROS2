@@ -453,12 +453,6 @@ void statusPublisher(){
   status_msg.battery_voltage = adc_voltage * ((R2 + R3) / R3) * 3.3; // Multiply by 3.3 to account for voltage divider scaling (since we want the actual battery voltage, not just the divided voltage)
   status_msg.motor_enable = motors_enabled;
 
-#if defined(WIFI)
-  int rssi = WiFi.RSSI();
-  status_msg.wifi_rssi = rssi;
-#else
-  status_msg.wifi_rssi = 0;
-#endif
   RCSOFTCHECK(rcl_publish(&status_publisher, &status_msg, NULL));
 }
 

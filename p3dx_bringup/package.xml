@@ -14,6 +14,10 @@
 
   <exec_depend>p3dx_interfaces</exec_depend>
   <exec_depend>p3dx_description</exec_depend>
+  <exec_depend>p3dx_base</exec_depend>
+  <exec_depend>p3dx_utils</exec_depend>
+  <exec_depend>p3dx_navigation</exec_depend>
+  <exec_depend>p3dx_viz</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>

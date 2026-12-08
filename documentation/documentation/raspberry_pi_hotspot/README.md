@@ -28,6 +28,8 @@ echo 'student ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/student
 
 Doe dit via ethernet of met toetsenbord/scherm, niet via SSH over wifi (wlan0 wordt access point, een bestaande wifi-verbinding valt dan weg).
 
+Download eerst het script {download}`setup_p3dx1_hotspot.sh <./setup_p3dx1_hotspot.sh>` (of gebruik het bestand uit `documentation/documentation/raspberry_pi_hotspot/` in je clone) en kopieer het vanaf de laptop naar de Pi:
+
 ```bash
 scp setup_p3dx1_hotspot.sh student@<pi-eth0-ip>:~
 ssh student@<pi-eth0-ip>
@@ -93,7 +95,7 @@ sudo dmesg | grep -iE 'brcm|wlan' | tail -30
 Zet op **beide** machines in `~/.bashrc` (na `source /opt/ros/jazzy/setup.bash`):
 
 ```bash
-export ROS_DOMAIN_ID=42                         # zelfde getal op Pi en laptop (0-101)
+export ROS_DOMAIN_ID=0                          # firmware micro-ROS board gebruikt domein 0
 export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET     # niet LOCALHOST, anders zie je elkaar niet
 # export RMW_IMPLEMENTATION=rmw_fastrtps_cpp     # Jazzy-default; moet op beide gelijk zijn
 ```
@@ -114,13 +116,14 @@ Aandachtspunten:
 
 ## 3. micro-ROS agent
 
-De agent draait op de Pi en koppelt het micro-ROS board aan het DDS-netwerk. Alles wat het board publiceert is daarna vanzelf ook op de laptop zichtbaar, zolang `ROS_DOMAIN_ID` gelijk is (start de agent in een shell waar die variabelen gezet zijn).
+De agent draait op de Pi en koppelt het micro-ROS board aan het DDS-netwerk. Alles wat het board publiceert is daarna ook op de laptop zichtbaar, zolang `ROS_DOMAIN_ID` gelijk is (start de agent in een shell waar die variabelen gezet zijn).
+
+Normaal start `robot.launch.py` de agent, zie [Echte robot starten](../real_robot_setup.md). Alleen de agent, om te testen:
 
 ```bash
-# board via USB/serieel
-ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 -b 115200
-# board via wifi/UDP (als het board zelf met p3dx1 verbindt)
-ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888      # board -> agent op 10.42.0.1:8888
+ros2 launch p3dx_bringup usb.launch.py
+# of direct:
+ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyACM0 -b 115200
 ```
 
-Tip: maak een udev-regel (`/dev/pioneer_board`) zodat de poortnaam vast is, en start agent + bringup met een systemd-service, zodat de robot na het aanzetten zonder SSH klaarstaat.
+Tip: start `robot.launch.py` met een systemd-service, zodat de robot na het aanzetten zonder SSH klaarstaat.

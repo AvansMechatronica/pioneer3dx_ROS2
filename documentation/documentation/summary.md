@@ -1,47 +1,39 @@
 # Inleiding
 
-![p3dx](../images/p3dx_robot.jpeg)
+![Originele Pioneer P3-DX robot](../images/p3dx_robot.jpeg)
 
-Originele Pioneer P3DX robot
+Originele Pioneer P3-DX robot
 
-In deze documentatie wordt beschreven hoe een Pioneer 3DX robot (aangeduid als P3DX-robot), een ontwerp uit 2007, kan worden omgebouwd tot een robot die geschikt is om te besturen met het ROS2 jazzy systeem.
-De basis is hiervoor een nieuw processorbord gebaseerd op een ESP32-S3-N16R8 processor 
+In deze documentatie wordt beschreven hoe je een Pioneer P3-DX robot (verder: P3-DX), een ontwerp uit 2007, gebruikt met ROS 2 Jazzy.
+De originele controller is vervangen door een eigen processorbord met een ESP32-S3-N16R8 (het micro-ROS board) en een Raspberry Pi 5 op de robot.
 
-De P3DX-robot heeft de volgende eigenschappen:
-* Bestaand processorboard is vervangen door nieuw processorboard gebaseerd op een ESP32-S3-N16R8 processor
-* 1.77" status display
-* Beperkte functionaliteit van het bestaande controle paneel.
-* Op de robot zit een Raspberry Pi 5 (Ubuntu 24.04, ROS 2 Jazzy). Het processorboard communiceert met de Pi via micro-ROS over USB (serieel, `/dev/ttyACM0`); op de Pi draait de micro-ROS agent.
+Eigenschappen van de omgebouwde P3-DX:
+* Eigen processorbord (micro-ROS board) met een ESP32-S3-N16R8. Dit bord regelt de motoren, leest de encoders, de IMU en de bumpers, en stuurt het statusdisplay aan.
+* 1.77" statusdisplay.
+* Beperkte functionaliteit van het bestaande bedieningspaneel.
+* Een Raspberry Pi 5 op de robot (Ubuntu 24.04 Server, ROS 2 Jazzy). Het micro-ROS board is via USB met de Pi verbonden (micro-ROS over serieel, `/dev/ttyACM0`). Op de Pi draait de micro-ROS agent.
 * De development computer (laptop) is via de wifi-hotspot `p3dx1` van de Pi of via ethernet verbonden met hetzelfde ROS 2-netwerk (`ROS_DOMAIN_ID=0`).
-* Besturen met een z.g.n. cmd_vel topic (twist.geometry_msgs.msg)
-* Op de robot zijn de volgende sensoren aanwezig:
-    * Lidar (Slamtec RPLidar A1, via USB aangesloten op de Raspberry Pi), topic /scan
-    * Imu (MPU6050 op het processorboard), topic /imu/data (optioneel, standaard uitgeschakeld in de firmware)
-    * Odometer, topics /odom/unfiltered & /odom/filtered
-    * Bumpers, topics /p3dx/status
-* De robot kan worden gereset met het /p3dx/reset (bool) topic.
-* Een grafische user interface (status monitor, draait op de development computer) is voor raadplegen status en resetten van de p3dx-robot 
+* Besturen via het topic `/cmd_vel` (`geometry_msgs/Twist`).
+* Sensoren en topics:
+    * Lidar: Slamtec RPLidar A1, via USB op de Raspberry Pi, topic `/scan`.
+    * IMU: MPU6050 op het processorbord, topic `/imu/data`. De firmware publiceert dit standaard (`-DINCLUDE_IMU`); de EKF gebruikt de IMU alleen met `use_imu:=true`.
+    * Odometrie: `/odom/unfiltered` (wielodometrie van het board) en `/odom` (gefilterd door de EKF op de Pi).
+    * Bumpers, accuspanning en motorstatus: topic `/p3dx/status`.
+* De robot kan worden gereset via het topic `/p3dx/reset` (`std_msgs/Bool`).
+* Een grafische status monitor op de laptop toont de status en kan de robot resetten.
 
+![Omgebouwde P3-DX met lidar en statusdisplay](../images/p3dxWithLidarAndDisplay.jpg)
 
+Omgebouwde P3-DX met lidar en 1.77" statusdisplay.
 
-![Pioneer 3DX mobiele](../images/p3dxWithLidarAndDisplay.jpg)
+Zie het [systeemoverzicht](./system_overview/README.md) voor hoe laptop, Raspberry Pi, micro-ROS board en lidar met elkaar verbonden zijn, en de [snelstart](./quickstart.md) om de robot direct te gebruiken.
 
+![Nieuw processorbord](../images/real_pcb.jpg)
 
-Gemodificeerde P3DX-robot met lidar en 1.77" status display.
+Nieuw processorbord (micro-ROS board) met een ESP32-S3-N16R8.
 
-
-
-Zie het [systeemoverzicht](./system_overview/README.md) voor hoe laptop, Raspberry Pi, processorboard en lidar met elkaar verbonden zijn.
-
-
-![PCB](../images/real_pcb.jpg)
-Nieuw processorboard gebaseerd op een ESP32-S3-N16R8 processor.
-
-
-In deze documentatie worden de benodigde stappen, configuraties en voorbeeldcommando's beschreven om de robot in gebruik te nemen met ROS2 Jazzy.
-
-Tevens wordt beschreven hoe een bestaande robot kan worden omgebouwd. Alle tekeningen en bijbehorende documentatie zijn beschikbaar in de [github repository](https://github.com/AvansMechatronica/pioneer3dx_ROS2).
+Alle tekeningen en bijbehorende bestanden staan in de [GitHub-repository](https://github.com/AvansMechatronica/pioneer3dx_ROS2). Hoe je een originele P3-DX ombouwt, staat in de bijlage [Robot ombouwen](./robot_migration.md).
 
 :::{note}
-Het processorboard is via USB met de Raspberry Pi verbonden en gebruikt micro-ROS over serieel. Voordat je de robot gebruikt, moet het processorboard geprogrammeerd zijn met de USB-firmware. Zie hiervoor de [firmware installatie instructies](./robot_migration.md) (sectie "Programmeren van de processor")
+Het micro-ROS board moet geprogrammeerd zijn met de USB-firmware voordat je de robot gebruikt. Zie [Robot ombouwen, sectie "Programmeren van de processor"](./robot_migration.md).
 :::

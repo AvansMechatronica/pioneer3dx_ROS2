@@ -62,7 +62,6 @@ class ROS2Monitor(Node, QObject):
             'motor_enable': msg.motor_enable,
             'error': msg.error,
             'battery_voltage': msg.battery_voltage,
-            'wifi_rssi': msg.wifi_rssi,
             'bumper_front': msg.bumpers.front,
             'bumper_rear': msg.bumpers.rear
         }
@@ -146,18 +145,6 @@ class StatusMonitorGUI(QMainWindow):
 
         power_group.setLayout(power_layout)
         parent_layout.addWidget(power_group)
-
-        # WiFi group
-        wifi_group = QGroupBox('WiFi')
-        wifi_layout = QGridLayout()
-
-        self.wifi_rssi_label = self.create_value_label()
-        wifi_layout.addWidget(QLabel('Signal Strength (RSSI):'), 0, 0)
-        wifi_layout.addWidget(self.wifi_rssi_label, 0, 1)
-        wifi_layout.addWidget(QLabel('dBm'), 0, 2)
-
-        wifi_group.setLayout(wifi_layout)
-        parent_layout.addWidget(wifi_group)
 
         # Bumpers group
         bumpers_group = QGroupBox('Bumpers')
@@ -260,23 +247,6 @@ class StatusMonitorGUI(QMainWindow):
             )
         else:
             self.battery_voltage_label.setStyleSheet(
-                'QLabel { background-color: #FF6B6B; padding: 5px; border: 1px solid #ccc; }'
-            )
-
-        # WiFi RSSI
-        rssi = data.get('wifi_rssi', 0)
-        self.wifi_rssi_label.setText(f"{rssi}")
-        # Color code WiFi signal strength
-        if rssi > -60:
-            self.wifi_rssi_label.setStyleSheet(
-                'QLabel { background-color: #90EE90; padding: 5px; border: 1px solid #ccc; }'
-            )
-        elif rssi > -80:
-            self.wifi_rssi_label.setStyleSheet(
-                'QLabel { background-color: #FFD700; padding: 5px; border: 1px solid #ccc; }'
-            )
-        else:
-            self.wifi_rssi_label.setStyleSheet(
                 'QLabel { background-color: #FF6B6B; padding: 5px; border: 1px solid #ccc; }'
             )
 

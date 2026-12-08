@@ -1,33 +1,37 @@
-# Simulatie wereld modellen
+# Simulatie
 
-Er zijn een aantal wereld modellen beschikbaar om de p3dx in een virtuele omgeving te laten rondrijden.
+Er zijn een aantal werelden beschikbaar om de P3-DX in Gazebo te laten rondrijden. Alles draait op de laptop.
+
+:::{important}
+Geef bij SLAM en navigatie in simulatie altijd `sim:=true` mee, zodat de nodes de simulatietijd gebruiken. Zie [Kaart maken](./mapping.md) en [Navigatie](./navigation.md).
+:::
 
 ## Maze
 ```bash
-ros2 launch p3dx_gazebo p3dx_mazeworld.launch.py 
+# Laptop
+ros2 launch p3dx_gazebo mazeworld.launch.py
 ```
-Bijbehorende map voor navigatie:
-
-* p3dx_navigation/maps/maze.yaml
-
-* p3dx_navigation/maps/maze.pgm
-
+Bijbehorende kaart voor navigatie: `p3dx_navigation/maps/maze.yaml` (en `maze.pgm`).
 
 ## Depot
 ```bash
-ros2 launch p3dx_gazebo p3dx_depotworld.launch.py 
+# Laptop
+ros2 launch p3dx_gazebo depotworld.launch.py
 ```
-Bijbehorende map voor navigatie:
+Bijbehorende kaart voor navigatie: `p3dx_navigation/maps/depot.yaml` (en `depot.pgm`).
 
-* p3dx_navigation/maps/depot.yaml
-
-* p3dx_navigation/maps/depot.pgm
-
-## Warehouse 
+## Warehouse
 ```bash
-ros2 launch p3dx_gazebo p3dx_warehouseworld.launch.py 
+# Laptop
+ros2 launch p3dx_gazebo warehouseworld.launch.py
 ```
-Bijbehorende map voor navigatie:
-* p3dx_navigation/maps/warehouse.yaml
-* p3dx_navigation/maps/warehouse.pgm
+Bijbehorende kaart voor navigatie: `p3dx_navigation/maps/warehouse.yaml` (en `warehouse.pgm`).
 
+## Argumenten (`mazeworld.launch.py`)
+
+| Argument | Standaard | Beschrijving |
+|---|---|---|
+| `gui` | `true` | Start de Gazebo-gebruikersinterface |
+| `spawn_x`, `spawn_y`, `spawn_z`, `spawn_yaw` | `0.0` | Startpositie van de robot |
+
+Besturen gaat net als bij de echte robot, zie [Teleoperatie](./teleoperation.md).
