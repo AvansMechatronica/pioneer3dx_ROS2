@@ -137,14 +137,16 @@ LIDAR_HOLE_CB_H = 1.5
 LIDAR_MOTOR_R = 16.0
 LIDAR_MOTOR_DEPTH = 21.0
 LIDAR_MOTOR_CLEAR = 0.8
-LIDAR_PCB_SIZE = (51.0, 57.0)    # print onder de lidar, gemeten door Gerard (b x l)
+LIDAR_PCB_SIZE = (57.0, 51.0)    # print 57 breed (X) x 51 diep (Y), gemeten door Gerard; v14: 90 graden gedraaid t.o.v. v11
 LIDAR_PCB_CLEAR = 1.0            # speling rondom
 LIDAR_PCB_CY = 4.0               # midden print t.o.v. draaicentrum (naar achter)
 LIDAR_PCB_CUT = (-(LIDAR_PCB_SIZE[0] / 2.0 + LIDAR_PCB_CLEAR), LIDAR_PCB_CY - (LIDAR_PCB_SIZE[1] / 2.0 + LIDAR_PCB_CLEAR),
                  LIDAR_PCB_SIZE[0] + 2 * LIDAR_PCB_CLEAR, LIDAR_PCB_SIZE[1] + 2 * LIDAR_PCB_CLEAR)   # (dx, dy, b, l)
+LIDAR_CUT_INSET = 1.0            # uitsparingen blijven zoveel binnen de lidarvoet
 LIDAR_BOSS_D = 60.0              # ronde verdikking onder de montageplaat (Gerard: ~60 mm)
 LIDAR_BOSS_H = 2.5               # dikte verdikking
-LIDAR_BOSS_CLEAR = (1.0, 0.5)    # speling diameter, extra diepte -> kom Ø61 x 3 in de bovenkant van het dek
+LIDAR_BOSS_CLEAR = (1.0, 0.5)    # speling diameter, extra diepte (alleen als niet doorlopend)
+LIDAR_BOSS_THROUGH = True        # v12: gat Ø61 door het hele dek (Gerard)
 LIDAR_PCB_DEPTH = 7.5
 LIDAR_LIP_H = 0.0                # opsluitrand rond de voet (0 = geen; >0 vraagt support bij printen)
 LIDAR_LIP_W = 1.6
@@ -444,12 +446,15 @@ def make_tower():
         tools.append(cyl(cx + hx, cy + hy, zb + TOWER_H - 1, LIDAR_HOLE_D, DECK_T + 2))
         tools.append(cyl(cx + hx, cy + hy, zb + TOWER_H - 1, LIDAR_HOLE_CB_D, LIDAR_HOLE_CB_H + 1))
     # uitsparingen voor motor en controllerprint (+ kabels)
-    tools.append(cyl(cx, cy + LIDAR_PULLEY_DY, zb + TOWER_H - 1, 2 * (LIDAR_MOTOR_R + LIDAR_MOTOR_CLEAR), DECK_T + 2))
+    motor = cyl(cx, cy + LIDAR_PULLEY_DY, zb + TOWER_H - 1, 2 * (LIDAR_MOTOR_R + LIDAR_MOTOR_CLEAR), DECK_T + 2)
+    tools.append(motor.common(lidar_footprint(zb + TOWER_H - 2, DECK_T + 4, grow=-0.3)))
     # kom voor de ronde verdikking onder de montageplaat (gecentreerd op het draaicentrum)
-    tools.append(cyl(cx, cy, zb + TOWER_H + DECK_T - LIDAR_BOSS_H - LIDAR_BOSS_CLEAR[1],
-                     LIDAR_BOSS_D + LIDAR_BOSS_CLEAR[0], 10))
+    zk = zb + TOWER_H - 1 if LIDAR_BOSS_THROUGH else zb + TOWER_H + DECK_T - LIDAR_BOSS_H - LIDAR_BOSS_CLEAR[1]
+    tools.append(cyl(cx, cy, zk, LIDAR_BOSS_D + LIDAR_BOSS_CLEAR[0], DECK_T + 10))
     pdx, pdy, pw, pl = LIDAR_PCB_CUT
-    tools.append(rrect(cx + pdx, cy + pdy, zb + TOWER_H - 1, pw, pl, DECK_T + 2, 4.0))
+    # v15: gat blijft binnen de voet van de lidar, zodat er naast de lidar geen spleet zichtbaar is
+    pcb = rrect(cx + pdx, cy + pdy, zb + TOWER_H - 1, pw, pl, DECK_T + 2, 4.0)
+    tools.append(pcb.common(lidar_footprint(zb + TOWER_H - 2, DECK_T + 4, grow=-LIDAR_CUT_INSET)))
 
 
     wy0, wy1, wz0, wz1 = TOWER_WINDOW
