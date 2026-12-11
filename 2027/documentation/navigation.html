@@ -133,9 +133,10 @@
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
 Simulatie</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
-ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_navigation<span class="w"> </span>navigation.launch.py<span class="w"> </span>sim:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>map:<span class="o">=</span><span class="nv">$HOME</span>/p3dx_ws/src/pioneer3dx_ROS2/p3dx_navigation/maps/maze.yaml
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_navigation<span class="w"> </span>navigation.launch.py<span class="w"> </span>sim:<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
+<p>De doolhofkaart <code class="docutils literal notranslate"><span class="pre">maze</span></code> is de standaardkaart, dus <code class="docutils literal notranslate"><span class="pre">map:=</span></code> is hier niet nodig. Start eerst de simulatie (<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">p3dx_gazebo</span> <span class="pre">mazeworld.launch.py</span></code>), anders ontbreekt het <code class="docutils literal notranslate"><span class="pre">odom</span></code>-frame.</p>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
