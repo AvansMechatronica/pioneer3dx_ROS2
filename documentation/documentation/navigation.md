@@ -17,8 +17,9 @@ Geef de kaart mee met `map:=` (het pad naar het `.yaml`-bestand). Opnieuw bouwen
 :::{tab-item} Simulatie
 ```bash
 # Laptop
-ros2 launch p3dx_navigation navigation.launch.py sim:=true map:=$HOME/p3dx_ws/src/pioneer3dx_ROS2/p3dx_navigation/maps/maze.yaml
+ros2 launch p3dx_navigation navigation.launch.py sim:=true
 ```
+De doolhofkaart `maze` is de standaardkaart, dus `map:=` is hier niet nodig. Start eerst de simulatie (`ros2 launch p3dx_gazebo mazeworld.launch.py`), anders ontbreekt het `odom`-frame.
 :::
 
 :::{tab-item} Echte robot
