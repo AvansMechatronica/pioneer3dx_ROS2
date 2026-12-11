@@ -191,7 +191,7 @@ def generate_launch_description():
 
         DeclareLaunchArgument(
             name='lidar_yaw',
-            default_value='90',
+            default_value='0',
             description='Rotation of the lidar scan around z in degrees'
         ),
 

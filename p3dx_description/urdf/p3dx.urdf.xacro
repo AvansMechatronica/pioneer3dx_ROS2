@@ -9,6 +9,7 @@
   <xacro:include filename="$(find p3dx_description)/urdf/sensors/imu.urdf.xacro" />
   <xacro:include filename="$(find p3dx_description)/urdf/sensors/generic_laser.urdf.xacro" />
   <xacro:include filename="$(find p3dx_description)/urdf/sensors/rplidar.urdf.xacro" />
+  <xacro:include filename="$(find p3dx_description)/urdf/carrier.urdf.xacro" />
 
   <!--<xacro:include filename="$(find p3dx_description)/urdf/sensors/depth_sensor.urdf.xacro" />-->
   <xacro:include filename="$(find p3dx_description)/urdf/controllers/diff_drive.urdf.xacro" />
@@ -40,9 +41,17 @@
   <xacro:property name="wheel_width" value="0.04"/>
   <xacro:property name="caster_wheel_width" value="0.01"/>
 
-  <xacro:property name="rplidar_x_offset"              value="0"/>
-  <xacro:property name="rplidar_y_offset"              value="0"/>
-  <xacro:property name="rplidar_z_offset"              value="0.25"/>
+  <!-- Carrier (freecad/carrier_v12) op de klep. De gekromde voorrand van de carrier valt
+       samen met de voorkant van de klep. De top.stl-voorkant (midden) ligt op
+       x = -0.045 + 0.2211 = 0.1761 m, bovenkant klep op z = 0.234 + 0.0026 = 0.2366 m. -->
+  <xacro:property name="klep_front_x" value="0.1761"/>
+  <xacro:property name="klep_top_z"   value="0.2366"/>
+
+  <!-- RPLIDAR A1M8 op het dek van de lidartoren. Het 'laser'-frame valt samen met de
+       oorsprong van rplidar.dae (draaicentrum, 21 mm boven het montagevlak = scanhoogte).
+       Yaw pi, de motor/poelie van de A1M8 wijst naar achteren (+x van de mesh = motorkant). -->
+  <xacro:property name="rplidar_z_above_mount"         value="0.021"/>
+  <xacro:property name="rplidar_yaw"                   value="${pi}"/>
 
 
 
@@ -76,9 +85,16 @@
        facing up (z up) rpy stays 0 0 0; if z points down at rest (acc.z about -9.8), use "${pi} 0 0". -->
   <xacro:property name="imu_rpy" value="0 0 0"/>
   <xacro:imu xyz="${imu_xyz}" rpy="${imu_rpy}"/>
-  <xacro:rplidar frame_id="laser" parent_link="base_link">
-    <origin xyz="${rplidar_x_offset} ${rplidar_y_offset} ${rplidar_z_offset}"
-            rpy="0 0 ${pi/2}"/>
+  <!-- Carrier met covers, lidartoren en OAK-D-beugel (blauw) -->
+  <xacro:carrier parent_link="base_link">
+    <origin xyz="${klep_front_x - carrier_klep_front_x} 0 ${klep_top_z}" rpy="0 0 0"/>
+  </xacro:carrier>
+
+  <!-- RPLIDAR A1M8, los geplaatst bovenop de lidartoren (frame 'laser', zie
+       p3dx_bringup/launch/lidar.launch.py, frame_id:=laser) -->
+  <xacro:rplidar frame_id="laser" parent_link="carrier_link">
+    <origin xyz="${carrier_lidar_x} ${carrier_lidar_y} ${carrier_lidar_mount_z + rplidar_z_above_mount}"
+            rpy="0 0 ${rplidar_yaw}"/>
   </xacro:rplidar>
 
 

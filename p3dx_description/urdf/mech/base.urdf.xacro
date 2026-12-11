@@ -8,6 +8,17 @@
     <xacro:property name="caster_wheel_radius" value="0.0375"/>
     <xacro:property name="caster_wheel_width" value="0.01"/>
 
+    <!-- Kleuren van de echte P3-DX (waarden uit het oorspronkelijke p2os-model).
+         Elk onderdeel krijgt een eigen materiaal met een unieke naam, want RViz kent
+         materialen globaal op naam, en visuals zonder materiaal krijgen een
+         willekeurige kleur. -->
+    <xacro:property name="p3dx_red_rgba"       value="0.851 0.0 0.0 1.0"/>
+    <xacro:property name="p3dx_top_rgba"       value="0.038 0.038 0.038 1.0"/>
+    <xacro:property name="p3dx_sonar_rgba"     value="0.715 0.583 0.210 1.0"/>
+    <xacro:property name="p3dx_hubcap_rgba"    value="1.0 0.811 0.151 1.0"/>
+    <xacro:property name="p3dx_tire_rgba"      value="0.117 0.117 0.117 1.0"/>
+    <xacro:property name="p3dx_caster_rgba"    value="0.5 0.5 0.5 1.0"/>
+
   <!-- Macro: cylinder inertia -->
   <xacro:macro name="cylinder_inertia" params="m r h">
     <inertial>
@@ -35,9 +46,7 @@
         <geometry>
           <mesh filename="package://p3dx_description/meshes/p3dx_meshes/chassis.stl"/>
         </geometry>
-        <material name="red">
-          <color rgba="0.851 0 0 1"/>
-        </material>
+        <material name="p3dx_red"><color rgba="${p3dx_red_rgba}"/></material>
       </visual>
       <collision>
         <geometry>
@@ -63,9 +72,7 @@
         <geometry>
           <mesh filename="package://p3dx_description/meshes/p3dx_meshes/top.stl"/>
         </geometry>
-        <material name="gray">
-          <color rgba="0.038 0.038 0.038 1"/>
-        </material>
+        <material name="p3dx_top"><color rgba="${p3dx_top_rgba}"/></material>
       </visual>
     </link>
 
@@ -85,6 +92,7 @@
         <geometry>
           <mesh filename="package://p3dx_description/meshes/p3dx_meshes/front_sonar.stl"/>
         </geometry>
+        <material name="p3dx_sonar"><color rgba="${p3dx_sonar_rgba}"/></material>
       </visual>
     </link>
 
@@ -103,6 +111,7 @@
         <geometry>
           <mesh filename="package://p3dx_description/meshes/p3dx_meshes/back_sonar.stl"/>
         </geometry>
+        <material name="p3dx_sonar"><color rgba="${p3dx_sonar_rgba}"/></material>
       </visual>
     </link>
 
@@ -123,6 +132,7 @@
         <geometry>
           <mesh filename="package://p3dx_description/meshes/p3dx_meshes/caster_swivel.stl"/>
         </geometry>
+        <material name="p3dx_caster"><color rgba="${p3dx_caster_rgba}"/></material>
       </visual>
     </link>
 
@@ -141,6 +151,7 @@
         <geometry>
           <cylinder radius="${caster_wheel_radius}" length="${caster_wheel_width}"/>
         </geometry>
+        <material name="p3dx_tire"><color rgba="${p3dx_tire_rgba}"/></material>
       </visual>
       <collision>
         <geometry>
@@ -181,6 +192,7 @@
           <geometry>
             <mesh filename="package://p3dx_description/meshes/p3dx_meshes/${prefix}_hubcap.stl"/>
           </geometry>
+          <material name="p3dx_hubcap"><color rgba="${p3dx_hubcap_rgba}"/></material>
         </visual>
         <xacro:cylinder_inertia m="0.1" r="${wheel_radius-0.05}" h="${wheel_width}"/>
       </link>
@@ -200,9 +212,7 @@
           <geometry>
             <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
           </geometry>
-          <material name="black">
-            <color rgba="0.038 0.038 0.038 1"/>
-          </material>
+          <material name="p3dx_tire"><color rgba="${p3dx_tire_rgba}"/></material>
         </visual>
         <collision>
           <geometry>

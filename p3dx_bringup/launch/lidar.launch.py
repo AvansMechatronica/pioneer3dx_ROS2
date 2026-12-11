@@ -4,7 +4,9 @@
 # Device:   /dev/rplidar (udev symlink, see config/udev/99-rplidar.rules)
 #
 # Publishes sensor_msgs/LaserScan on /scan in frame 'laser_scan'. A static
-# transform laser -> laser_scan rotates the scan by 'yaw' degrees (default 90).
+# transform laser -> laser_scan rotates the scan by 'yaw' degrees (default 0).
+# The 'laser' link in the URDF already has yaw pi (A1M8 motor pointing backwards),
+# so base_link -> laser_scan is pi in total, the same as before (pi/2 + 90 deg).
 # The 'laser' frame is defined in p3dx_description/urdf/p3dx.urdf.xacro
 # (rplidar macro), so the TF base_link -> laser comes from robot_state_publisher.
 #
@@ -45,7 +47,7 @@ def generate_launch_description():
             'scan_frame_id', default_value='laser_scan',
             description='Frame id of the published scan (child of frame_id)'),
         DeclareLaunchArgument(
-            'yaw', default_value='90',
+            'yaw', default_value='0',
             description='Rotation of the scan around z in degrees (counterclockwise)'),
         DeclareLaunchArgument(
             'inverted', default_value='false',
