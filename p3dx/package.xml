@@ -23,6 +23,7 @@
   <depend>nav2_bringup</depend>
   <depend>nav2_simple_commander</depend>
   <depend>nav2_route</depend>
+  <depend>robot_localization</depend>
 
 
   <export>
