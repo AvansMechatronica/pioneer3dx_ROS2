@@ -1,0 +1,20 @@
+# Esperanza USB gamepad (USB id 0810:0001), right-handed.
+# Axes: 0 LX, 1 LY, 2 RX, 3 RY, 4 D-pad X, 5 D-pad Y | Buttons: 4 L1, 5 R1
+# Check with: jstest /dev/input/js0  (ANALOG-led must be on)
+teleop_twist_joy_node:
+  ros__parameters:
+    require_enable_button: true
+    enable_button: 5  # R1
+
+    axis_linear:
+      x: 1  # Left joystick up/down
+
+    scale_linear:
+      x: 1.0 # m/s per unit of joystick input
+      y: 1.0 # m/s per unit of joystick input
+
+    axis_angular:
+      yaw: 0  # Left joystick left/right
+
+    scale_angular:
+      yaw: 1.0 # rad/s per unit of joystick input

@@ -5,7 +5,7 @@
 #
 # Starts:
 #   - p3dx_status_monitor   GUI: robot status, reset            (status_monitor:=true)
-#   - teleop                joy_linux + teleop_twist_joy         (joy:=true)
+#   - teleop                joy_linux + teleop_twist_joy         (joy:=true joy_connection:=usb|bluetooth)
 #   - mode:=none            RViz with the robot model            (rviz:=true)
 #   - mode:=slam            slam_toolbox (map building) + RViz
 #   - mode:=navigation      Nav2 on an existing map + RViz       (map:=/path/map.yaml)
@@ -41,7 +41,11 @@ def launch_setup(context, *args, **kwargs):
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(
                 get_package_share_directory('p3dx_bringup'), 'launch', 'joy_teleop.launch.py')),
-            launch_arguments={'left_handed': LaunchConfiguration('left_handed')}.items(),
+            launch_arguments={
+                'left_handed': LaunchConfiguration('left_handed'),
+                'connection': LaunchConfiguration('joy_connection'),
+                'dev': LaunchConfiguration('joy_dev'),
+            }.items(),
             condition=IfCondition(LaunchConfiguration('joy')),
         ),
     ]
@@ -106,6 +110,19 @@ def generate_launch_description():
             default_value='false',
             description='Left-handed joystick configuration',
             choices=['true', 'false']
+        ),
+
+        DeclareLaunchArgument(
+            name='joy_connection',
+            default_value='usb',
+            description='Joystick connection: usb (Esperanza gamepad) or bluetooth (PS4 controller)',
+            choices=['usb', 'bluetooth']
+        ),
+
+        DeclareLaunchArgument(
+            name='joy_dev',
+            default_value='',
+            description='Joystick device (empty = default for joy_connection)'
         ),
 
         OpaqueFunction(function=launch_setup)

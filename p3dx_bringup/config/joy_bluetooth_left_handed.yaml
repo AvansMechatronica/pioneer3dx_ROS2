@@ -1,7 +1,9 @@
+# PS4 controller (DualShock 4) via Bluetooth, left-handed.
+# Axes: 0 LX, 1 LY, 2 L2, 3 RX, 4 RY, 5 R2 | Buttons: 4 L1, 5 R1
 teleop_twist_joy_node:
   ros__parameters:
     require_enable_button: true
-    enable_button: 4  # LB button on F710 gamepad
+    enable_button: 4  # L1
 
     axis_linear:
       x: 4  # Right joystick up/down
