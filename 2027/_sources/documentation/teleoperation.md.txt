@@ -27,35 +27,64 @@ Toetsen (het terminalvenster moet actief zijn):
 
 :::{tab-item} Joystick
 
-Getest met een Logitech F710 gamepad. Zet de schakelaar aan de bovenkant op **X** (XInput); de **MODE**-led moet uit zijn.
+De launch start [joy_linux](https://index.ros.org/p/joy_linux/) (leest de gamepad) en [teleop_twist_joy](https://index.ros.org/p/teleop_twist_joy/), die de stickstanden omzet naar `geometry_msgs/msg/Twist` op `/cmd_vel`. Daar luistert de ESP32 (`p3dx_controller`) naar.
+
+Er zijn twee gamepads ingesteld, te kiezen met `connection:=`:
+
+| `connection:=` | Gamepad | Device | Configuratie |
+|---|---|---|---|
+| `usb` (standaard) | Esperanza USB-gamepad, **ANALOG**-led aan | `/dev/input/by-id/usb-0810_USB_Gamepad-joystick` | `joy_usb_*.yaml` |
+| `bluetooth` | PS4-controller (DualShock 4) | automatisch gezocht op de naam "Wireless Controller" | `joy_bluetooth_*.yaml` |
 
 ```bash
-# Laptop
+# Laptop, Esperanza via USB
 ros2 launch p3dx_bringup joy_teleop.launch.py
+
+# Laptop, PS4-controller via Bluetooth
+ros2 launch p3dx_bringup joy_teleop.launch.py connection:=bluetooth
 ```
 
-of samen met de rest van de laptoptools:
+Een ander device kies je met `dev:=`, bijvoorbeeld `dev:=/dev/input/js1`. Welk device gekozen is, staat in de log op de regel `Joystick: ...`.
+
+Samen met de rest van de laptoptools:
 
 ```bash
 # Laptop
 ros2 launch p3dx_bringup laptop.launch.py joy:=true
+ros2 launch p3dx_bringup laptop.launch.py joy:=true joy_connection:=bluetooth
 ```
 
-Bediening (standaard, `joy_right_handed.yaml`):
-- **RB** (rechter bovenste knop) ingedrukt houden: besturing aan. Zonder RB rijdt de robot niet.
+Bediening (standaard, `joy_<connection>_right_handed.yaml`):
+- **R1** (rechter bovenste knop) ingedrukt houden: besturing aan. Zonder R1 rijdt de robot niet.
 - **Linker joystick omhoog/omlaag**: vooruit/achteruit rijden (max. 1,0 m/s).
 - **Linker joystick links/rechts**: draaien (max. 1,0 rad/s).
 
-Linkshandig (`left_handed:=true`, `joy_left_handed.yaml`):
+Linkshandig (`left_handed:=true`, `joy_<connection>_left_handed.yaml`):
 
 ```bash
 # Laptop
 ros2 launch p3dx_bringup joy_teleop.launch.py left_handed:=true
 ```
 
-- **LB** (linker bovenste knop) ingedrukt houden: besturing aan.
+- **L1** (linker bovenste knop) ingedrukt houden: besturing aan.
 - **Rechter joystick omhoog/omlaag**: vooruit/achteruit rijden (max. 0,5 m/s).
 - **Rechter joystick links/rechts**: draaien (max. 0,5 rad/s).
+
+Veiligheid: laat je R1/L1 los, dan stuurt teleop één keer snelheid 0. Ontvangt de ESP32 500 ms geen `cmd_vel`, dan zet hij de motoren zelf uit. Zorg dat er maar één teleop draait: twee `teleop_twist_joy_node`'s sturen tegelijk op `/cmd_vel` (controleer met `ros2 topic info /cmd_vel -v`).
+
+**PS4-controller koppelen** (eenmalig):
+1. Houd **Share + PS** ingedrukt tot de lichtbalk snel wit knippert.
+2. Koppel met `bluetoothctl`:
+   ```bash
+   bluetoothctl
+   scan on                     # wacht op "Wireless Controller", noteer het MAC-adres
+   pair XX:XX:XX:XX:XX:XX
+   trust XX:XX:XX:XX:XX:XX
+   connect XX:XX:XX:XX:XX:XX
+   ```
+3. Daarna verbindt hij opnieuw met alleen de **PS**-knop. Met `ls /dev/input/js*` zie je de extra joystick.
+
+**Knoppen en assen controleren**: start de launch en kijk met `ros2 topic echo /joy` welke index in `axes`/`buttons` verandert. Pas zo nodig de nummers in de yaml-bestanden in `p3dx_bringup/config/` aan.
 
 :::
 

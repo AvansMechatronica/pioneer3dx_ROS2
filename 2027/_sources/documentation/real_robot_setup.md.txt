@@ -88,6 +88,8 @@ Standaard start dit de status monitor en RViz met het robotmodel. Met argumenten
 | `map`            | (leeg)    | Kaart (`.yaml`) voor `mode:=navigation`; leeg = standaardkaart van `p3dx_navigation` |
 | `joy`            | `false`   | Start de [joystick-teleop](./teleoperation.md)                       |
 | `left_handed`    | `false`   | Linkshandige joystickconfiguratie                                     |
+| `joy_connection` | `usb`     | `usb`: Esperanza USB-gamepad, `bluetooth`: PS4-controller             |
+| `joy_dev`        | (leeg)    | Joystick-device, bv. `/dev/input/js1`; leeg = standaard voor `joy_connection` |
 
 Voorbeelden:
 
