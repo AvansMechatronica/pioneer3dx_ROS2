@@ -1,6 +1,6 @@
 (export (version "E")
   (design
-    (source "/home/gerard/pioneer_ws/src/pioneer3dx_ROS2/kiCad/P3DX_Controller/P3DX_Controller.kicad_sch")
+    (source "/home/gerard/p3dx_ws/src/pioneer3dx_ROS2/kiCad/P3DX_Controller/P3DX_Controller.kicad_sch")
     (date "2025-12-03T16:14:55+0100")
     (tool "Eeschema 9.0.6-9.0.6~ubuntu24.04.1")
     (sheet (number "1") (name "/") (tstamps "/")
@@ -590,7 +590,7 @@
     (library (logical "PCM_Espressif")
       (uri "/home/gerard/.local/share/kicad/9.0/3rdparty//symbols/com_github_espressif_kicad-libraries/Espressif.kicad_sym"))
     (library (logical "p3dx")
-      (uri "/home/gerard/pioneer_ws/src/pioneer3dx_ROS2/kiCad/P3DX_Controller/p3dx.kicad_sym")))
+      (uri "/home/gerard/p3dx_ws/src/pioneer3dx_ROS2/kiCad/P3DX_Controller/p3dx.kicad_sym")))
   (nets
     (net (code "1") (name "+3V3") (class "Power,Default")
       (node (ref "C3") (pin "1") (pintype "passive"))

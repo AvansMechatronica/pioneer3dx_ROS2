@@ -6,7 +6,7 @@
 [0.454s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
 [0.454s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
 [0.454s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
-[0.454s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/gerard/pioneer_ws/src/pioneer3dx_ROS2'
+[0.454s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/gerard/p3dx_ws/src/pioneer3dx_ROS2'
 [0.454s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
 [0.454s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
 [0.454s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
