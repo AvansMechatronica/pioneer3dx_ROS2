@@ -15,6 +15,8 @@ Gebruik een voeding van 5V/5A. Met een zwakkere voeding meldt de Pi "power suppl
 
 Stel SSH in vanaf de laptop en installeer de wifi-hotspot `p3dx1`, zie [Raspberry Pi hotspot](./raspberry_pi_hotspot/README.md).
 
+Via dezelfde SSH-verbinding kun je bestanden van en naar de Pi kopiëren, zie [Bestanden kopiëren met SFTP](./file_transfer.md).
+
 ## 3. Workspace
 
 ```bash
@@ -89,3 +91,18 @@ ros2 launch p3dx_bringup robot.launch.py
 ```
 
 Zie [Echte robot starten](./real_robot_setup.md) voor de argumenten en wat je moet zien.
+
+## 10. OAK DepthAI-camera (optioneel)
+
+Een OAK DepthAI-camera kan met USB op de Raspberry Pi worden aangesloten. De software hiervoor staat in een aparte repository. Volg voor installatie en gebruik de handleiding [Camera op een Raspberry Pi](https://avansmechatronica.github.io/my_depthai_ROS2/documentation/raspberry_pi.html) (my_depthai_ROS2).
+
+:::{note}
+Let bij gebruik op deze robot op het volgende:
+
+* **`ROS_DOMAIN_ID`**: de camerahandleiding gebruikt `42` als voorbeeld. Houd op de Pi en de laptop `0` aan, want de firmware van het micro-ROS board gebruikt domein 0.
+* **USB**: sluit de camera aan op een blauwe USB3-poort. Valt de camera weg, gebruik dan een USB-hub met eigen voeding of een Y-kabel.
+* **Taakverdeling**: start de camera op de Pi met `mode:=camera` en RViz op de laptop met `mode:=rviz`.
+* **Bandbreedte**: camerabeelden belasten de wifi-hotspot. Gebruik de gecomprimeerde beelden (standaard bij `mode:=camera`), verlaag de framerate, of verstuur alleen detecties met `detections_only:=true`.
+:::
+
+Voor de montage op de robot is er de beugel `OakBracket`, zie [Robot ombouwen](./robot_migration.md).

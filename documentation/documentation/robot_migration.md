@@ -206,7 +206,7 @@ De carriers zijn ontworpen in FreeCAD en staan in de map `freecad` van de reposi
 | `PiCover` | Montage en afdekking van de Raspberry Pi |
 | `PowerCover` | Afdekking van de voeding |
 | `DisplayFrame` | Frame voor het 1.77"-display |
-| `OakBracket` | Beugel voor een OAK-camera (optioneel) |
+| `OakBracket` | Beugel voor een OAK-camera (optioneel), zie [Installatie Raspberry Pi, sectie 10](./raspberry_pi_installation.md) |
 
 Het FreeCAD-model wordt gegenereerd met de macro `p3dx_carrier.FCMacro`.
 
