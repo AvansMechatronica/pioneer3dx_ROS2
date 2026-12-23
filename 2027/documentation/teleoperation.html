@@ -193,6 +193,12 @@ ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span clas
 <li><p><strong>Rechter joystick omhoog/omlaag</strong>: vooruit/achteruit rijden (max. 0,5 m/s).</p></li>
 <li><p><strong>Rechter joystick links/rechts</strong>: draaien (max. 0,5 rad/s).</p></li>
 </ul>
+<p><strong>Langzamer rijden</strong>: met <code class="docutils literal notranslate"><span class="pre">speed_scale:=</span></code> (0.0 t/m 1.0, standaard 1.0) verlaag je de maximale snelheid van rijden en draaien:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop, 30% van de maximale snelheid</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span class="w"> </span>joy_teleop.launch.py<span class="w"> </span>speed_scale:<span class="o">=</span><span class="m">0</span>.3
+</pre></div>
+</div>
+<p>De schaal wordt vermenigvuldigd met <code class="docutils literal notranslate"><span class="pre">scale_linear</span></code> en <code class="docutils literal notranslate"><span class="pre">scale_angular</span></code> uit het gekozen yaml-bestand. Met <code class="docutils literal notranslate"><span class="pre">speed_scale:=0.5</span></code> rijd je rechtshandig dus max. 0,5 m/s en linkshandig max. 0,25 m/s. De waarde ligt vast bij het starten: voor een andere snelheid start je de launch opnieuw. Bij een waarde buiten 0.0 t/m 1.0 stopt de launch met een foutmelding.</p>
 <p>Veiligheid: laat je R1/L1 los, dan stuurt teleop één keer snelheid 0. Ontvangt de ESP32 500 ms geen <code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code>, dan zet hij de motoren zelf uit. Zorg dat er maar één teleop draait: twee <code class="docutils literal notranslate"><span class="pre">teleop_twist_joy_node</span></code>’s sturen tegelijk op <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code> (controleer met <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">info</span> <span class="pre">/cmd_vel</span> <span class="pre">-v</span></code>).</p>
 <p><strong>PS4-controller koppelen</strong> (eenmalig):</p>
 <ol class="arabic">

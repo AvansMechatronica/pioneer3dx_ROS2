@@ -70,6 +70,15 @@ ros2 launch p3dx_bringup joy_teleop.launch.py left_handed:=true
 - **Rechter joystick omhoog/omlaag**: vooruit/achteruit rijden (max. 0,5 m/s).
 - **Rechter joystick links/rechts**: draaien (max. 0,5 rad/s).
 
+**Langzamer rijden**: met `speed_scale:=` (0.0 t/m 1.0, standaard 1.0) verlaag je de maximale snelheid van rijden en draaien:
+
+```bash
+# Laptop, 30% van de maximale snelheid
+ros2 launch p3dx_bringup joy_teleop.launch.py speed_scale:=0.3
+```
+
+De schaal wordt vermenigvuldigd met `scale_linear` en `scale_angular` uit het gekozen yaml-bestand. Met `speed_scale:=0.5` rijd je rechtshandig dus max. 0,5 m/s en linkshandig max. 0,25 m/s. De waarde ligt vast bij het starten: voor een andere snelheid start je de launch opnieuw. Bij een waarde buiten 0.0 t/m 1.0 stopt de launch met een foutmelding.
+
 Veiligheid: laat je R1/L1 los, dan stuurt teleop één keer snelheid 0. Ontvangt de ESP32 500 ms geen `cmd_vel`, dan zet hij de motoren zelf uit. Zorg dat er maar één teleop draait: twee `teleop_twist_joy_node`'s sturen tegelijk op `/cmd_vel` (controleer met `ros2 topic info /cmd_vel -v`).
 
 **PS4-controller koppelen** (eenmalig):
