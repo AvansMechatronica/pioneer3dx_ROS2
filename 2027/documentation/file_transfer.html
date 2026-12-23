@@ -1,0 +1,261 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bestanden kopiëren met SFTP &mdash; ROS2 Pioneer 3DX 2027 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../_static/version_switcher.css?v=642ec124" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=da6e2728"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../_static/version_switcher.js?v=d6ca6292"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Kaart maken (SLAM)" href="mapping.html" />
+    <link rel="prev" title="Teleoperatie" href="teleoperation.html" />
+   
+  <meta name="docs-version" content="2027">
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ROS2 Pioneer 3DX
+              <img src="../_static/avans-hogeschool.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Aan de slag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="summary.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_overview/README.html">Systeemoverzicht</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Snelstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">Wat is nieuw in 2027</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installatie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installatie development computer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_installation.html">Installatie Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rplidar/README.html">RPLidar A1 (USB) met ROS 2</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Gebruik</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Bestanden kopiëren met SFTP</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#verbindingsgegevens">Verbindingsgegevens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#met-filezilla">Met FileZilla</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#met-de-bestandsbeheerder-van-ubuntu">Met de bestandsbeheerder van Ubuntu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#met-de-opdrachtregel">Met de opdrachtregel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#aandachtspunten">Aandachtspunten</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mapping.html">Kaart maken (SLAM)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Naslag</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="packages.html">ROS-packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Problemen oplossen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Veelgestelde vragen</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bijlage: robot ombouwen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="robot_migration.html">Robot ombouwen</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ROS2 Pioneer 3DX</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Bestanden kopiëren met SFTP</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/file_transfer.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bestanden-kopieren-met-sftp">
+<h1>Bestanden kopiëren met SFTP<a class="headerlink" href="#bestanden-kopieren-met-sftp" title="Link to this heading"></a></h1>
+<p>Deze pagina beschrijft hoe je bestanden kopieert tussen de laptop en de Raspberry Pi, bijvoorbeeld een kaart, een rosbag of een configuratiebestand. Alle commando’s draaien op de laptop.</p>
+<p>Gebruik hiervoor <strong>SFTP</strong>: FTP via de bestaande SSH-verbinding. Op de Pi hoef je geen aparte FTP-server te installeren, en wachtwoorden en bestanden gaan versleuteld over het netwerk. Kun je inloggen met <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">student&#64;10.42.0.1</span></code>, dan werkt SFTP normaal gesproken ook.</p>
+<section id="verbindingsgegevens">
+<h2>Verbindingsgegevens<a class="headerlink" href="#verbindingsgegevens" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Instelling</p></th>
+<th class="head"><p>Waarde</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Protocol</p></td>
+<td><p>SFTP</p></td>
+</tr>
+<tr class="row-odd"><td><p>Host</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10.42.0.1</span></code> via de hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code>, of het IP-adres van <code class="docutils literal notranslate"><span class="pre">eth0</span></code> via ethernet</p></td>
+</tr>
+<tr class="row-even"><td><p>Poort</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Gebruiker</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">student</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Wachtwoord</p></td>
+<td><p>het wachtwoord van <code class="docutils literal notranslate"><span class="pre">student</span></code> op de Pi, of je SSH-sleutel</p></td>
+</tr>
+</tbody>
+</table>
+<p>Zie <a class="reference internal" href="raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot</span></a> voor de hotspot en het instellen van SSH.</p>
+</section>
+<section id="met-filezilla">
+<h2>Met FileZilla<a class="headerlink" href="#met-filezilla" title="Link to this heading"></a></h2>
+<p>FileZilla is een grafisch programma voor Linux, Windows en macOS. Installeren op Ubuntu:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>filezilla
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Open <strong>Bestand &gt; Sitebeheer</strong> en maak een nieuwe site.</p></li>
+<li><p>Kies als protocol <strong>SFTP - SSH File Transfer Protocol</strong> en vul de gegevens uit de tabel in.</p></li>
+<li><p>Klik op <strong>Verbinden</strong> en accepteer de eerste keer de sleutel van de Pi.</p></li>
+<li><p>Links staan de bestanden van de laptop, rechts die van de Pi. Sleep een bestand of map naar de andere kant om het te kopiëren.</p></li>
+</ol>
+</section>
+<section id="met-de-bestandsbeheerder-van-ubuntu">
+<h2>Met de bestandsbeheerder van Ubuntu<a class="headerlink" href="#met-de-bestandsbeheerder-van-ubuntu" title="Link to this heading"></a></h2>
+<p>Open <strong>Bestanden</strong>, ga naar <strong>Andere locaties</strong> (of <strong>Netwerk</strong>) en vul als serveradres in:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sftp://student@10.42.0.1/home/student
+</pre></div>
+</div>
+<p>De map van de Pi gedraagt zich daarna als een gewone map.</p>
+</section>
+<section id="met-de-opdrachtregel">
+<h2>Met de opdrachtregel<a class="headerlink" href="#met-de-opdrachtregel" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+sftp<span class="w"> </span>student@10.42.0.1
+</pre></div>
+</div>
+<p>Je krijgt een <code class="docutils literal notranslate"><span class="pre">sftp&gt;</span></code>-prompt met deze commando’s:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Commando</p></th>
+<th class="head"><p>Functie</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span></code>, <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">&lt;map&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">pwd</span></code></p></td>
+<td><p>Bladeren op de Pi</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lls</span></code>, <code class="docutils literal notranslate"><span class="pre">lcd</span> <span class="pre">&lt;map&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">lpwd</span></code></p></td>
+<td><p>Bladeren op de laptop</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">put</span> <span class="pre">&lt;bestand&gt;</span></code></p></td>
+<td><p>Van de laptop naar de Pi</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get</span> <span class="pre">&lt;bestand&gt;</span></code></p></td>
+<td><p>Van de Pi naar de laptop</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">put</span> <span class="pre">-r</span> <span class="pre">&lt;map&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">get</span> <span class="pre">-r</span> <span class="pre">&lt;map&gt;</span></code></p></td>
+<td><p>Een hele map kopiëren</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">exit</span></code></p></td>
+<td><p>Afsluiten</p></td>
+</tr>
+</tbody>
+</table>
+<p>Voor één bestand of map is <code class="docutils literal notranslate"><span class="pre">scp</span></code> sneller:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+scp<span class="w"> </span>mijn_bestand.yaml<span class="w"> </span>student@10.42.0.1:~/<span class="w">          </span><span class="c1"># laptop -&gt; Pi</span>
+scp<span class="w"> </span>student@10.42.0.1:~/mijn_bestand.yaml<span class="w"> </span>.<span class="w">         </span><span class="c1"># Pi -&gt; laptop</span>
+scp<span class="w"> </span>-r<span class="w"> </span>student@10.42.0.1:~/mijn_map<span class="w"> </span>.<span class="w">               </span><span class="c1"># hele map, Pi -&gt; laptop</span>
+</pre></div>
+</div>
+</section>
+<section id="aandachtspunten">
+<h2>Aandachtspunten<a class="headerlink" href="#aandachtspunten" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">student</span></code> mag alleen schrijven in de eigen home-map. Kopieer systeembestanden (bijvoorbeeld voor <code class="docutils literal notranslate"><span class="pre">/etc</span></code>) eerst naar <code class="docutils literal notranslate"><span class="pre">~</span></code> en verplaats ze daarna op de Pi met <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">mv</span></code>.</p></li>
+<li><p>Een bestaand bestand met dezelfde naam wordt door <code class="docutils literal notranslate"><span class="pre">put</span></code>, <code class="docutils literal notranslate"><span class="pre">get</span></code> en <code class="docutils literal notranslate"><span class="pre">scp</span></code> zonder waarschuwing overschreven.</p></li>
+<li><p>Gebruik voor de broncode in <code class="docutils literal notranslate"><span class="pre">~/p3dx_ws/src</span></code> liever <code class="docutils literal notranslate"><span class="pre">git</span></code>, zodat de versies op de Pi en de laptop gelijk blijven.</p></li>
+<li><p>Kopieer grote bestanden, zoals rosbags, bij voorkeur via ethernet of als de robot niet rijdt. Ze belasten de wifi-hotspot.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Connection</span> <span class="pre">refused</span></code> of een time-out: controleer met <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">10.42.0.1</span></code> of je met de Pi verbonden bent en of <code class="docutils literal notranslate"><span class="pre">ssh</span></code> werkt.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="teleoperation.html" class="btn btn-neutral float-left" title="Teleoperatie" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="mapping.html" class="btn btn-neutral float-right" title="Kaart maken (SLAM)" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

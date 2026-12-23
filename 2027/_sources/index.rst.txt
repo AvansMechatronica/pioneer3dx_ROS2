@@ -41,6 +41,7 @@ en de :doc:`Snelstart <documentation/quickstart>`.
    documentation/simulation.md
    documentation/real_robot_setup.md
    documentation/teleoperation.md
+   documentation/file_transfer.md
    documentation/mapping.md
    documentation/navigation.md
 

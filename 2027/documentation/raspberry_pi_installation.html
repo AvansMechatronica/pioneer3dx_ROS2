@@ -74,6 +74,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#omgeving-in-bashrc">7. Omgeving in <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#tijdsynchronisatie">8. Tijdsynchronisatie</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#testen">9. Testen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#oak-depthai-camera-optioneel">10. OAK DepthAI-camera (optioneel)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="raspberry_pi_hotspot/README.html">Wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> op de Raspberry Pi + ROS 2 over wifi</a></li>
@@ -84,6 +85,7 @@
 <li class="toctree-l1"><a class="reference internal" href="simulation.html">Simulatie</a></li>
 <li class="toctree-l1"><a class="reference internal" href="real_robot_setup.html">Echte robot starten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="teleoperation.html">Teleoperatie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_transfer.html">Bestanden kopiëren met SFTP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mapping.html">Kaart maken (SLAM)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="navigation.html">Navigatie</a></li>
 </ul>
@@ -139,6 +141,7 @@
 <section id="ssh-toegang-en-hotspot">
 <h2>2. SSH-toegang en hotspot<a class="headerlink" href="#ssh-toegang-en-hotspot" title="Link to this heading"></a></h2>
 <p>Stel SSH in vanaf de laptop en installeer de wifi-hotspot <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code>, zie <a class="reference internal" href="raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot</span></a>.</p>
+<p>Via dezelfde SSH-verbinding kun je bestanden van en naar de Pi kopiëren, zie <a class="reference internal" href="file_transfer.html"><span class="std std-doc">Bestanden kopiëren met SFTP</span></a>.</p>
 </section>
 <section id="workspace">
 <h2>3. Workspace<a class="headerlink" href="#workspace" title="Link to this heading"></a></h2>
@@ -209,6 +212,21 @@ ros2<span class="w"> </span>launch<span class="w"> </span>p3dx_bringup<span clas
 </pre></div>
 </div>
 <p>Zie <a class="reference internal" href="real_robot_setup.html"><span class="std std-doc">Echte robot starten</span></a> voor de argumenten en wat je moet zien.</p>
+</section>
+<section id="oak-depthai-camera-optioneel">
+<h2>10. OAK DepthAI-camera (optioneel)<a class="headerlink" href="#oak-depthai-camera-optioneel" title="Link to this heading"></a></h2>
+<p>Een OAK DepthAI-camera kan met USB op de Raspberry Pi worden aangesloten. De software hiervoor staat in een aparte repository. Volg voor installatie en gebruik de handleiding <a class="reference external" href="https://avansmechatronica.github.io/my_depthai_ROS2/documentation/raspberry_pi.html">Camera op een Raspberry Pi</a> (my_depthai_ROS2).</p>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>Let bij gebruik op deze robot op het volgende:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code></strong>: de camerahandleiding gebruikt <code class="docutils literal notranslate"><span class="pre">42</span></code> als voorbeeld. Houd op de Pi en de laptop <code class="docutils literal notranslate"><span class="pre">0</span></code> aan, want de firmware van het micro-ROS board gebruikt domein 0.</p></li>
+<li><p><strong>USB</strong>: sluit de camera aan op een blauwe USB3-poort. Valt de camera weg, gebruik dan een USB-hub met eigen voeding of een Y-kabel.</p></li>
+<li><p><strong>Taakverdeling</strong>: start de camera op de Pi met <code class="docutils literal notranslate"><span class="pre">mode:=camera</span></code> en RViz op de laptop met <code class="docutils literal notranslate"><span class="pre">mode:=rviz</span></code>.</p></li>
+<li><p><strong>Bandbreedte</strong>: camerabeelden belasten de wifi-hotspot. Gebruik de gecomprimeerde beelden (standaard bij <code class="docutils literal notranslate"><span class="pre">mode:=camera</span></code>), verlaag de framerate, of verstuur alleen detecties met <code class="docutils literal notranslate"><span class="pre">detections_only:=true</span></code>.</p></li>
+</ul>
+</div>
+<p>Voor de montage op de robot is er de beugel <code class="docutils literal notranslate"><span class="pre">OakBracket</span></code>, zie <a class="reference internal" href="robot_migration.html"><span class="std std-doc">Robot ombouwen</span></a>.</p>
 </section>
 </section>
 
