@@ -30,6 +30,7 @@ en de :doc:`Snelstart <documentation/quickstart>`.
    :caption: Installatie
 
    documentation/installation.md
+   documentation/raspberry_pi_image.md
    documentation/raspberry_pi_installation.md
    documentation/raspberry_pi_hotspot/README.md
    documentation/rplidar/README.md
