@@ -2,6 +2,10 @@
 
 Deze pagina beschrijft de installatie van de Raspberry Pi 5 op de robot. Alle commando's draaien op de Pi, tenzij anders vermeld.
 
+:::{tip}
+Gebruik je de kant-en-klare image, volg dan [Raspberry Pi-image en robotnaam](./raspberry_pi_image.md). De stappen hieronder zijn voor een Pi die je zelf vanaf nul installeert.
+:::
+
 ## 1. Besturingssysteem en ROS 2
 
 * Installeer **Ubuntu 24.04 Server (64-bit)** voor de Raspberry Pi, bijvoorbeeld met de [Raspberry Pi Imager](https://www.raspberrypi.com/software/). Gebruikersnaam `student`, hostname `p3dx1`.
