@@ -67,7 +67,12 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Raspberry Pi-image en robotnaam</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#image-downloaden">1. Image downloaden</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#image-op-de-sd-kaart-schrijven">2. Image op de SD-kaart schrijven</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#hostnaam-en-accesspoint-wijzigen">3. Hostnaam en accesspoint wijzigen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#hostnaam-en-accesspoint-wijzigen">3. Hostnaam en accesspoint wijzigen</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#na-de-herstart">Na de herstart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#handmatig-zonder-script">Handmatig, zonder script</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#wisselen-tussen-accesspoint-en-bestaand-wifi-netwerk">4. Wisselen tussen accesspoint en bestaand wifi-netwerk</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#problemen-oplossen">Problemen oplossen</a></li>
 </ul>
 </li>
@@ -121,7 +126,7 @@
              
   <section id="raspberry-pi-image-en-robotnaam">
 <h1>Raspberry Pi-image en robotnaam<a class="headerlink" href="#raspberry-pi-image-en-robotnaam" title="Link to this heading"></a></h1>
-<p>Voor de Raspberry Pi op de robot is een kant-en-klare image beschikbaar. Deze pagina beschrijft hoe je de image op een SD-kaart schrijft en hoe je daarna de robot een eigen naam geeft: <code class="docutils literal notranslate"><span class="pre">p3dx&lt;n&gt;</span></code>, waarbij <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;</span></code> het nummer van de robot is. Met de image hoef je de stappen uit <a class="reference internal" href="raspberry_pi_installation.html"><span class="std std-doc">Installatie Raspberry Pi</span></a> niet zelf uit te voeren.</p>
+<p>Voor de Raspberry Pi op de robot is een kant-en-klare image beschikbaar. Deze pagina beschrijft hoe je de image op een SD-kaart schrijft en hoe je daarna de robot een eigen naam geeft: <code class="docutils literal notranslate"><span class="pre">p3dx&lt;n&gt;</span></code>, waarbij <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;</span></code> het nummer van de robot is. Ook lees je hoe je de Pi tijdelijk met een bestaand wifi-netwerk verbindt. Met de image hoef je de stappen uit <a class="reference internal" href="raspberry_pi_installation.html"><span class="std std-doc">Installatie Raspberry Pi</span></a> niet zelf uit te voeren.</p>
 <p>Na het schrijven van de image heeft elke robot dezelfde instellingen:</p>
 <table class="docutils align-default">
 <thead>
@@ -185,11 +190,35 @@
 <p class="admonition-title">Notitie</p>
 <p>Zet robots met een nieuwe SD-kaart één voor één aan. Tot je de naam wijzigt, zenden ze allemaal het netwerk <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> uit en weet je niet met welke robot je verbonden bent.</p>
 </div>
-<p>Steek de SD-kaart in de Pi en zet de robot aan. Verbind de laptop met het wifi-netwerk <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> en log in. De wachtwoorden staan in de tabel bovenaan deze pagina.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+<p>Steek de SD-kaart in de Pi en zet de robot aan. Download op de laptop de scripts <a class="reference download internal" download="" href="../_downloads/5d2f26eb67257d94f4f472895b9ef9d8/set_robot_name.sh"><code class="xref download docutils literal notranslate"><span class="pre">set_robot_name.sh</span></code></a> en <a class="reference download internal" download="" href="../_downloads/2cf1654eed8ff4e8ef1086258229a077/wifi_mode.sh"><code class="xref download docutils literal notranslate"><span class="pre">wifi_mode.sh</span></code></a>. Ze staan ook in de repository, in <code class="docutils literal notranslate"><span class="pre">documentation/documentation/raspberry_pi_image/</span></code>.</p>
+<p>Verbind de laptop met het wifi-netwerk <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code>, kopieer de scripts naar de Pi en log in. De wachtwoorden staan in de tabel bovenaan deze pagina.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop, in de map met de scripts</span>
+scp<span class="w"> </span>set_robot_name.sh<span class="w"> </span>wifi_mode.sh<span class="w"> </span>student@10.42.0.1:~
 ssh<span class="w"> </span>student@10.42.0.1
 </pre></div>
 </div>
+<p>Start het script met het nummer van jouw robot, bijvoorbeeld <code class="docutils literal notranslate"><span class="pre">2</span></code> voor <code class="docutils literal notranslate"><span class="pre">p3dx2</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Raspberry Pi</span>
+chmod<span class="w"> </span>+x<span class="w"> </span>set_robot_name.sh<span class="w"> </span>wifi_mode.sh
+sudo<span class="w"> </span>./set_robot_name.sh<span class="w"> </span><span class="m">2</span>
+</pre></div>
+</div>
+<p>Het script wijzigt de hostnaam en de naam van het accesspoint en vraagt daarna of de Pi mag herstarten.</p>
+<section id="na-de-herstart">
+<h3>Na de herstart<a class="headerlink" href="#na-de-herstart" title="Link to this heading"></a></h3>
+<p>Het accesspoint krijgt pas bij de herstart de nieuwe naam. Je verbinding valt dan weg. Verbind de laptop daarna met het netwerk <code class="docutils literal notranslate"><span class="pre">p3dx2</span></code>; het wifi-wachtwoord is niet veranderd. Het adres van de Pi blijft <code class="docutils literal notranslate"><span class="pre">10.42.0.1</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
+ssh<span class="w"> </span>student@10.42.0.1<span class="w"> </span>hostname<span class="w">       </span><span class="c1"># p3dx2</span>
+</pre></div>
+</div>
+<p>Waar in de rest van deze documentatie <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> staat, lees je voortaan de naam van jouw robot.</p>
+<div class="admonition warning">
+<p class="admonition-title">Waarschuwing</p>
+<p>Alle robots gebruiken <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID=0</span></code> en dezelfde topicnamen; een andere hostnaam verandert dat niet. Sluit daarom geen twee ingeschakelde robots op hetzelfde ethernet-netwerk aan: een <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code> van de ene laptop kan dan beide robots laten rijden.</p>
+</div>
+</section>
+<section id="handmatig-zonder-script">
+<h3>Handmatig, zonder script<a class="headerlink" href="#handmatig-zonder-script" title="Link to this heading"></a></h3>
 <p>Vul bij <code class="docutils literal notranslate"><span class="pre">NIEUW</span></code> de naam van jouw robot in en voer de commando’s in dezelfde terminal uit:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Raspberry Pi</span>
 <span class="nv">OUD</span><span class="o">=</span><span class="k">$(</span>hostname<span class="k">)</span><span class="w">       </span><span class="c1"># p3dx1 bij een nieuwe image</span>
@@ -219,15 +248,27 @@ nmcli<span class="w"> </span>-f<span class="w"> </span>connection.id,802-11-wire
 sudo<span class="w"> </span>reboot
 </pre></div>
 </div>
-<p>Het accesspoint krijgt pas bij de herstart de nieuwe naam. Je verbinding valt dan weg. Verbind de laptop daarna met het netwerk <code class="docutils literal notranslate"><span class="pre">p3dx2</span></code>; het wifi-wachtwoord is niet veranderd. Het adres van de Pi blijft <code class="docutils literal notranslate"><span class="pre">10.42.0.1</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Laptop</span>
-ssh<span class="w"> </span>student@10.42.0.1<span class="w"> </span>hostname<span class="w">       </span><span class="c1"># p3dx2</span>
+</section>
+</section>
+<section id="wisselen-tussen-accesspoint-en-bestaand-wifi-netwerk">
+<h2>4. Wisselen tussen accesspoint en bestaand wifi-netwerk<a class="headerlink" href="#wisselen-tussen-accesspoint-en-bestaand-wifi-netwerk" title="Link to this heading"></a></h2>
+<p>Met <code class="docutils literal notranslate"><span class="pre">wifi_mode.sh</span></code> verbind je de Pi met een bestaand wifi-netwerk, bijvoorbeeld om via internet updates te installeren. De Pi kan niet tegelijk accesspoint zijn en met een wifi-netwerk verbonden zijn.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Raspberry Pi</span>
+sudo<span class="w"> </span>./wifi_mode.sh<span class="w"> </span>wifi<span class="w"> </span><span class="s2">&quot;MijnNetwerk&quot;</span><span class="w">     </span><span class="c1"># verbinden; vraagt om het wifi-wachtwoord</span>
+sudo<span class="w"> </span>./wifi_mode.sh<span class="w"> </span>ap<span class="w">                     </span><span class="c1"># terug naar het accesspoint</span>
+sudo<span class="w"> </span>./wifi_mode.sh<span class="w"> </span>status<span class="w">                 </span><span class="c1"># huidige modus, IP-adres en laatste wissel</span>
 </pre></div>
 </div>
-<p>Waar in de rest van deze documentatie <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code> staat, lees je voortaan de naam van jouw robot.</p>
+<ul class="simple">
+<li><p><strong>Je SSH-verbinding via wifi valt weg bij elke wissel.</strong> De wissel loopt op de Pi gewoon door.</p></li>
+<li><p><strong>Naar een wifi-netwerk</strong>: verbind de laptop met hetzelfde netwerk en log in met <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">student&#64;&lt;ip-adres&gt;</span></code>. Het nieuwe IP-adres van de Pi vind je in de router, bij de hostnaam van de robot.</p></li>
+<li><p><strong>Verbinden mislukt</strong>: na ongeveer 2 minuten start de Pi het accesspoint weer. Log daar in en bekijk de oorzaak met <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">./wifi_mode.sh</span> <span class="pre">status</span></code>.</p></li>
+<li><p><strong>Na een herstart</strong> start de Pi altijd met het accesspoint. Kun je de Pi niet meer vinden, zet hem dan uit en weer aan.</p></li>
+<li><p><strong>Niet ondersteund</strong>: netwerken waarop je met een gebruikersnaam inlogt, zoals eduroam, en verborgen netwerken.</p></li>
+</ul>
 <div class="admonition warning">
 <p class="admonition-title">Waarschuwing</p>
-<p>Alle robots gebruiken <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID=0</span></code> en dezelfde topicnamen; een andere hostnaam verandert dat niet. Sluit daarom geen twee ingeschakelde robots op hetzelfde ethernet-netwerk aan: een <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code> van de ene laptop kan dan beide robots laten rijden.</p>
+<p>Verbind nooit twee ingeschakelde robots met hetzelfde wifi-netwerk. Ze gebruiken dezelfde <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> en topicnamen, dus een <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code> kan dan beide robots laten rijden.</p>
 </div>
 </section>
 <section id="problemen-oplossen">
@@ -245,10 +286,13 @@ ssh<span class="w"> </span>student@10.42.0.1<span class="w"> </span>hostname<spa
 <tr class="row-odd"><td><p>Na de herstart is geen accesspoint zichtbaar</p></td>
 <td><p>Sluit de Pi aan via ethernet, of met toetsenbord en scherm. Controleer <code class="docutils literal notranslate"><span class="pre">snap</span> <span class="pre">list</span> <span class="pre">network-manager</span></code>; staat die erin, voer dan <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">snap</span> <span class="pre">disable</span> <span class="pre">network-manager</span></code> uit en herstart. Zie ook <a class="reference internal" href="raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p>De laptop ziet nog <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code></p></td>
+<tr class="row-even"><td><p>Een script meldt <code class="docutils literal notranslate"><span class="pre">geen</span> <span class="pre">accesspoint</span> <span class="pre">gevonden</span></code></p></td>
+<td><p>Maak het accesspoint aan met <code class="docutils literal notranslate"><span class="pre">setup_p3dx1_hotspot.sh</span></code>, zie <a class="reference internal" href="raspberry_pi_hotspot/README.html"><span class="std std-doc">Raspberry Pi hotspot</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>De laptop ziet nog <code class="docutils literal notranslate"><span class="pre">p3dx1</span></code></p></td>
 <td><p>Zet wifi op de laptop uit en aan. Blijft het netwerk zichtbaar, dan staat er mogelijk nog een andere robot met die naam aan.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ssh</span></code> meldt <code class="docutils literal notranslate"><span class="pre">REMOTE</span> <span class="pre">HOST</span> <span class="pre">IDENTIFICATION</span> <span class="pre">HAS</span> <span class="pre">CHANGED</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ssh</span></code> meldt <code class="docutils literal notranslate"><span class="pre">REMOTE</span> <span class="pre">HOST</span> <span class="pre">IDENTIFICATION</span> <span class="pre">HAS</span> <span class="pre">CHANGED</span></code></p></td>
 <td><p>Elke robot heeft op zijn eigen accesspoint het adres <code class="docutils literal notranslate"><span class="pre">10.42.0.1</span></code>. Weet je zeker dat je met de juiste robot verbonden bent, voer dan op de laptop <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span> <span class="pre">-R</span> <span class="pre">10.42.0.1</span></code> uit en log opnieuw in.</p></td>
 </tr>
 </tbody>
